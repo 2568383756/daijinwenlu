@@ -16,6 +16,7 @@
 | 原始设计方案，16 页 | [傣锦织谱 · 王晶晶、张斯琪](coursework/reports/daijinwenlu-original-proposal.pptx) |
 | 《成锦》《识纹》两张草图 | [A3 打印版 PDF](coursework/key-visuals/傣锦织谱_两张A3横版关键视觉草图.pdf) · [高清 PNG 与 SVG 源文件](coursework/key-visuals/) |
 | 寻源、在地、成锦、识纹、观色、用锦、传艺、续锦 | [八章图表实例、读图方式与原始出处](coursework/chart-examples/) |
+| 云南织造与傣锦历史双时间轴（两汉至 2026 年） | [查看双轨图、逐项史料与矢量图下载](coursework/history-timeline/) |
 | 课程图表与参考作品的使用说明 | [素材来源](coursework/SOURCES.md) |
 
 ## 网站内容与功能

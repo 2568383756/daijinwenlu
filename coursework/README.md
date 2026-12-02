@@ -14,6 +14,7 @@
 - [八章图表实例：GitHub 阅读索引](chart-examples/README.md)
 - [八章图表实例 HTML（单图外链预览版）](chart-examples/index.html)
 - [来源与使用说明](SOURCES.md)
+- [云南织造与傣锦历史双时间轴（图版及史料出处）](history-timeline/)
 
 PNG、PDF 和 SVG 源包保留原课程成品。SVG 含内嵌图像，解压后可直接在浏览器打开；字体取决于设备安装情况。HTML 是单图外链预览版，可下载后直接打开；七幅允许收录的外部图例已嵌入，成锦一项以官方链接呈现。此处理仅针对图例预览页面，不对原课堂 PPT 的再分发权限作判断。
 
