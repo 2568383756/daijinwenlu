@@ -6,6 +6,12 @@
 
 [在线体验傣锦纹录](https://daijinwenlu.wang-jingjing.com) · [课程汇报 PDF](coursework/reports/daijinwenlu-visual-report.pdf) · [八章图表实例](coursework/chart-examples/) · [网站文件](website/) · [插图下载包](downloads/)
 
+## 小红书织锦坊
+
+已补充最新版木质织机小工具的原始源码和可上传 ZIP。此前75秒核心流程录屏按原要求沿用。开发调试 PPT 作为历史材料归档，新增升级说明与复测记录单独保留。
+
+[项目说明与源码](minitool/)　[上传 ZIP](downloads/daijinwenlu-minitool-wooden-loom.zip)　[75秒录屏](minitool/docs/core-flow-75s.mp4)　[历史开发说明 PPT](minitool/docs/archive/development-and-debugging.pptx)　[升级与复测记录](minitool/docs/iteration.md)
+
 ## 课程汇报与关键视觉
 
 王晶晶、张斯琪以“傣锦怎样织成”和“锦面怎样读”为题，分别设计了《成锦》《识纹》两张 A3 横版草图。第一张用细密织线插画串起材料与纹样准备、上机及织作循环，第二张将纹样档案、取样色卡和分类数量并排展示。

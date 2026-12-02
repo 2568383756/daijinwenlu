@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>傣锦纹录织锦坊</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./experience.css">
+  <link rel="stylesheet" href="./story.css">
+</head>
+<body>
+  <section id="welcome" class="welcome" aria-label="傣锦纹录入口">
+    <div class="cover-art" aria-hidden="true"></div>
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="welcome-top"><span class="seal">傣</span><span>傣锦纹录</span></div>
+    <div class="welcome-copy">
+      <h1><img src="./assets/title-gold.webp" alt="傣锦纹录" width="780" height="290"></h1>
+      <p class="welcome-subtitle">在经纬之间 织就自己的锦色</p>
+      <div class="welcome-rule" aria-hidden="true"></div>
+      <p class="welcome-intro">选一枚纹样 配一方锦色<br>将傣锦之美融入日常设计</p>
+    </div>
+    <div class="welcome-actions">
+      <button id="enter" class="entry-button" type="button"><span>开始设计</span></button>
+      <button class="cover-guide" data-guide type="button">简介与设计指引</button>
+      <p class="welcome-foot">方巾 / 书签 / 长卷</p>
+    </div>
+  </section>
+
+  <main id="workbench" class="workbench" tabindex="-1" hidden>
+    <header class="app-header">
+      <button id="backHome" type="button" aria-label="返回封面" class="brand-button"><span class="seal">傣</span><span>织锦坊</span></button>
+      <span class="workshop-label">一方锦色 由你织就</span>
+    </header>
+    <div class="work-area">
+      <section class="preview-area" aria-label="作品预览">
+        <div class="form-tabs" role="group" aria-label="作品形式">
+          <button data-form="square" type="button" aria-pressed="true">方巾</button>
+          <button data-form="bookmark" type="button" aria-pressed="false">书签</button>
+          <button data-form="scroll" type="button" aria-pressed="false">长卷</button>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="artwork" width="1080" height="1080" tabindex="0" role="img" aria-label="方巾预览 点击纹样可旋转方向"></canvas>
+          <div id="renderStatus" class="render-status" role="status">正在铺开锦面</div>
+        </div>
+        <div class="art-caption"><strong id="artName">蓝金对映</strong><button id="rotate" class="text-button" type="button">整体旋转</button></div>
+        <p class="preview-hint">轻点锦面 可旋转单格纹样</p>
+      </section>
+
+      <section class="tools-area" aria-label="搭配工具">
+        <div class="tool-tabs" role="tablist" aria-label="设计工具">
+          <button id="tab-patterns" data-tab="patterns" role="tab" aria-selected="true" aria-controls="panel-patterns" type="button">纹样</button>
+          <button id="tab-layout" data-tab="layout" role="tab" aria-selected="false" aria-controls="panel-layout" type="button" tabindex="-1">构图</button>
+          <button id="tab-color" data-tab="color" role="tab" aria-selected="false" aria-controls="panel-color" type="button" tabindex="-1">配色</button>
+          <button id="tab-recipes" data-tab="recipes" role="tab" aria-selected="false" aria-controls="panel-recipes" type="button" tabindex="-1">方案</button>
+        </div>
+        <div class="tool-scroll" id="toolScroll">
+          <section id="panel-patterns" class="tool-panel" role="tabpanel" aria-labelledby="tab-patterns">
+            <div class="pick-head"><div class="slot-tabs" role="group" aria-label="选择主纹或配纹"><button type="button" data-slot="main" aria-pressed="true">主纹</button><button type="button" data-slot="pair" aria-pressed="false">配纹</button></div><span id="selectionName">蓝金几何</span></div>
+            <div class="filters"><label>类型<select id="category"><option value="all">全部纹样</option></select></label><label>颜色<select id="color"><option value="all">全部颜色</option></select></label></div>
+            <div id="motifs" class="motifs" role="group" aria-label="选择纹样"></div>
+            <div id="patternEmpty" class="empty" hidden>暂时没有这类搭配<button id="clearFilters" type="button">查看全部纹样</button></div>
+            <div class="pager" id="patternPager"><button id="prevPatterns" type="button" aria-label="上一页纹样">上一页</button><span id="patternPage" role="status"></span><button id="nextPatterns" type="button" aria-label="下一页纹样">下一页</button></div>
+          </section>
+          <section id="panel-layout" class="tool-panel" role="tabpanel" aria-labelledby="tab-layout" hidden>
+            <div class="layout-grid" role="group" aria-label="选择构图">
+              <button type="button" data-layout="grid"><span class="layout-icon layout-grid-icon" aria-hidden="true">▦</span><span>满幅<small>连续铺陈</small></span></button>
+              <button type="button" data-layout="mirror"><span class="layout-icon" aria-hidden="true">◇</span><span>对镜<small>对称呼应</small></span></button>
+              <button type="button" data-layout="offset"><span class="layout-icon" aria-hidden="true">▱</span><span>错行<small>交错延展</small></span></button>
+              <button type="button" data-layout="patchwork"><span class="layout-icon" aria-hidden="true">▧</span><span>拼锦<small>双纹相间</small></span></button>
+            </div>
+            <label class="range-label" for="density">纹样疏密 <output id="densityValue">3 列</output></label><input id="density" type="range" min="2" max="8" step="1" value="3">
+            <label class="range-label" for="spacing">纹样间距 <output id="spacingValue">0%</output></label><input id="spacing" type="range" min="0" max="16" step="1" value="0">
+            <p class="tool-note">少量重复突出图形 较密排列呈现织锦肌理</p>
+          </section>
+          <section id="panel-color" class="tool-panel" role="tabpanel" aria-labelledby="tab-color" hidden>
+            <h2 class="panel-heading">选择底色</h2>
+            <div class="grounds" role="group" aria-label="底色"><button data-ground="paper" type="button"><i style="background:#F5F1E6"></i>米白</button><button data-ground="jade" type="button"><i style="background:#214C43"></i>青绿</button><button data-ground="ink" type="button"><i style="background:#16241D"></i>墨绿</button><button data-ground="rose" type="button"><i style="background:#B46152"></i>赭红</button></div>
+            <button id="border" class="border-toggle" type="button" aria-pressed="true"><span>纹样锦边</span><span class="switch" aria-hidden="true"></span></button>
+            <p class="tool-note">锦边使用配纹 底色在留隙处呈现<br>同色系更协调 冷暖对比更鲜明</p>
+          </section>
+          <section id="panel-recipes" class="tool-panel" role="tabpanel" aria-labelledby="tab-recipes" hidden>
+            <label class="recipe-filter">搭配风格<select id="theme"></select></label>
+            <div id="recipes" class="recipes" role="group" aria-label="选择搭配方案"></div>
+            <div class="pager"><button id="prevRecipes" type="button" aria-label="上一页方案">上一页</button><span id="recipePage" role="status"></span><button id="nextRecipes" type="button" aria-label="下一页方案">下一页</button></div>
+          </section>
+        </div>
+      </section>
+    </div>
+    <div class="workshop-help"><button id="replayTutorial" type="button">重新教学</button><span aria-hidden="true">/</span><button data-guide type="button">简介与指引</button></div>
+    <footer class="action-bar"><button id="undo" class="undo" type="button" disabled>撤销</button><button id="inspire" type="button">换组搭配</button><button id="export" class="primary" type="button" disabled>织成作品</button></footer>
+    <p id="status" class="app-status" role="status">草稿仅保存在当前设备</p>
+  </main>
+
+  <div id="guide" class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="modal-sheet guide-sheet"><header class="modal-head"><h2 id="guideTitle">简介与设计指引</h2><button type="button" data-close aria-label="关闭指引">×</button></header>
+      <div class="modal-body">
+        <p class="guide-lead">让传统纹样走入日常设计</p>
+        <p>傣锦纹录织锦坊以项目整理的傣锦纹样为基础 通过组合与重复的交互方式 体验织锦的秩序与色彩</p>
+        <ol class="guide-steps">
+          <li><h3>选一款作品</h3><p>方巾适合对称与连续排列 书签适合纵向延展 长卷适合展现纹样节奏</p></li>
+          <li><h3>搭配主纹与配纹</h3><p>主纹决定锦面的视觉重点 配纹用于锦边或拼锦 可按类型与颜色筛选</p></li>
+          <li><h3>调整构图与配色</h3><p>先选一套搭配方案 再调整疏密与间距 轻点单格改变花向 底色可在留隙处显现</p></li>
+          <li><h3>保存自己的锦色</h3><p>生成带品牌边框与时间的作品卡 再点保存到相册 草稿会自动保存 撤销可返回上一步</p></li>
+        </ol>
+        <div class="guide-culture"><h3>关于纹样的使用</h3><p>织机动画是织造过程的简化演示 这里的排列是当代设计练习 不代表传统织物的原有形制 纹样应结合其来源与文化语境理解 商业使用前请另行确认素材授权</p></div>
+      </div>
+      <button type="button" class="primary guide-done" data-close>开始我的设计</button>
+    </div>
+  </div>
+
+  <div id="result" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <div class="modal-sheet result-sheet"><header class="modal-head"><h2 id="resultTitle">我的锦色</h2><button type="button" data-close aria-label="返回设计">×</button></header>
+      <div class="result-views" role="group" aria-label="成品展示方式"><button id="viewMockup" type="button" aria-pressed="true">使用效果</button><button id="viewCard" type="button" aria-pressed="false">平面作品卡</button></div><div class="result-image"><canvas id="resultImage" width="900" height="1100" role="img" aria-label="成品预览"></canvas></div>
+      <p id="saveStatus" role="status">作品已生成</p><button id="saveAlbum" class="primary" type="button">保存到相册</button>
+    </div>
+  </div>
+  <section id="introStory" class="intro-story" role="dialog" aria-modal="true" aria-labelledby="storyTitle" hidden>
+    <div class="story-warp" aria-hidden="true"></div>
+    <p class="story-brand">傣锦纹录 / 经纬之间</p>
+    <div class="story-scene" id="storyScene"><div class="story-halo" aria-hidden="true"></div><img id="storyArt" alt=""><img id="storyDetail" alt="" aria-hidden="true"></div>
+    <div class="story-copy"><p id="storyNumber"></p><h2 id="storyTitle"></h2><p id="storyText"></p></div>
+    <div id="storyTracks" class="story-tracks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="story-controls"><button id="storyPause" type="button">暂停阅读</button><button id="storyNext" type="button">下一幕</button><button id="storySkip" type="button">进入搭配</button></div>
+  </section>
+  <div id="tutorial" class="tutorial" role="dialog" aria-modal="true" aria-labelledby="lessonTitle" hidden>
+    <div id="lessonFocus" class="lesson-focus" aria-hidden="true"></div>
+    <section id="lessonSheet" class="lesson-sheet">
+      <p id="lessonCount" class="lesson-count"></p><h2 id="lessonTitle"></h2><p id="lessonCopy"></p>
+      <div class="lesson-actions"><button id="skipLesson" type="button">跳过教学</button><button id="previousLesson" type="button">上一步</button><button id="nextLesson" class="primary" type="button">下一步</button></div>
+    </section>
+  </div>
+  <div id="weaving" class="weaving" role="dialog" aria-modal="true" aria-labelledby="weaveTitle" hidden>
+    <p class="weave-eyebrow">傣锦纹录 / 织锦坊</p><h2 id="weaveTitle">一梭一线 织成锦色</h2>
+    <div class="loom-stage" id="loomStage"><canvas id="loom" width="600" height="760" aria-label="木梭往返穿过经线 当前设计逐行织成"></canvas></div>
+    <p id="weavePhase" role="status">牵经引线</p><div class="weave-progress" aria-hidden="true"><span id="weaveProgress"></span></div>
+    <p class="weave-caption">你的搭配 正在经纬之间成形</p><button id="skipWeave" type="button">直接看成品</button>
+  </div>
+  <script src="./patterns.js"></script>
+  <script src="./recipes.js"></script>
+  <script src="./platform.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./loom.js"></script>
+  <script src="./experience.js"></script>
+  <script src="./story.js"></script>
+  <script src="./mockup.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

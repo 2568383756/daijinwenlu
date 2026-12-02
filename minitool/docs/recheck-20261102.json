@@ -1,0 +1,23 @@
+{
+  "scope": "Desktop Chrome engineering diagnostics only. Not Xiaohongshu simulator or physical-device acceptance.",
+  "date": "2026-11-02",
+  "results": [
+    {
+      "name": "Reduced motion and Escape",
+      "pass": true,
+      "details": {
+        "duration": 351
+      }
+    },
+    {
+      "name": "Repeat weave and visibility-state handling",
+      "pass": true,
+      "details": {
+        "repeats": 3,
+        "pausedProgress": "5%",
+        "resumed": true
+      }
+    }
+  ],
+  "failures": []
+}
