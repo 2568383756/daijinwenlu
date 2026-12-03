@@ -1,0 +1,15 @@
+{
+  "imageCount": 130,
+  "records": 130,
+  "uniqueIDs": 130,
+  "localHashMatches": 130,
+  "uniqueHashes": 130,
+  "dimensionsAllMatch": true,
+  "colorSharesSumValid": true,
+  "categoryTotal": 130,
+  "cooccurrenceRows": 21,
+  "regions": 5,
+  "timeline": 7,
+  "relations": 10,
+  "outputFiles": 36
+}

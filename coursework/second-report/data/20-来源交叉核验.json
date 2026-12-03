@@ -1,0 +1,37 @@
+{
+  "W01": {
+    "verifiedBy": "web读取官方正文",
+    "eventDate": "2008-06-07",
+    "publicationDate": "2010-01-13",
+    "note": "事件落款与网页发布日期分开"
+  },
+  "W02": {
+    "verifiedBy": "web读取官方正文",
+    "eventDate": "2009-05-26",
+    "publicationDate": "2010-01-13"
+  },
+  "W06": {
+    "verifiedBy": "web读取官方正文及玉儿甩国家级档案",
+    "eventDate": "2018-05-08"
+  },
+  "W08": {
+    "verifiedBy": "web读取官方正文及国家非遗目录",
+    "eventDate": "2018-05-15",
+    "publicationDate": "2018-05-21"
+  },
+  "W13": {
+    "verifiedBy": "web读取官方正文",
+    "publicationDate": "2013-07-05",
+    "note": "曼乱点有织锦活动；不能用此判断130幅纹样产地"
+  },
+  "W12": {
+    "verifiedBy": null,
+    "note": "404；景洪案例由W21人物档案及W13官方报道替代"
+  },
+  "W07": {
+    "verifiedBy": "W19同一人物国家级档案可访问地址"
+  },
+  "W18": {
+    "verifiedBy": "W03同一人物国家级档案可访问地址"
+  }
+}

@@ -1,10 +1,12 @@
 # 傣锦织谱｜信息可视化课程资料
 
-王晶晶 / 张斯琪的课程设计草图与图表参考，整理于 2026-11-22。
+王晶晶 / 张斯琪的信息可视化课程设计资料。
 
 ## 文件
 
-- 最新视觉汇报，11 页：[PDF 在线阅读](reports/daijinwenlu-visual-report.pdf) · [PowerPoint](reports/daijinwenlu-visual-report.pptx)
+- [第二次小组汇报资料总览](second-report/)收录两张排版草图、36 份最终数据、9 张项目图表、9 张视觉参考图、复合图表实例及经纬穿梭动效。
+- 17 页草图修订版 · [PDF](second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pdf) · [PowerPoint](second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pptx)
+- 前期视觉汇报，11 页 · [PDF](reports/daijinwenlu-visual-report.pdf) · [PowerPoint](reports/daijinwenlu-visual-report.pptx)
 - [原始设计方案 PowerPoint，16 页](reports/daijinwenlu-original-proposal.pptx)
 
 - [两张 A3 横版展板 PDF](key-visuals/傣锦织谱_两张A3横版关键视觉草图.pdf)

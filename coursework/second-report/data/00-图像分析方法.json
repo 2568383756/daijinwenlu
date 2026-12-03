@@ -1,0 +1,19 @@
+{
+  "version": "HSV-v1",
+  "scope": "网站PNG显示色，不代表染料或实物原色",
+  "resize": "最大边320，Pillow LANCZOS",
+  "visible": "透明度加权",
+  "chromatic": "HSV S>=0.20且V>=0.15",
+  "hueDegrees": {
+    "red": "[345,360)或[0,15)",
+    "orange_gold": "[15,65)",
+    "yellow_green": "[65,155)",
+    "teal": "[155,195)",
+    "blue": "[195,265)",
+    "purple": "[265,290)",
+    "magenta": "[290,345)"
+  },
+  "presence": "有效彩色像素占可见像素>=1%，且该色占有效彩色像素>=5%",
+  "dominant": "有效彩色像素最多的色系；不足1%标未归类",
+  "lightness": "线性sRGB Y转CIE L*，透明度加权均值与标准差"
+}

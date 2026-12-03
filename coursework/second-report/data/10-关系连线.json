@@ -1,0 +1,104 @@
+[
+  {
+    "s": "person-yuzhuang",
+    "t": "person-yuershuai",
+    "type": "kinship",
+    "label": "祖孙",
+    "summary": "玉庄为玉儿甩的祖母。",
+    "sourceIds": [
+      "W19"
+    ]
+  },
+  {
+    "s": "person-yuzhuang",
+    "t": "person-yuershuai",
+    "type": "learning",
+    "label": "随祖母学艺",
+    "summary": "玉儿甩15岁开始跟随玉庄学习织锦。",
+    "sourceIds": [
+      "W19"
+    ]
+  },
+  {
+    "s": "person-yula",
+    "t": "person-yejuan",
+    "type": "kinship",
+    "label": "母女",
+    "summary": "玉腊为叶娟的母亲。",
+    "sourceIds": [
+      "W03",
+      "W20"
+    ]
+  },
+  {
+    "s": "person-yula",
+    "t": "person-yejuan",
+    "type": "learning",
+    "label": "随母亲学艺",
+    "summary": "叶娟11岁开始跟随玉腊学习织锦。",
+    "sourceIds": [
+      "W03",
+      "W20"
+    ]
+  },
+  {
+    "s": "person-mime-mother",
+    "t": "person-mime",
+    "type": "kinship",
+    "label": "母女",
+    "summary": "咪么与母亲的母女关系。",
+    "sourceIds": [
+      "W11"
+    ]
+  },
+  {
+    "s": "person-mime-mother",
+    "t": "person-mime",
+    "type": "learning",
+    "label": "随母亲学艺",
+    "summary": "咪么13岁开始向母亲学习纺线染线与织造。",
+    "sourceIds": [
+      "W11"
+    ]
+  },
+  {
+    "s": "person-mime",
+    "t": "person-mixiangzai",
+    "type": "apprenticeship",
+    "label": "师徒相传",
+    "summary": "咪香再师从咪么学习傣族织锦。",
+    "sourceIds": [
+      "W11"
+    ]
+  },
+  {
+    "s": "org-xishuangbanna-cultural-center",
+    "t": "event-manhong-training-2013",
+    "type": "co_organizing",
+    "label": "共同举办",
+    "summary": "州文化馆与勐遮镇政府合办该培训。",
+    "sourceIds": [
+      "W05"
+    ]
+  },
+  {
+    "s": "org-mengzhe-government",
+    "t": "event-manhong-training-2013",
+    "type": "co_organizing",
+    "label": "共同举办",
+    "summary": "勐遮镇政府与州文化馆合办该培训。",
+    "sourceIds": [
+      "W05"
+    ]
+  },
+  {
+    "s": "person-yuershuai",
+    "t": "event-manhong-training-2013",
+    "type": "workshop_teaching",
+    "label": "受聘授课",
+    "summary": "玉儿甩受邀在2013年曼洪村培训班授课。",
+    "sourceIds": [
+      "W05"
+    ]
+  }
+]

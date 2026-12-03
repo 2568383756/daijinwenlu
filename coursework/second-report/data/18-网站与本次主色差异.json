@@ -1,0 +1,42 @@
+[
+  {
+    "编号": "DJ-GEO-017",
+    "网站主色": "purple",
+    "本次主色": "blue"
+  },
+  {
+    "编号": "DJ-GEO-018",
+    "网站主色": "no_stable_color",
+    "本次主色": "blue"
+  },
+  {
+    "编号": "DJ-GEO-059",
+    "网站主色": "teal",
+    "本次主色": "orange_gold"
+  },
+  {
+    "编号": "DJ-GEO-066",
+    "网站主色": "red",
+    "本次主色": "orange_gold"
+  },
+  {
+    "编号": "DJ-BOT-010",
+    "网站主色": "red",
+    "本次主色": "orange_gold"
+  },
+  {
+    "编号": "DJ-BOT-014",
+    "网站主色": "purple",
+    "本次主色": "magenta"
+  },
+  {
+    "编号": "DJ-BOT-017",
+    "网站主色": "teal",
+    "本次主色": "yellow_green"
+  },
+  {
+    "编号": "DJ-BOT-028",
+    "网站主色": "teal",
+    "本次主色": "yellow_green"
+  }
+]

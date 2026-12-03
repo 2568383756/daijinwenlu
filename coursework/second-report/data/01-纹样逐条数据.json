@@ -1,0 +1,3226 @@
+[
+  {
+    "id": "DJ-ANI-001",
+    "category": "动物",
+    "chromaticPixelRatio": 0.3980152027027027,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 1.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 84.00207671741857,
+    "lightnessContrast": 15.728175852299866,
+    "originalFilename": "动物1.jpg",
+    "localFile": "纹样\\动物\\动物1.jpg",
+    "sourceSHA256": "525aa63151e7e448de18e96dc896347dea625cab87b0f35732f95cf0187da260",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-001.png"
+  },
+  {
+    "id": "DJ-ANI-002",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5294642857142857,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 79.09337400349939,
+    "lightnessContrast": 18.035254291585552,
+    "originalFilename": "动物2.jpg",
+    "localFile": "纹样\\动物\\动物2.jpg",
+    "sourceSHA256": "74113dc7bf60864cdbb1721733bbe941e09df34f1bd8c57d9f5aeb62ae5c1360",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-002.png"
+  },
+  {
+    "id": "DJ-ANI-003",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5622195512820513,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 7.126060001425212e-05,
+      "blue": 0.9999287393999857,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 67.41967340668113,
+    "lightnessContrast": 27.41744732308706,
+    "originalFilename": "动物3.jpg",
+    "localFile": "纹样\\动物\\动物3.jpg",
+    "sourceSHA256": "3b943aae43c2daf7220d99af8d20169b6843d002c466d7a745d8ed86de61cf54",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-003.png"
+  },
+  {
+    "id": "DJ-ANI-004",
+    "category": "动物",
+    "chromaticPixelRatio": 0.6241898148148148,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.9995055318622906,
+      "purple": 0.0004944681377093763,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 36.40191977676592,
+    "lightnessContrast": 30.67074401954091,
+    "originalFilename": "动物4.jpg",
+    "localFile": "纹样\\动物\\动物4.jpg",
+    "sourceSHA256": "3f195d4f07e2dac3357928a9615a54462c1a5f8a48bc0b3d0a385dde555e3fd9",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-004.png"
+  },
+  {
+    "id": "DJ-ANI-005",
+    "category": "动物",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 47.82579683819015,
+    "lightnessContrast": 45.92102620289027,
+    "originalFilename": "动物5.jpg",
+    "localFile": "纹样\\动物\\动物5.jpg",
+    "sourceSHA256": "fbc3a9058e9c034bfa579c27da5dfb376e63966c072bfbb9e4ac260d5346b977",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-005.png"
+  },
+  {
+    "id": "DJ-ANI-006",
+    "category": "动物",
+    "chromaticPixelRatio": 0.6702330508474577,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 57.00002045752451,
+    "lightnessContrast": 29.112746865921874,
+    "originalFilename": "动物6.jpg",
+    "localFile": "纹样\\动物\\动物6.jpg",
+    "sourceSHA256": "cdc3649d0a547cdab9569491edaaaa5119e02c6a624747111a1a5c8383548561",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-006.png"
+  },
+  {
+    "id": "DJ-ANI-007",
+    "category": "动物",
+    "chromaticPixelRatio": 0.6073898565573771,
+    "colorShares": {
+      "red": 0.9998734844491302,
+      "orange_gold": 0.00012651555086979442,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 66.65090368691222,
+    "lightnessContrast": 23.569962711586214,
+    "originalFilename": "动物7.jpg",
+    "localFile": "纹样\\动物\\动物7.jpg",
+    "sourceSHA256": "513fe3df3abffc77f0790d7615ebe74708ea904a76b2c8de2c6e7ac6b75ee97d",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-007.png"
+  },
+  {
+    "id": "DJ-ANI-008",
+    "category": "动物",
+    "chromaticPixelRatio": 0.4369140625,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 71.6367516484358,
+    "lightnessContrast": 29.682004979178405,
+    "originalFilename": "动物8.jpg",
+    "localFile": "纹样\\动物\\动物8.jpg",
+    "sourceSHA256": "d4dba9ab283b312e683ffa470be17a1b3c819644908df5636f778ad13289bbf8",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-008.png"
+  },
+  {
+    "id": "DJ-ANI-009",
+    "category": "动物",
+    "chromaticPixelRatio": 0.6361631944444445,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 1.0
+    },
+    "present": [
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 73.38941319566142,
+    "lightnessContrast": 18.451776479251066,
+    "originalFilename": "动物9.jpg",
+    "localFile": "纹样\\动物\\动物9.jpg",
+    "sourceSHA256": "bcda1525fa57c0267d57f714a68d2c8e763ad710daf7f9bc9a2cc90329bf0701",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-009.png"
+  },
+  {
+    "id": "DJ-ANI-010",
+    "category": "动物",
+    "chromaticPixelRatio": 0.614559659090909,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.00020224199699526177,
+      "teal": 0.9997977580030047,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "teal"
+    ],
+    "dominant": "teal",
+    "meanLightness": 52.625174319972814,
+    "lightnessContrast": 33.539605839032376,
+    "originalFilename": "动物10.jpg",
+    "localFile": "纹样\\动物\\动物10.jpg",
+    "sourceSHA256": "7c88efbcdfa89bc70855f0f0ba55532d85074b5ba1b133366ae50aee936c76a0",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-010.png"
+  },
+  {
+    "id": "DJ-ANI-011",
+    "category": "动物",
+    "chromaticPixelRatio": 0.6861557262569833,
+    "colorShares": {
+      "red": 0.9999745566496197,
+      "orange_gold": 2.544335038037809e-05,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 63.82323046832936,
+    "lightnessContrast": 23.386692175999983,
+    "originalFilename": "动物11.jpg",
+    "localFile": "纹样\\动物\\动物11.jpg",
+    "sourceSHA256": "96f90920f74c086c4d246c03bce9020cb7545a9b816f3319ecbc83d09b378294",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-011.png"
+  },
+  {
+    "id": "DJ-ANI-012",
+    "category": "动物",
+    "chromaticPixelRatio": 0.6351825842696629,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.04347705914870094,
+      "blue": 0.9565229408512991,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 71.3849482276079,
+    "lightnessContrast": 22.2462550404182,
+    "originalFilename": "动物12.jpg",
+    "localFile": "纹样\\动物\\动物12.jpg",
+    "sourceSHA256": "13ca97403fa66c89b0f4b441797d870392e7d8b6a86d729c4401d8d1dc0e52b2",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-012.png"
+  },
+  {
+    "id": "DJ-ANI-013",
+    "category": "动物",
+    "chromaticPixelRatio": 0.598929794520548,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 71.22593757458085,
+    "lightnessContrast": 23.096647402628957,
+    "originalFilename": "动物13.jpg",
+    "localFile": "纹样\\动物\\动物13.jpg",
+    "sourceSHA256": "1c5df6f1e8cb0a5a32ff21d4e6513c40715d859204e9ab878f6fba5f16b22203",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-013.png"
+  },
+  {
+    "id": "DJ-ANI-014",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5098651960784314,
+    "colorShares": {
+      "red": 0.8739935103953852,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0991467371710131,
+      "blue": 0.002884268717702199,
+      "purple": 0.0,
+      "magenta": 0.023975483715899533
+    },
+    "present": [
+      "red",
+      "teal"
+    ],
+    "dominant": "red",
+    "meanLightness": 76.84672123027441,
+    "lightnessContrast": 21.452538644330897,
+    "originalFilename": "动物14.jpg",
+    "localFile": "纹样\\动物\\动物14.jpg",
+    "sourceSHA256": "d363a0be16947fce3650187cde77db1c8c216ce62411fe87e791f0d57ebe64e2",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-014.png"
+  },
+  {
+    "id": "DJ-ANI-015",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5879105839416059,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 3.879878947776829e-05,
+      "blue": 0.9999612012105222,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 60.52957573759327,
+    "lightnessContrast": 30.2926618597231,
+    "originalFilename": "动物15(1).jpg",
+    "localFile": "纹样\\动物\\动物15(1).jpg",
+    "sourceSHA256": "5a74c708994c90b691ebef5288e988de771cd7e507eeaefb89d1bf5ea378097d",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-015.png"
+  },
+  {
+    "id": "DJ-ANI-016",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5763973577235773,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 61.78126075036489,
+    "lightnessContrast": 29.990050860023405,
+    "originalFilename": "动物15.jpg",
+    "localFile": "纹样\\动物\\动物15.jpg",
+    "sourceSHA256": "3cf35079f3f1fe78f9256c8ceaf9fd3b4db116190fedaa849b89bc6c8a1da081",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-016.png"
+  },
+  {
+    "id": "DJ-ANI-017",
+    "category": "动物",
+    "chromaticPixelRatio": 0.4991413738019169,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 1.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 86.27675427895402,
+    "lightnessContrast": 16.70097933976612,
+    "originalFilename": "动物16.jpg",
+    "localFile": "纹样\\动物\\动物16.jpg",
+    "sourceSHA256": "4e8ca24bb35b8628db032663b399b226247a9d3d637dbc3801668ca5661814b0",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-017.png"
+  },
+  {
+    "id": "DJ-ANI-018",
+    "category": "动物",
+    "chromaticPixelRatio": 0.4965328467153285,
+    "colorShares": {
+      "red": 0.9967383314957736,
+      "orange_gold": 0.0032616685042263873,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 74.10087484399929,
+    "lightnessContrast": 24.230619587115264,
+    "originalFilename": "动物17.jpg",
+    "localFile": "纹样\\动物\\动物17.jpg",
+    "sourceSHA256": "73c62cd6c13f036e6be046db95652505654f524cd75a664d4bdadcd18bf7c812",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-018.png"
+  },
+  {
+    "id": "DJ-ANI-019",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5954678362573099,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 1.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "teal"
+    ],
+    "dominant": "teal",
+    "meanLightness": 70.07073455537119,
+    "lightnessContrast": 23.661879385068453,
+    "originalFilename": "动物18.jpg",
+    "localFile": "纹样\\动物\\动物18.jpg",
+    "sourceSHA256": "a8a7ab8964c09536c22502a481284c466832deedf4fceba7882900d4379cb279",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-019.png"
+  },
+  {
+    "id": "DJ-ANI-020",
+    "category": "动物",
+    "chromaticPixelRatio": 0.4403515625,
+    "colorShares": {
+      "red": 0.9997930157603714,
+      "orange_gold": 0.00020698423962861113,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 75.73482470340619,
+    "lightnessContrast": 24.310170712708857,
+    "originalFilename": "动物19.jpg",
+    "localFile": "纹样\\动物\\动物19.jpg",
+    "sourceSHA256": "140c2c42ca416c8d2cbcad1d0ee09fd8d681cecd97c25889fb006b29c0500505",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-020.png"
+  },
+  {
+    "id": "DJ-ANI-021",
+    "category": "动物",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 52.66215514845889,
+    "lightnessContrast": 44.68438409049497,
+    "originalFilename": "动物20.jpg",
+    "localFile": "纹样\\动物\\动物20.jpg",
+    "sourceSHA256": "7eaac9062864f75210186bd2b5efa9fac7d166c4e0abf46fb66589af9f02cd07",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-021.png"
+  },
+  {
+    "id": "DJ-ANI-022",
+    "category": "动物",
+    "chromaticPixelRatio": 0.5303571428571429,
+    "colorShares": {
+      "red": 0.5548668503213958,
+      "orange_gold": 0.0006887052341597796,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0035965717783899604,
+      "magenta": 0.44084787266605446
+    },
+    "present": [
+      "red",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 65.09262409676076,
+    "lightnessContrast": 27.56054716933256,
+    "originalFilename": "动物21(博)(1）.jpg",
+    "localFile": "纹样\\动物\\动物21(博)(1）.jpg",
+    "sourceSHA256": "22bf1b329c6040a4bc2a92d7c1016f2f2a57568d1899e9da80732ca064ee6aed",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-022.png"
+  },
+  {
+    "id": "DJ-ANI-023",
+    "category": "动物",
+    "chromaticPixelRatio": 0.611205808080808,
+    "colorShares": {
+      "red": 0.5202189743324898,
+      "orange_gold": 0.0957496255745494,
+      "yellow_green": 0.04642875587460621,
+      "teal": 0.21019470123431286,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.12740794298404173
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "teal",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 67.974551874228,
+    "lightnessContrast": 22.71638969145469,
+    "originalFilename": "动物21(博)(2).jpg",
+    "localFile": "纹样\\动物\\动物21(博)(2).jpg",
+    "sourceSHA256": "72bcd47399b744e5dad9eece7f95c236ebaf2b70220f4c2643564d4b5c7427e5",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-023.png"
+  },
+  {
+    "id": "DJ-ANI-024",
+    "category": "动物",
+    "chromaticPixelRatio": 0.4738873106060606,
+    "colorShares": {
+      "red": 0.34235899485437377,
+      "orange_gold": 0.0014987260828295949,
+      "yellow_green": 0.013638407353749313,
+      "teal": 0.6425038717090473,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "teal"
+    ],
+    "dominant": "teal",
+    "meanLightness": 73.76523394491063,
+    "lightnessContrast": 24.774602691074417,
+    "originalFilename": "动物21(博)(3).jpg",
+    "localFile": "纹样\\动物\\动物21(博)(3).jpg",
+    "sourceSHA256": "2191e3b6cfec2b9e17655fb76b92375532484f1b35022f91dc7e0721f651bc75",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-024.png"
+  },
+  {
+    "id": "DJ-ANI-025",
+    "category": "动物",
+    "chromaticPixelRatio": 0.54375,
+    "colorShares": {
+      "red": 0.5242985125084516,
+      "orange_gold": 0.16163793103448276,
+      "yellow_green": 0.0,
+      "teal": 0.1547920892494929,
+      "blue": 4.2258282623394185e-05,
+      "purple": 0.0,
+      "magenta": 0.1592292089249493
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "teal",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 67.34416329996161,
+    "lightnessContrast": 28.659969827309308,
+    "originalFilename": "动物21(博)(4).jpg",
+    "localFile": "纹样\\动物\\动物21(博)(4).jpg",
+    "sourceSHA256": "715fff9e8e44fb94dac615b7ad61b8433308c05ae0552912fc7610a13546a082",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-025.png"
+  },
+  {
+    "id": "DJ-ANI-026",
+    "category": "动物",
+    "chromaticPixelRatio": 0.2117801966292135,
+    "colorShares": {
+      "red": 0.7541241813810826,
+      "orange_gold": 0.10760175744010611,
+      "yellow_green": 0.08986156014258476,
+      "teal": 0.04808090856337561,
+      "blue": 0.00016579623642543314,
+      "purple": 0.0,
+      "magenta": 0.00016579623642543314
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "yellow_green"
+    ],
+    "dominant": "red",
+    "meanLightness": 54.2803696560074,
+    "lightnessContrast": 38.5949641026496,
+    "originalFilename": "动物22.jpg",
+    "localFile": "纹样\\动物\\动物22.jpg",
+    "sourceSHA256": "0261079fa61e8f0a3b0d580b25fa037cadebebd168000e9cc120d2ff45177d59",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ANI-026.png"
+  },
+  {
+    "id": "DJ-GEO-001",
+    "category": "几何",
+    "chromaticPixelRatio": 0.34131510416666666,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 69.42058598895301,
+    "lightnessContrast": 37.226101563991925,
+    "originalFilename": "1.png",
+    "localFile": "纹样\\几何\\1.png",
+    "sourceSHA256": "2af0bf6329f7893a01967e440da61ceb74fb999840b76b23f3638d6e766b9ce1",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-001.png"
+  },
+  {
+    "id": "DJ-GEO-002",
+    "category": "几何",
+    "chromaticPixelRatio": 0.801611328125,
+    "colorShares": {
+      "red": 0.5080709021136627,
+      "orange_gold": 0.049351282207467866,
+      "yellow_green": 0.0011817018943777791,
+      "teal": 0.0692696594992995,
+      "blue": 0.24123774136565754,
+      "purple": 0.025899981726259364,
+      "magenta": 0.10498873119327526
+    },
+    "present": [
+      "red",
+      "teal",
+      "blue",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 52.64946294512285,
+    "lightnessContrast": 23.613998926385918,
+    "originalFilename": "2.png",
+    "localFile": "纹样\\几何\\2.png",
+    "sourceSHA256": "ab8dc49ca1266bf027564c2107b3500ee9ea2e74b67d8efcf2fcec05cbc0ed02",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-002.png"
+  },
+  {
+    "id": "DJ-GEO-003",
+    "category": "几何",
+    "chromaticPixelRatio": 0.7940234375,
+    "colorShares": {
+      "red": 0.3627359341434217,
+      "orange_gold": 0.01598858660894377,
+      "yellow_green": 0.15250651842377133,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.16988898181400763,
+      "magenta": 0.2988799790098555
+    },
+    "present": [
+      "red",
+      "yellow_green",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 63.625228252702314,
+    "lightnessContrast": 21.90054083397366,
+    "originalFilename": "4.png",
+    "localFile": "纹样\\几何\\4.png",
+    "sourceSHA256": "6eef3f3fcc425d70a5acecb6bacf4dae60135543559797debe53eba2f09fd081",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-003.png"
+  },
+  {
+    "id": "DJ-GEO-004",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6526431718061674,
+    "colorShares": {
+      "red": 0.5414276071549106,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.4572856901788728,
+      "purple": 0.00021093486331420858,
+      "magenta": 0.0010757678029024637
+    },
+    "present": [
+      "red",
+      "blue"
+    ],
+    "dominant": "red",
+    "meanLightness": 54.26442307945762,
+    "lightnessContrast": 31.53852248620685,
+    "originalFilename": "7.png",
+    "localFile": "纹样\\几何\\7.png",
+    "sourceSHA256": "77cf083ee71ecd9f7479ef2baf30ec13898eff7560d4ea86d17f210a335c5615",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-004.png"
+  },
+  {
+    "id": "DJ-GEO-005",
+    "category": "几何",
+    "chromaticPixelRatio": 0.4889554794520548,
+    "colorShares": {
+      "red": 0.15721122979046284,
+      "orange_gold": 0.01864822272806864,
+      "yellow_green": 0.15808673320492617,
+      "teal": 0.0,
+      "blue": 0.6518706589622366,
+      "purple": 0.0032393626335142705,
+      "magenta": 0.010943792680791455
+    },
+    "present": [
+      "red",
+      "yellow_green",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 64.62204873863536,
+    "lightnessContrast": 31.8761896204098,
+    "originalFilename": "8.png",
+    "localFile": "纹样\\几何\\8.png",
+    "sourceSHA256": "41c5feef5bb1303e87ebc05868cf503b86e74a6513413edb6c15f7a9fbd6b1ac",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-005.png"
+  },
+  {
+    "id": "DJ-GEO-006",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6341015625,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.006694182632086901,
+      "teal": 0.9932852830653607,
+      "blue": 2.0534302552413807e-05,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "teal"
+    ],
+    "dominant": "teal",
+    "meanLightness": 73.87193035189667,
+    "lightnessContrast": 18.120442771550334,
+    "originalFilename": "9.png",
+    "localFile": "纹样\\几何\\9.png",
+    "sourceSHA256": "20b89b77e6ec931d0a182508edb27d8f4b62f09ad656ce7429e48bcb744403c5",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-006.png"
+  },
+  {
+    "id": "DJ-GEO-007",
+    "category": "几何",
+    "chromaticPixelRatio": 0.7115798611111112,
+    "colorShares": {
+      "red": 0.1943055115036475,
+      "orange_gold": 0.10844902042110913,
+      "yellow_green": 0.004172054553882938,
+      "teal": 0.11435333154414815,
+      "blue": 0.3679703320565057,
+      "purple": 0.08119647693171006,
+      "magenta": 0.12955327298899652
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "teal",
+      "blue",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 45.979408832160004,
+    "lightnessContrast": 28.477727566513764,
+    "originalFilename": "10.png",
+    "localFile": "纹样\\几何\\10.png",
+    "sourceSHA256": "cb9a2fbc6cd2fedca12889e33b191847f4fefdc893db68325810f255c483a3a3",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-007.png"
+  },
+  {
+    "id": "DJ-GEO-008",
+    "category": "几何",
+    "chromaticPixelRatio": 0.5960507539185494,
+    "colorShares": {
+      "red": 0.001312038470730233,
+      "orange_gold": 0.548246314292772,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.44922537891339664,
+      "purple": 6.401412226847975e-05,
+      "magenta": 0.0011522542008326354
+    },
+    "present": [
+      "orange_gold",
+      "blue"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 61.57375877663079,
+    "lightnessContrast": 30.716066034800665,
+    "originalFilename": "11.png",
+    "localFile": "纹样\\几何\\11.png",
+    "sourceSHA256": "1b131fb4cf28be0a8ae33c6023600e45afde4b5c7627d330865ac3b2b91dad0b",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-008.png"
+  },
+  {
+    "id": "DJ-GEO-009",
+    "category": "几何",
+    "chromaticPixelRatio": 0.48243199481865284,
+    "colorShares": {
+      "red": 0.07950998489679477,
+      "orange_gold": 0.0,
+      "yellow_green": 0.09139117301560665,
+      "teal": 0.09931196509481456,
+      "blue": 0.7206578284947138,
+      "purple": 0.00154388320187951,
+      "magenta": 0.007585165296190636
+    },
+    "present": [
+      "red",
+      "yellow_green",
+      "teal",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 66.45843184691584,
+    "lightnessContrast": 30.853513479214893,
+    "originalFilename": "12.png",
+    "localFile": "纹样\\几何\\12.png",
+    "sourceSHA256": "72a0cd0652b7cdcb650f93c4d5e8a1cb6376e7cec3a05b80d174235ec671c440",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-009.png"
+  },
+  {
+    "id": "DJ-GEO-010",
+    "category": "几何",
+    "chromaticPixelRatio": 0.42519109712230213,
+    "colorShares": {
+      "red": 0.9999471249173827,
+      "orange_gold": 5.287508261731659e-05,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 77.94811641552184,
+    "lightnessContrast": 24.82361570147389,
+    "originalFilename": "13.png",
+    "localFile": "纹样\\几何\\13.png",
+    "sourceSHA256": "8624a22521f37989cb4b3be747d29abf75308492b120fc02ca78d2d133fe41c3",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-010.png"
+  },
+  {
+    "id": "DJ-GEO-011",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6573953644571574,
+    "colorShares": {
+      "red": 0.09959335735997092,
+      "orange_gold": 0.1136230916579269,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.5845079371102069,
+      "purple": 0.0948113489994599,
+      "magenta": 0.1074642648724353
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 58.76953835653419,
+    "lightnessContrast": 27.026462365657256,
+    "originalFilename": "14.png",
+    "localFile": "纹样\\几何\\14.png",
+    "sourceSHA256": "ca54b9c1441b146aa04863900879dc65cce0b22e0bca1c7d1506630ebeb902c2",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-011.png"
+  },
+  {
+    "id": "DJ-GEO-012",
+    "category": "几何",
+    "chromaticPixelRatio": 0.55498046875,
+    "colorShares": {
+      "red": 0.19493225409114903,
+      "orange_gold": 0.12266408587013901,
+      "yellow_green": 0.0,
+      "teal": 1.7596339961288052e-05,
+      "blue": 0.6644202005982756,
+      "purple": 0.004715819109625198,
+      "magenta": 0.013250043990849903
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 63.70264444025251,
+    "lightnessContrast": 30.86551997209371,
+    "originalFilename": "15.png",
+    "localFile": "纹样\\几何\\15.png",
+    "sourceSHA256": "e366afd9aa050fbd0faf5179f1f89936f914e8ff0bd5e2594cb56e68de054cf4",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-012.png"
+  },
+  {
+    "id": "DJ-GEO-013",
+    "category": "几何",
+    "chromaticPixelRatio": 0.847734375,
+    "colorShares": {
+      "red": 0.3967683470033484,
+      "orange_gold": 0.10045157128375265,
+      "yellow_green": 0.0007833379412035757,
+      "teal": 0.10267870856756674,
+      "blue": 0.25707308082204405,
+      "purple": 0.017602064325868583,
+      "magenta": 0.12464289005621601
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "teal",
+      "blue",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 57.50190541129174,
+    "lightnessContrast": 20.46547220042852,
+    "originalFilename": "16.png",
+    "localFile": "纹样\\几何\\16.png",
+    "sourceSHA256": "c1624af548d22604ef7ba7d442a2a4cfddaba2434c360ecc42f99444595964c0",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-013.png"
+  },
+  {
+    "id": "DJ-GEO-014",
+    "category": "几何",
+    "chromaticPixelRatio": 0.07458920187793427,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 88.68761232410557,
+    "lightnessContrast": 23.702028183141014,
+    "originalFilename": "17.png",
+    "localFile": "纹样\\几何\\17.png",
+    "sourceSHA256": "aa401599d97876ab557a6bf62370a857490258160dba84c4f2b5bc49da84969e",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-014.png"
+  },
+  {
+    "id": "DJ-GEO-015",
+    "category": "几何",
+    "chromaticPixelRatio": 0.8234895833333333,
+    "colorShares": {
+      "red": 0.31016381000569226,
+      "orange_gold": 0.08071911960027829,
+      "yellow_green": 0.0,
+      "teal": 0.041189678072228196,
+      "blue": 0.3734267282271836,
+      "purple": 0.04019353614572133,
+      "magenta": 0.15430712794889634
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 54.04708071198135,
+    "lightnessContrast": 22.213894574575807,
+    "originalFilename": "18.png",
+    "localFile": "纹样\\几何\\18.png",
+    "sourceSHA256": "4a4f6222c0bb5e248a70c5dda8006f11fc7047bf149521b02e6a83f61af703e0",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-015.png"
+  },
+  {
+    "id": "DJ-GEO-016",
+    "category": "几何",
+    "chromaticPixelRatio": 0.7094850352112676,
+    "colorShares": {
+      "red": 0.22866714228108811,
+      "orange_gold": 0.0706597599181116,
+      "yellow_green": 0.11017711467477279,
+      "teal": 0.1363876050745991,
+      "blue": 0.2137473246688793,
+      "purple": 0.14367691305561586,
+      "magenta": 0.09668414032693322
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "yellow_green",
+      "teal",
+      "blue",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 60.86065992679985,
+    "lightnessContrast": 16.94561949368615,
+    "originalFilename": "19.jpg",
+    "localFile": "纹样\\几何\\19.jpg",
+    "sourceSHA256": "b3182e54e09b68e1e0756de405cbc9b3dadeef0b5cef91ded33e3b7490cebba7",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-016.png"
+  },
+  {
+    "id": "DJ-GEO-017",
+    "category": "几何",
+    "chromaticPixelRatio": 0.82841796875,
+    "colorShares": {
+      "red": 0.024802546269008605,
+      "orange_gold": 0.10012967110691973,
+      "yellow_green": 0.004066957444300365,
+      "teal": 0.1880231050335966,
+      "blue": 0.5782506188848284,
+      "purple": 0.0717199104090534,
+      "magenta": 0.03300719085229282
+    },
+    "present": [
+      "orange_gold",
+      "teal",
+      "blue",
+      "purple"
+    ],
+    "dominant": "blue",
+    "meanLightness": 50.769375559883116,
+    "lightnessContrast": 25.100379174319883,
+    "originalFilename": "20.jpg",
+    "localFile": "纹样\\几何\\20.jpg",
+    "sourceSHA256": "cab4e4b9a4576b57314b6b100ded71821f19c83066502a82a2c4428a1ba6c8bc",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-017.png"
+  },
+  {
+    "id": "DJ-GEO-018",
+    "category": "几何",
+    "chromaticPixelRatio": 0.0490506329113924,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 1.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 50.529672884958345,
+    "lightnessContrast": 25.924782478405554,
+    "originalFilename": "21.jpg",
+    "localFile": "纹样\\几何\\21.jpg",
+    "sourceSHA256": "430fe1c3547abb67d8aab78d4027904caf49f76f44fb425617f702755cf2e60b",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-018.png"
+  },
+  {
+    "id": "DJ-GEO-019",
+    "category": "几何",
+    "chromaticPixelRatio": 0.4217708333333333,
+    "colorShares": {
+      "red": 0.13106116736642792,
+      "orange_gold": 0.09286243516917757,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.7289042561949453,
+      "purple": 0.001975796492961225,
+      "magenta": 0.04519634477648802
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 67.62228142467127,
+    "lightnessContrast": 23.045725622486938,
+    "originalFilename": "22.jpg",
+    "localFile": "纹样\\几何\\22.jpg",
+    "sourceSHA256": "13ab8e3cd557609165905b847be8c2451f95a816ef3f0d624557a707587d94ae",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-019.png"
+  },
+  {
+    "id": "DJ-GEO-020",
+    "category": "几何",
+    "chromaticPixelRatio": 0.5010243055555555,
+    "colorShares": {
+      "red": 0.5760421359021449,
+      "orange_gold": 0.12866003673030943,
+      "yellow_green": 0.07564364669600471,
+      "teal": 0.01150421012509096,
+      "blue": 0.14058006167919887,
+      "purple": 0.0022869815308915764,
+      "magenta": 0.06528292733635954
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "yellow_green",
+      "blue",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 57.286120706335126,
+    "lightnessContrast": 30.13377837534477,
+    "originalFilename": "23.jpg",
+    "localFile": "纹样\\几何\\23.jpg",
+    "sourceSHA256": "511a38b42d26b4e367fbf9557e318fe7c83d33c714f2098dbc0dc254febcd977",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-020.png"
+  },
+  {
+    "id": "DJ-GEO-021",
+    "category": "几何",
+    "chromaticPixelRatio": 0.8074652777777778,
+    "colorShares": {
+      "red": 0.09681788862610191,
+      "orange_gold": 0.04181896366372823,
+      "yellow_green": 0.05813803483121909,
+      "teal": 0.08585250483766932,
+      "blue": 0.508449795742851,
+      "purple": 0.07581165340786927,
+      "magenta": 0.13311115889056116
+    },
+    "present": [
+      "red",
+      "yellow_green",
+      "teal",
+      "blue",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 44.12968323312398,
+    "lightnessContrast": 27.50983303989119,
+    "originalFilename": "24.jpg",
+    "localFile": "纹样\\几何\\24.jpg",
+    "sourceSHA256": "be3ca1129e6aa3a2a762f940de48995d3f2e81a3aa1debabe640f7d917ff4d80",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-021.png"
+  },
+  {
+    "id": "DJ-GEO-022",
+    "category": "几何",
+    "chromaticPixelRatio": 0.08804744525547445,
+    "colorShares": {
+      "red": 0.20829015544041452,
+      "orange_gold": 0.06606217616580311,
+      "yellow_green": 0.0,
+      "teal": 0.011139896373056995,
+      "blue": 0.1077720207253886,
+      "purple": 0.06036269430051813,
+      "magenta": 0.5463730569948186
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 74.52796065104876,
+    "lightnessContrast": 34.227137772623266,
+    "originalFilename": "25.jpg",
+    "localFile": "纹样\\几何\\25.jpg",
+    "sourceSHA256": "e5078ddd2bb61984b74bb65cb02ade5267b7ba780c89c311cb9ce4110ccfb7c5",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-022.png"
+  },
+  {
+    "id": "DJ-GEO-023",
+    "category": "几何",
+    "chromaticPixelRatio": 0.34760416666666666,
+    "colorShares": {
+      "red": 0.1780791129757267,
+      "orange_gold": 0.0034087503745879534,
+      "yellow_green": 0.5125486964339226,
+      "teal": 0.0018729397662571171,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.30409050044950553
+    },
+    "present": [
+      "red",
+      "yellow_green",
+      "magenta"
+    ],
+    "dominant": "yellow_green",
+    "meanLightness": 75.94630343781573,
+    "lightnessContrast": 29.57474630460749,
+    "originalFilename": "26.jpg",
+    "localFile": "纹样\\几何\\26.jpg",
+    "sourceSHA256": "47958c0d6fff6762911b2fa3fe767f092d23a6e6104b8778f4c108af6495c177",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-023.png"
+  },
+  {
+    "id": "DJ-GEO-024",
+    "category": "几何",
+    "chromaticPixelRatio": 0.46447916666666667,
+    "colorShares": {
+      "red": 0.22404126485759138,
+      "orange_gold": 0.27438887642969273,
+      "yellow_green": 0.0,
+      "teal": 0.0014577259475218659,
+      "blue": 0.49401958585632055,
+      "purple": 0.0,
+      "magenta": 0.006092546908873439
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 67.20404137661265,
+    "lightnessContrast": 21.01197309418194,
+    "originalFilename": "27.jpg",
+    "localFile": "纹样\\几何\\27.jpg",
+    "sourceSHA256": "a41c1ebdcfa33ce47c88746c5c22728f1cc51fc97a01d2350504b42ddf436f6a",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-024.png"
+  },
+  {
+    "id": "DJ-GEO-025",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6884201388888889,
+    "colorShares": {
+      "red": 0.11126522583411091,
+      "orange_gold": 0.1034221874763574,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.49844904546944746,
+      "purple": 0.129019241923688,
+      "magenta": 0.15784429929639623
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 45.160051086192546,
+    "lightnessContrast": 27.591563821317777,
+    "originalFilename": "28.jpg",
+    "localFile": "纹样\\几何\\28.jpg",
+    "sourceSHA256": "6a48874b3e77c472d90efe542327b9452c5bd1aa2762753a3fb9ae512eaad67c",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-025.png"
+  },
+  {
+    "id": "DJ-GEO-026",
+    "category": "几何",
+    "chromaticPixelRatio": 0.39057291666666666,
+    "colorShares": {
+      "red": 0.7236520424945548,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0023558696715117572,
+      "teal": 0.18344668177979287,
+      "blue": 0.09054540605414055,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "teal",
+      "blue"
+    ],
+    "dominant": "red",
+    "meanLightness": 73.10178797019947,
+    "lightnessContrast": 26.735678703185414,
+    "originalFilename": "29.jpg",
+    "localFile": "纹样\\几何\\29.jpg",
+    "sourceSHA256": "ca0a9e0e9856bb4bdf7703b3a662ab5f9897dee01887603fa692af5bb92621a3",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-026.png"
+  },
+  {
+    "id": "DJ-GEO-027",
+    "category": "几何",
+    "chromaticPixelRatio": 0.46982361963190183,
+    "colorShares": {
+      "red": 0.4139394434016159,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0021219293234309967,
+      "teal": 0.1596343752550396,
+      "blue": 0.4243042520199135,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "teal",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 74.03985084540149,
+    "lightnessContrast": 25.715851943774684,
+    "originalFilename": "30.jpg",
+    "localFile": "纹样\\几何\\30.jpg",
+    "sourceSHA256": "8edba4787a05b2d3da59c41383828873edae3671a39dd3dc48bb8bf8d16568e7",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-027.png"
+  },
+  {
+    "id": "DJ-GEO-028",
+    "category": "几何",
+    "chromaticPixelRatio": 0.4731470352564103,
+    "colorShares": {
+      "red": 0.19522005122885752,
+      "orange_gold": 0.0002116894938504202,
+      "yellow_green": 0.035288638624865046,
+      "teal": 0.0545100446664832,
+      "blue": 0.7147695759859438,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "teal",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 71.70133942399353,
+    "lightnessContrast": 27.625218662897247,
+    "originalFilename": "31.jpg",
+    "localFile": "纹样\\几何\\31.jpg",
+    "sourceSHA256": "a95359948c4de01de44fa24c256bad391c783dec47a97a6981b1feb5950f3475",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-028.png"
+  },
+  {
+    "id": "DJ-GEO-029",
+    "category": "几何",
+    "chromaticPixelRatio": 0.5491847826086956,
+    "colorShares": {
+      "red": 0.27610094012864916,
+      "orange_gold": 0.00017671591150067152,
+      "yellow_green": 0.01601046158196084,
+      "teal": 0.04308333922386372,
+      "blue": 0.37202233689121367,
+      "purple": 0.2840531561461794,
+      "magenta": 0.008553050116632502
+    },
+    "present": [
+      "red",
+      "blue",
+      "purple"
+    ],
+    "dominant": "blue",
+    "meanLightness": 68.6592882298265,
+    "lightnessContrast": 26.623136733393977,
+    "originalFilename": "32.jpg",
+    "localFile": "纹样\\几何\\32.jpg",
+    "sourceSHA256": "4874ced9d057e3669ddb1890bd35da66f098421ea00c7bc66b7514f9b4115514",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-029.png"
+  },
+  {
+    "id": "DJ-GEO-030",
+    "category": "几何",
+    "chromaticPixelRatio": 0.5198220802919709,
+    "colorShares": {
+      "red": 0.04449515116942385,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.4997147746719909,
+      "purple": 0.003598227214884374,
+      "magenta": 0.4521918469437009
+    },
+    "present": [
+      "blue",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 69.17090502192309,
+    "lightnessContrast": 27.307965860152663,
+    "originalFilename": "33.jpg",
+    "localFile": "纹样\\几何\\33.jpg",
+    "sourceSHA256": "09e31ffee62be651a08af662262af9c1093b9a63ea74e766c91a4e25c1b08bda",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-030.png"
+  },
+  {
+    "id": "DJ-GEO-031",
+    "category": "几何",
+    "chromaticPixelRatio": 0.14621478873239438,
+    "colorShares": {
+      "red": 0.6374673891230183,
+      "orange_gold": 0.2006823198876179,
+      "yellow_green": 0.15291992775436483,
+      "teal": 0.008227975115392335,
+      "blue": 0.00010034115994380895,
+      "purple": 0.0,
+      "magenta": 0.0006020469596628537
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "yellow_green"
+    ],
+    "dominant": "red",
+    "meanLightness": 62.316141988787,
+    "lightnessContrast": 34.25846953719427,
+    "originalFilename": "34.jpg",
+    "localFile": "纹样\\几何\\34.jpg",
+    "sourceSHA256": "a23315ad0c48673fadff4c6464c99fefa07a23cd9738b6036f90f14eadefc81c",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-031.png"
+  },
+  {
+    "id": "DJ-GEO-032",
+    "category": "几何",
+    "chromaticPixelRatio": 0.19826822916666667,
+    "colorShares": {
+      "red": 0.9984895251855257,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 6.567281802062127e-05,
+      "blue": 0.0011164379063505615,
+      "purple": 0.0,
+      "magenta": 0.00032836409010310633
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 62.96569734410397,
+    "lightnessContrast": 37.44256728368838,
+    "originalFilename": "35.jpg",
+    "localFile": "纹样\\几何\\35.jpg",
+    "sourceSHA256": "5a520d97de38b6bc3103e27b25e85831817e5cf10ed9837826c266d5d98addbc",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-032.png"
+  },
+  {
+    "id": "DJ-GEO-033",
+    "category": "几何",
+    "chromaticPixelRatio": 0.8240610328638498,
+    "colorShares": {
+      "red": 0.07440179461615154,
+      "orange_gold": 0.058787921948440396,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.8509115510611024,
+      "purple": 0.007068081469876086,
+      "magenta": 0.008830650904429568
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 48.86946506526268,
+    "lightnessContrast": 25.749824893029057,
+    "originalFilename": "36.jpg",
+    "localFile": "纹样\\几何\\36.jpg",
+    "sourceSHA256": "8858cb5d5976b0e3100afa4d0a5dc1014d7a2e9341968d0e2f7eddb8d1e86794",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-033.png"
+  },
+  {
+    "id": "DJ-GEO-034",
+    "category": "几何",
+    "chromaticPixelRatio": 0.7425138888888889,
+    "colorShares": {
+      "red": 0.06193299788630965,
+      "orange_gold": 0.22758646489964648,
+      "yellow_green": 0.0,
+      "teal": 0.15948074297151194,
+      "blue": 0.5283851779802099,
+      "purple": 0.017190101195263836,
+      "magenta": 0.005424515067058229
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "teal",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 40.65978223334353,
+    "lightnessContrast": 30.61764418041483,
+    "originalFilename": "37.jpg",
+    "localFile": "纹样\\几何\\37.jpg",
+    "sourceSHA256": "60815ff552230e2fd899e995e1cad87c7ef4bb160941c3e4147b7633dc8f45bf",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-034.png"
+  },
+  {
+    "id": "DJ-GEO-035",
+    "category": "几何",
+    "chromaticPixelRatio": 2.7412280701754386e-05,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 1.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 33.098840151574414,
+    "lightnessContrast": 42.08047659388227,
+    "originalFilename": "38.jpg",
+    "localFile": "纹样\\几何\\38.jpg",
+    "sourceSHA256": "6089e618a6091c63abf8f7fb829235614205891a20c5b6e46a71328887451ebc",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-035.png"
+  },
+  {
+    "id": "DJ-GEO-036",
+    "category": "几何",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 32.63784161499261,
+    "lightnessContrast": 39.56021020569434,
+    "originalFilename": "39.jpg",
+    "localFile": "纹样\\几何\\39.jpg",
+    "sourceSHA256": "9d54c7f556fbe93129b8b72d44672b7e4bf65c332a07409d0a9f2b1e31addb13",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-036.png"
+  },
+  {
+    "id": "DJ-GEO-037",
+    "category": "几何",
+    "chromaticPixelRatio": 0.2689827127659574,
+    "colorShares": {
+      "red": 0.9944382647385984,
+      "orange_gold": 0.005438141144481523,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.00012359411692003462
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 53.88846516583501,
+    "lightnessContrast": 40.196142155602125,
+    "originalFilename": "40.jpg",
+    "localFile": "纹样\\几何\\40.jpg",
+    "sourceSHA256": "fe12fcd0320195469c87c0cbcb30ead7c1cc302d4bae1db5a375075cfeb0ad27",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-037.png"
+  },
+  {
+    "id": "DJ-GEO-038",
+    "category": "几何",
+    "chromaticPixelRatio": 0.33001953125,
+    "colorShares": {
+      "red": 0.7055098538202048,
+      "orange_gold": 0.2906433094632183,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.003846836716576907,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "red",
+    "meanLightness": 85.80283190231805,
+    "lightnessContrast": 22.078397755139942,
+    "originalFilename": "41.jpg",
+    "localFile": "纹样\\几何\\41.jpg",
+    "sourceSHA256": "9aed26d14a9616b1b4836b7c01466ee91a47d841f1135eceb0ed27435555f1f8",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-038.png"
+  },
+  {
+    "id": "DJ-GEO-039",
+    "category": "几何",
+    "chromaticPixelRatio": 0.14534395973154363,
+    "colorShares": {
+      "red": 0.010461760461760462,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.9895382395382395
+    },
+    "present": [
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 91.12510811268645,
+    "lightnessContrast": 16.109013956825848,
+    "originalFilename": "42.jpg",
+    "localFile": "纹样\\几何\\42.jpg",
+    "sourceSHA256": "455bb2e30d6aa7acb56a61e95aa5f8d81919cefe52d7ddd2eacb20a9485a1fee",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-039.png"
+  },
+  {
+    "id": "DJ-GEO-040",
+    "category": "几何",
+    "chromaticPixelRatio": 0.4257728494623656,
+    "colorShares": {
+      "red": 0.08460263594033621,
+      "orange_gold": 0.018625207165969538,
+      "yellow_green": 0.8967721568936943,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "yellow_green"
+    ],
+    "dominant": "yellow_green",
+    "meanLightness": 66.9153114650441,
+    "lightnessContrast": 26.42867013457031,
+    "originalFilename": "43.jpg",
+    "localFile": "纹样\\几何\\43.jpg",
+    "sourceSHA256": "8b69ff44d062de4d9f0803a0a5c310263533ce09824db0a20a650044631cc618",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-040.png"
+  },
+  {
+    "id": "DJ-GEO-041",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6439583333333333,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.5459937452820015,
+      "yellow_green": 0.4483446565297099,
+      "teal": 5.391998274560552e-05,
+      "blue": 0.005472878248678961,
+      "purple": 0.0001347999568640138,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold",
+      "yellow_green"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 86.91051912569309,
+    "lightnessContrast": 15.210788262576814,
+    "originalFilename": "44.jpg",
+    "localFile": "纹样\\几何\\44.jpg",
+    "sourceSHA256": "8c2045011b657bfe5fcafebc80a7b1dcc84dfee9aafc7ab5a0f365259ee2056f",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-041.png"
+  },
+  {
+    "id": "DJ-GEO-042",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6158482142857142,
+    "colorShares": {
+      "red": 0.9190973083306309,
+      "orange_gold": 0.07517979435722325,
+      "yellow_green": 0.0,
+      "teal": 0.005360447149043322,
+      "blue": 0.0003624501631025734,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "red",
+    "meanLightness": 67.1476859273209,
+    "lightnessContrast": 23.6334479968939,
+    "originalFilename": "45.jpg",
+    "localFile": "纹样\\几何\\45.jpg",
+    "sourceSHA256": "1d02bf6afa229ab5f3cce86951369477a80d5b5a32526978e5684ec9bed27b41",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-042.png"
+  },
+  {
+    "id": "DJ-GEO-043",
+    "category": "几何",
+    "chromaticPixelRatio": 0.6063286163522013,
+    "colorShares": {
+      "red": 0.1674068071312804,
+      "orange_gold": 0.0023500810372771475,
+      "yellow_green": 0.0,
+      "teal": 8.103727714748784e-05,
+      "blue": 0.0023176661264181523,
+      "purple": 4.8622366288492704e-05,
+      "magenta": 0.8277957860615883
+    },
+    "present": [
+      "red",
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 55.6551926133362,
+    "lightnessContrast": 32.453953744006604,
+    "originalFilename": "46.png",
+    "localFile": "纹样\\几何\\46.png",
+    "sourceSHA256": "cf347629a0bc0bf4702c99f6603cc8fb944e8d97d7b161f4752555168f1298f7",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-043.png"
+  },
+  {
+    "id": "DJ-GEO-044",
+    "category": "几何",
+    "chromaticPixelRatio": 0.976436170212766,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 1.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 78.69199495214342,
+    "lightnessContrast": 6.890173017130556,
+    "originalFilename": "47.jpg",
+    "localFile": "纹样\\几何\\47.jpg",
+    "sourceSHA256": "6ab1ebedacafa5e9fe9b316b64d94f692cc8a0634d56709eb0a8728f77fb763e",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-044.png"
+  },
+  {
+    "id": "DJ-GEO-045",
+    "category": "几何",
+    "chromaticPixelRatio": 0.07370897683397683,
+    "colorShares": {
+      "red": 0.6672123097069896,
+      "orange_gold": 0.0004910787362907187,
+      "yellow_green": 0.0,
+      "teal": 0.3313144540841382,
+      "blue": 0.0001636929120969062,
+      "purple": 0.0,
+      "magenta": 0.000818464560484531
+    },
+    "present": [
+      "red",
+      "teal"
+    ],
+    "dominant": "red",
+    "meanLightness": 95.08810468612,
+    "lightnessContrast": 11.346167689174298,
+    "originalFilename": "48.jpg",
+    "localFile": "纹样\\几何\\48.jpg",
+    "sourceSHA256": "d5e2e54e1b31de3d1ed2f8767d4a8071dcef54d1a840fc2270ba638273f409a3",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-045.png"
+  },
+  {
+    "id": "DJ-GEO-046",
+    "category": "几何",
+    "chromaticPixelRatio": 0.13968321917808219,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 7.661661048115231e-05,
+      "teal": 0.9991572172847073,
+      "blue": 0.0007661661048115232,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "teal"
+    ],
+    "dominant": "teal",
+    "meanLightness": 9.245154861924588,
+    "lightnessContrast": 19.304359357850707,
+    "originalFilename": "49.jpg",
+    "localFile": "纹样\\几何\\49.jpg",
+    "sourceSHA256": "77a097991ecea0595804485f4b4f3d8983be864412f39213744cf91279a363c1",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-046.png"
+  },
+  {
+    "id": "DJ-GEO-047",
+    "category": "几何",
+    "chromaticPixelRatio": 0.3005859375,
+    "colorShares": {
+      "red": 0.9979857050032489,
+      "orange_gold": 0.00198180636777128,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 3.248862897985705e-05
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 60.72812452782295,
+    "lightnessContrast": 37.99171380035661,
+    "originalFilename": "50.jpg",
+    "localFile": "纹样\\几何\\50.jpg",
+    "sourceSHA256": "b81c9369196c67bcf133f7bd7b3d4cda2bf61e1a4e9c8bdffd15bd1d53620f5a",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-047.png"
+  },
+  {
+    "id": "DJ-GEO-048",
+    "category": "几何",
+    "chromaticPixelRatio": 0.18289772727272727,
+    "colorShares": {
+      "red": 0.9989127058092575,
+      "orange_gold": 0.00031065548306927616,
+      "yellow_green": 0.00015532774153463808,
+      "teal": 0.0006213109661385523,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 59.09854227077234,
+    "lightnessContrast": 39.15818516358394,
+    "originalFilename": "51.jpg",
+    "localFile": "纹样\\几何\\51.jpg",
+    "sourceSHA256": "b97ae183a3ed204bffadaeccae12e56a00c5555c97f44edeb88bd2836171c92b",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-048.png"
+  },
+  {
+    "id": "DJ-GEO-049",
+    "category": "几何",
+    "chromaticPixelRatio": 0.7672794117647059,
+    "colorShares": {
+      "red": 0.9982697119735932,
+      "orange_gold": 0.0017302880264068574,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 58.87144005987218,
+    "lightnessContrast": 21.211220575116602,
+    "originalFilename": "52.png",
+    "localFile": "纹样\\几何\\52.png",
+    "sourceSHA256": "1d610e1c6d8af2fde93c70eafecaccf9771bf3cf2824e85ef3977e998c58eb03",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-049.png"
+  },
+  {
+    "id": "DJ-GEO-050",
+    "category": "几何",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 49.44349340753761,
+    "lightnessContrast": 46.59259820079521,
+    "originalFilename": "53.jpg",
+    "localFile": "纹样\\几何\\53.jpg",
+    "sourceSHA256": "76ce6d7b1d3c9a6ee92d875bd5f698df1607ad5815af9b75bcb7309f368a9bbb",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-050.png"
+  },
+  {
+    "id": "DJ-GEO-051",
+    "category": "几何",
+    "chromaticPixelRatio": 0.2961622807017544,
+    "colorShares": {
+      "red": 0.999666790077749,
+      "orange_gold": 0.00029618659755646057,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 3.702332469455757e-05
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 82.5798015460949,
+    "lightnessContrast": 23.308979710195764,
+    "originalFilename": "54.png",
+    "localFile": "纹样\\几何\\54.png",
+    "sourceSHA256": "d2db75b351fca94ac0510f63ebd276ae58490dc9b905b4fa7d81376226b657b5",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-051.png"
+  },
+  {
+    "id": "DJ-GEO-052",
+    "category": "几何",
+    "chromaticPixelRatio": 0.124619140625,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 46.01490246753332,
+    "lightnessContrast": 43.31271320293271,
+    "originalFilename": "55.jpg",
+    "localFile": "纹样\\几何\\55.jpg",
+    "sourceSHA256": "13f3cebb629b1aa2a7c5d512a1d1432851aa221f7582ed1fdefc9e6f569e0d2e",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-052.png"
+  },
+  {
+    "id": "DJ-GEO-053",
+    "category": "几何",
+    "chromaticPixelRatio": 0.27724034926470587,
+    "colorShares": {
+      "red": 0.9997513571754175,
+      "orange_gold": 0.00016576188305499152,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 4.144047076374788e-05,
+      "purple": 0.0,
+      "magenta": 4.144047076374788e-05
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 62.211745963697915,
+    "lightnessContrast": 38.352823719328875,
+    "originalFilename": "56(1).jpg",
+    "localFile": "纹样\\几何\\56(1).jpg",
+    "sourceSHA256": "57d225146cdb12549aa7416c3fa63217d08fc0e8df50ea846fe2b2570eea2629",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-053.png"
+  },
+  {
+    "id": "DJ-GEO-054",
+    "category": "几何",
+    "chromaticPixelRatio": 0.3450347222222222,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 66.8036701654192,
+    "lightnessContrast": 33.45229167942698,
+    "originalFilename": "56.jpg",
+    "localFile": "纹样\\几何\\56.jpg",
+    "sourceSHA256": "506009998a7d0e5249971c2a6de36a3ea1e8376d06eda39a65d7ed46b2e5fb31",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-054.png"
+  },
+  {
+    "id": "DJ-GEO-055",
+    "category": "几何",
+    "chromaticPixelRatio": 0.14024493243243244,
+    "colorShares": {
+      "red": 0.9829117735621801,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.017088226437819935,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 49.087230392872534,
+    "lightnessContrast": 43.191788297999146,
+    "originalFilename": "57.jpg",
+    "localFile": "纹样\\几何\\57.jpg",
+    "sourceSHA256": "bf35cfc247cd165c4641a9e3565c74a6842a0c978dd474ad93b7498d4f517550",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-055.png"
+  },
+  {
+    "id": "DJ-GEO-056",
+    "category": "几何",
+    "chromaticPixelRatio": 0.0375,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 27.381467814542283,
+    "lightnessContrast": 40.6578229195301,
+    "originalFilename": "58.jpg",
+    "localFile": "纹样\\几何\\58.jpg",
+    "sourceSHA256": "81e4b203cca14ef41470fa087e8e61e0f4b57b9a2a557d2503346d5c62f404a1",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-056.png"
+  },
+  {
+    "id": "DJ-GEO-057",
+    "category": "几何",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 38.44487658679778,
+    "lightnessContrast": 43.518930444054966,
+    "originalFilename": "59.jpg",
+    "localFile": "纹样\\几何\\59.jpg",
+    "sourceSHA256": "4cca0b284f6b383b58eff8452db72af8c63efac8d6801bcf13484e0d31d1828b",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-057.png"
+  },
+  {
+    "id": "DJ-GEO-058",
+    "category": "几何",
+    "chromaticPixelRatio": 0.5870703125,
+    "colorShares": {
+      "red": 0.000864994344267749,
+      "orange_gold": 0.9093973872734935,
+      "yellow_green": 0.0011533257923569988,
+      "teal": 0.043338434582030294,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.04524585800785149
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 40.21731216271311,
+    "lightnessContrast": 34.87994239128027,
+    "originalFilename": "60.jpg",
+    "localFile": "纹样\\几何\\60.jpg",
+    "sourceSHA256": "87ac0f41e0f59ab7e191d7b6d8c806fda27768986b6004efe0eea8a0d5f2803f",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-058.png"
+  },
+  {
+    "id": "DJ-GEO-059",
+    "category": "几何",
+    "chromaticPixelRatio": 0.9992700729927008,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.5069165449233016,
+      "yellow_green": 0.023717129291453615,
+      "teal": 0.46936632578524473,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold",
+      "teal"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 48.9354174458099,
+    "lightnessContrast": 10.20061404203679,
+    "originalFilename": "61.jpg",
+    "localFile": "纹样\\几何\\61.jpg",
+    "sourceSHA256": "09edec993854f4f24651d079c95a459e29eaf158993e47d15a0403b5bc1a0338",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-059.png"
+  },
+  {
+    "id": "DJ-GEO-060",
+    "category": "几何",
+    "chromaticPixelRatio": 0.9691832983193277,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.5602536138620569,
+      "yellow_green": 0.021662850717353313,
+      "teal": 0.40162302033517133,
+      "blue": 0.016460515085418556,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold",
+      "teal"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 66.5176093514403,
+    "lightnessContrast": 17.482070836315746,
+    "originalFilename": "62.jpg",
+    "localFile": "纹样\\几何\\62.jpg",
+    "sourceSHA256": "4c8bb5b4e420eb0391d7b416393eb6bf78f411e64a28624286c9afc8cd59b38b",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-060.png"
+  },
+  {
+    "id": "DJ-GEO-061",
+    "category": "几何",
+    "chromaticPixelRatio": 0.9793389423076924,
+    "colorShares": {
+      "red": 0.43449393110050194,
+      "orange_gold": 0.5655060688994981,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 61.49514387471537,
+    "lightnessContrast": 25.060343075590367,
+    "originalFilename": "63.jpg",
+    "localFile": "纹样\\几何\\63.jpg",
+    "sourceSHA256": "ef2e8e625d42d934b9065c32309799b02615035e4631bbeea8d205aba278198e",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-061.png"
+  },
+  {
+    "id": "DJ-GEO-062",
+    "category": "几何",
+    "chromaticPixelRatio": 0.5488829787234043,
+    "colorShares": {
+      "red": 0.3831524372516717,
+      "orange_gold": 0.027497819556158543,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.5893497431921698
+    },
+    "present": [
+      "red",
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 59.28646452803417,
+    "lightnessContrast": 30.641634184518637,
+    "originalFilename": "64.jpg",
+    "localFile": "纹样\\几何\\64.jpg",
+    "sourceSHA256": "b4762eccc6f7aefcc9935e2a1650a7969c0e9dc885809efa3d1b781b7336f7f8",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-062.png"
+  },
+  {
+    "id": "DJ-GEO-063",
+    "category": "几何",
+    "chromaticPixelRatio": 0.938502956081081,
+    "colorShares": {
+      "red": 0.7465774228021823,
+      "orange_gold": 0.0007311997300185612,
+      "yellow_green": 0.0,
+      "teal": 0.25263513133472076,
+      "blue": 4.499690646268069e-05,
+      "purple": 0.0,
+      "magenta": 1.1249226615670172e-05
+    },
+    "present": [
+      "red",
+      "teal"
+    ],
+    "dominant": "red",
+    "meanLightness": 61.48407988732622,
+    "lightnessContrast": 16.09019707036404,
+    "originalFilename": "65.jpg",
+    "localFile": "纹样\\几何\\65.jpg",
+    "sourceSHA256": "5698984908d826c0dda6551405f63fba0d222719d388390712fadb4d7d126765",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-063.png"
+  },
+  {
+    "id": "DJ-GEO-064",
+    "category": "几何",
+    "chromaticPixelRatio": 0.3534298780487805,
+    "colorShares": {
+      "red": 0.8181706152376844,
+      "orange_gold": 0.1810591823531224,
+      "yellow_green": 0.000770202409193136,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "red",
+    "meanLightness": 58.38506106400973,
+    "lightnessContrast": 33.62749005327492,
+    "originalFilename": "66(1).jpg",
+    "localFile": "纹样\\几何\\66(1).jpg",
+    "sourceSHA256": "33c5a3d5aff53aa110a06296dd4ebc8ad6d45dbb1783636ed43c396498cfc5eb",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-064.png"
+  },
+  {
+    "id": "DJ-GEO-065",
+    "category": "几何",
+    "chromaticPixelRatio": 0.40116071428571426,
+    "colorShares": {
+      "red": 0.834440876283743,
+      "orange_gold": 0.1653365552764618,
+      "yellow_green": 0.00015897745699659788,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 6.359098279863915e-05
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "red",
+    "meanLightness": 58.45050516326808,
+    "lightnessContrast": 31.692008084202282,
+    "originalFilename": "66.jpg",
+    "localFile": "纹样\\几何\\66.jpg",
+    "sourceSHA256": "7d26e9f1d37c7c78b9dc17700bb26d0e03ab37dfccf24662bd716e51d18b8483",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-065.png"
+  },
+  {
+    "id": "DJ-GEO-066",
+    "category": "几何",
+    "chromaticPixelRatio": 0.39884072580645163,
+    "colorShares": {
+      "red": 0.32895235688108176,
+      "orange_gold": 0.6710223682547707,
+      "yellow_green": 2.5274864147605207e-05,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 40.408072795808025,
+    "lightnessContrast": 31.54015242494092,
+    "originalFilename": "67、68.jpg",
+    "localFile": "纹样\\几何\\67、68.jpg",
+    "sourceSHA256": "2f6ae531c30e31d185e516415b754398d94ad612c096b6c736ac39796bf75bad",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-066.png"
+  },
+  {
+    "id": "DJ-GEO-067",
+    "category": "几何",
+    "chromaticPixelRatio": 0.8001697284345048,
+    "colorShares": {
+      "red": 0.9118347994260403,
+      "orange_gold": 0.0881652005739597,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "red",
+    "meanLightness": 61.135770307479916,
+    "lightnessContrast": 20.618522944795366,
+    "originalFilename": "69.jpg",
+    "localFile": "纹样\\几何\\69.jpg",
+    "sourceSHA256": "9cb1103c4f46d54893ca389f1324f97c5bee6cf7c086001aa9a0104cd9b0e306",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-GEO-067.png"
+  },
+  {
+    "id": "DJ-BOT-001",
+    "category": "植物",
+    "chromaticPixelRatio": 0.18599609375,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 1.0
+    },
+    "present": [
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 78.79424907243441,
+    "lightnessContrast": 30.794483226428376,
+    "originalFilename": "植物1.jpg",
+    "localFile": "纹样\\植物\\植物1.jpg",
+    "sourceSHA256": "52e1486babbbb6e6b32b7f2c6b96a4cb103bfd20c604974eef8d6bfbe4d0d1a9",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-001.png"
+  },
+  {
+    "id": "DJ-BOT-002",
+    "category": "植物",
+    "chromaticPixelRatio": 0.4048046875,
+    "colorShares": {
+      "red": 0.5755411882016147,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.3026150728553508,
+      "magenta": 0.12184373894303452
+    },
+    "present": [
+      "red",
+      "purple",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 73.8020104715213,
+    "lightnessContrast": 30.72895239302254,
+    "originalFilename": "植物2.jpg",
+    "localFile": "纹样\\植物\\植物2.jpg",
+    "sourceSHA256": "7d280837a10cdfaf37af40c74258eeb62de3c0d681b88b0b5215e6192990505a",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-002.png"
+  },
+  {
+    "id": "DJ-BOT-003",
+    "category": "植物",
+    "chromaticPixelRatio": 0.5246458333333334,
+    "colorShares": {
+      "red": 0.76688639161339,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.03178731684072589,
+      "purple": 0.006929277687328753,
+      "magenta": 0.19439701385855537
+    },
+    "present": [
+      "red",
+      "magenta"
+    ],
+    "dominant": "red",
+    "meanLightness": 51.400044652528905,
+    "lightnessContrast": 27.125006949852814,
+    "originalFilename": "植物3(1).jpg",
+    "localFile": "纹样\\植物\\植物3(1).jpg",
+    "sourceSHA256": "6603fcfa243ef900bd8c03e8f51403a351b40ff543f0753f0cc080ed3d30e919",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-003.png"
+  },
+  {
+    "id": "DJ-BOT-004",
+    "category": "植物",
+    "chromaticPixelRatio": 0.440986328125,
+    "colorShares": {
+      "red": 0.00019930464822729587,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.25597360320659035,
+      "purple": 0.0007750736319950396,
+      "magenta": 0.7430520185131874
+    },
+    "present": [
+      "blue",
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 67.02238579868606,
+    "lightnessContrast": 32.769875084684784,
+    "originalFilename": "植物3(2）.jpg",
+    "localFile": "纹样\\植物\\植物3(2）.jpg",
+    "sourceSHA256": "e2385c619aacd1d4d55cc107264cd8d954897e1cb13cf5e760b3bffe4c2629cf",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-004.png"
+  },
+  {
+    "id": "DJ-BOT-005",
+    "category": "植物",
+    "chromaticPixelRatio": 0.8127207880434782,
+    "colorShares": {
+      "red": 8.358932564311538e-05,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.8530081708565816,
+      "purple": 0.006373686080287547,
+      "magenta": 0.14053455373748772
+    },
+    "present": [
+      "blue",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 38.25722353397153,
+    "lightnessContrast": 26.057835646296706,
+    "originalFilename": "植物4(1).jpg",
+    "localFile": "纹样\\植物\\植物4(1).jpg",
+    "sourceSHA256": "b298d9d8b3c6ffd2b9fec6bf52b3f4e8c464aea850ee851f627a881930c82072",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-005.png"
+  },
+  {
+    "id": "DJ-BOT-006",
+    "category": "植物",
+    "chromaticPixelRatio": 0.27679195804195805,
+    "colorShares": {
+      "red": 0.012474340754776566,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.911495341860098,
+      "purple": 0.00023685457129322596,
+      "magenta": 0.07579346281383231
+    },
+    "present": [
+      "blue",
+      "magenta"
+    ],
+    "dominant": "blue",
+    "meanLightness": 76.31055747577064,
+    "lightnessContrast": 34.790271943308305,
+    "originalFilename": "植物4(2).jpg",
+    "localFile": "纹样\\植物\\植物4(2).jpg",
+    "sourceSHA256": "858b98f902a12c04d037865e7f3a5cc54947d0f8084cc5907122e31d9ea5f543",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-006.png"
+  },
+  {
+    "id": "DJ-BOT-007",
+    "category": "植物",
+    "chromaticPixelRatio": 0.8830583756345177,
+    "colorShares": {
+      "red": 0.33302795142631314,
+      "orange_gold": 0.31177696342602573,
+      "yellow_green": 0.0,
+      "teal": 0.17331321405475317,
+      "blue": 0.17383415966084645,
+      "purple": 0.0012394912696701876,
+      "magenta": 0.00680822016239132
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "teal",
+      "blue"
+    ],
+    "dominant": "red",
+    "meanLightness": 61.13070782912367,
+    "lightnessContrast": 17.66561350148777,
+    "originalFilename": "植物5.jpg",
+    "localFile": "纹样\\植物\\植物5.jpg",
+    "sourceSHA256": "d727c5992b2b0b2f3232ad5ace5ba307a2c7d96df56f094eba854723b28ce44c",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-007.png"
+  },
+  {
+    "id": "DJ-BOT-008",
+    "category": "植物",
+    "chromaticPixelRatio": 0.81841796875,
+    "colorShares": {
+      "red": 0.664737608285803,
+      "orange_gold": 0.033684939025845406,
+      "yellow_green": 0.0,
+      "teal": 1.1932319881631387e-05,
+      "blue": 0.2552323222680954,
+      "purple": 0.0010619764694651933,
+      "magenta": 0.045271221630909485
+    },
+    "present": [
+      "red",
+      "blue"
+    ],
+    "dominant": "red",
+    "meanLightness": 60.150261089507005,
+    "lightnessContrast": 20.89692538207699,
+    "originalFilename": "植物6.jpg",
+    "localFile": "纹样\\植物\\植物6.jpg",
+    "sourceSHA256": "1d57e3e13aee3a4c9718cc0a1c489542bfe52a859d5aaf699c2cb86c174dcb97",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-008.png"
+  },
+  {
+    "id": "DJ-BOT-009",
+    "category": "植物",
+    "chromaticPixelRatio": 0.4653125,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 1.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 81.40264430098256,
+    "lightnessContrast": 18.873324605957244,
+    "originalFilename": "植物7.jpg",
+    "localFile": "纹样\\植物\\植物7.jpg",
+    "sourceSHA256": "1cbc1f466b498861594ae42331ba6a3d029d16abcb5f86356d150881f84afbe8",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-009.png"
+  },
+  {
+    "id": "DJ-BOT-010",
+    "category": "植物",
+    "chromaticPixelRatio": 0.9844716494845361,
+    "colorShares": {
+      "red": 0.4573597748543753,
+      "orange_gold": 0.5426402251456247,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 62.77581201866539,
+    "lightnessContrast": 20.106511734395248,
+    "originalFilename": "植物8.jpg",
+    "localFile": "纹样\\植物\\植物8.jpg",
+    "sourceSHA256": "58d6591d326b07e1cf5b33eb58b8fc4018e82161d0d8c1ee1ed589be3482ede4",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-010.png"
+  },
+  {
+    "id": "DJ-BOT-011",
+    "category": "植物",
+    "chromaticPixelRatio": 0.5895327669902912,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 1.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 84.89295140655314,
+    "lightnessContrast": 13.38784822062506,
+    "originalFilename": "植物9.jpg",
+    "localFile": "纹样\\植物\\植物9.jpg",
+    "sourceSHA256": "f00af0c30be741dde5b5ba5f5fe98a593cc483f8f01dd452b33f4f991ea78084",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-011.png"
+  },
+  {
+    "id": "DJ-BOT-012",
+    "category": "植物",
+    "chromaticPixelRatio": 0.5949548192771085,
+    "colorShares": {
+      "red": 0.8924186811795976,
+      "orange_gold": 0.003417288950765726,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.10416402986963676,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red",
+      "blue"
+    ],
+    "dominant": "red",
+    "meanLightness": 67.09491572696463,
+    "lightnessContrast": 24.79795945551599,
+    "originalFilename": "植物10.jpg",
+    "localFile": "纹样\\植物\\植物10.jpg",
+    "sourceSHA256": "151c9b51cce1053b4385d3e4dda91e36a4c16042341a31d945373c247be18534",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-012.png"
+  },
+  {
+    "id": "DJ-BOT-013",
+    "category": "植物",
+    "chromaticPixelRatio": 0.5639671361502347,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 7.804370447450572e-05,
+      "blue": 0.9999219562955255,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 69.30201474902054,
+    "lightnessContrast": 23.116406310418274,
+    "originalFilename": "植物11.jpg",
+    "localFile": "纹样\\植物\\植物11.jpg",
+    "sourceSHA256": "ce4a13eb12772ad52073ea1c6256dd3973fc2d0f79e68708eeac7596140f6646",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-013.png"
+  },
+  {
+    "id": "DJ-BOT-014",
+    "category": "植物",
+    "chromaticPixelRatio": 0.6429794520547946,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.42751886373723924,
+      "magenta": 0.5724811362627608
+    },
+    "present": [
+      "purple",
+      "magenta"
+    ],
+    "dominant": "magenta",
+    "meanLightness": 47.542193185761995,
+    "lightnessContrast": 36.24828181382831,
+    "originalFilename": "植物12.jpg",
+    "localFile": "纹样\\植物\\植物12.jpg",
+    "sourceSHA256": "3b7a7b38d9e7eb8465e046f39aab8946747d05ef32d319056c7c11142bf1da95",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-014.png"
+  },
+  {
+    "id": "DJ-BOT-015",
+    "category": "植物",
+    "chromaticPixelRatio": 0.5475852272727273,
+    "colorShares": {
+      "red": 0.9997838305231301,
+      "orange_gold": 0.00021616947686986597,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 73.67076973531621,
+    "lightnessContrast": 23.123811478433396,
+    "originalFilename": "植物13.jpg",
+    "localFile": "纹样\\植物\\植物13.jpg",
+    "sourceSHA256": "e9980a90356123ed655d88aa0a98c7d877bf196c96c13d9ddd71aa562ff3bd87",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-015.png"
+  },
+  {
+    "id": "DJ-BOT-016",
+    "category": "植物",
+    "chromaticPixelRatio": 0.45806159420289855,
+    "colorShares": {
+      "red": 0.9997033814514534,
+      "orange_gold": 4.943642475776152e-05,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0002471821237888076
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 74.99150990183092,
+    "lightnessContrast": 24.891525757793183,
+    "originalFilename": "植物14.jpg",
+    "localFile": "纹样\\植物\\植物14.jpg",
+    "sourceSHA256": "0bb977282ec367767df0b46a91c86b27fa1bec348a421796b6d88614f092fc21",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-016.png"
+  },
+  {
+    "id": "DJ-BOT-017",
+    "category": "植物",
+    "chromaticPixelRatio": 0.4503615702479339,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.8720323431586191,
+      "teal": 0.1279676568413809,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "yellow_green",
+      "teal"
+    ],
+    "dominant": "yellow_green",
+    "meanLightness": 56.678074184463014,
+    "lightnessContrast": 36.1510928154689,
+    "originalFilename": "植物15.jpg",
+    "localFile": "纹样\\植物\\植物15.jpg",
+    "sourceSHA256": "c903a1780da49f4e3e824cc0b31c927d92943d5327ee9858517af6799f469769",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-017.png"
+  },
+  {
+    "id": "DJ-BOT-018",
+    "category": "植物",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 23.475233565556348,
+    "lightnessContrast": 38.89371386668067,
+    "originalFilename": "植物16.jpg",
+    "localFile": "纹样\\植物\\植物16.jpg",
+    "sourceSHA256": "392dbaa1cf240f6ba241a872e62730de72d25aa23c580e1fa62ccf1fa6bfacda",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-018.png"
+  },
+  {
+    "id": "DJ-BOT-019",
+    "category": "植物",
+    "chromaticPixelRatio": 0.7670208333333334,
+    "colorShares": {
+      "red": 0.9999728386343265,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 2.7161365673466062e-05
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 60.39401338977667,
+    "lightnessContrast": 21.11954814704497,
+    "originalFilename": "植物17(1).jpg",
+    "localFile": "纹样\\植物\\植物17(1).jpg",
+    "sourceSHA256": "de46d7df35175db61109c8c7d7e0744fd9329172ee0e473a289ee4c81d695a27",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-019.png"
+  },
+  {
+    "id": "DJ-BOT-020",
+    "category": "植物",
+    "chromaticPixelRatio": 0.48980823863636364,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 60.63417678207618,
+    "lightnessContrast": 32.887283082382396,
+    "originalFilename": "植物17(2).jpg",
+    "localFile": "纹样\\植物\\植物17(2).jpg",
+    "sourceSHA256": "34d3219afe1f3fd8ce36c945ad30658cad2bec5d20554eb53364b409bd1dd969",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-020.png"
+  },
+  {
+    "id": "DJ-BOT-021",
+    "category": "植物",
+    "chromaticPixelRatio": 0.23387096774193547,
+    "colorShares": {
+      "red": 0.9999137931034483,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 8.620689655172413e-05
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 44.7263717146899,
+    "lightnessContrast": 39.94708722948791,
+    "originalFilename": "植物18.jpg",
+    "localFile": "纹样\\植物\\植物18.jpg",
+    "sourceSHA256": "48673e9654584643e6c377e3e149aac461fd3833d70d3b5ffc93b5c73d496e03",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-021.png"
+  },
+  {
+    "id": "DJ-BOT-022",
+    "category": "植物",
+    "chromaticPixelRatio": 0.3059895833333333,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 60.355403644240184,
+    "lightnessContrast": 38.385778514646994,
+    "originalFilename": "植物19.jpg",
+    "localFile": "纹样\\植物\\植物19.jpg",
+    "sourceSHA256": "7ff9f806d653ea85e4ccc3a88cedc76458f992e38becb34ed19fafd2aa6e4e47",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-022.png"
+  },
+  {
+    "id": "DJ-BOT-023",
+    "category": "植物",
+    "chromaticPixelRatio": 0.2368939393939394,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 47.19571614468782,
+    "lightnessContrast": 41.20518235061775,
+    "originalFilename": "植物20.jpg",
+    "localFile": "纹样\\植物\\植物20.jpg",
+    "sourceSHA256": "6f04f1ecbd8cf16f5790704f8721f347a15d81630a56bf174c2a2235447aa636",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-023.png"
+  },
+  {
+    "id": "DJ-BOT-024",
+    "category": "植物",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 80.77382419682965,
+    "lightnessContrast": 19.011045751547385,
+    "originalFilename": "植物21.jpg",
+    "localFile": "纹样\\植物\\植物21.jpg",
+    "sourceSHA256": "40d958d3b8e8c48cfa1bae13df6278ae4948dd54bc233bdd6fc56f33c0a67605",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-024.png"
+  },
+  {
+    "id": "DJ-BOT-025",
+    "category": "植物",
+    "chromaticPixelRatio": 0.06339912280701754,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 1.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold"
+    ],
+    "dominant": "orange_gold",
+    "meanLightness": 95.40536838287619,
+    "lightnessContrast": 5.551271880832213,
+    "originalFilename": "植物22.jpg",
+    "localFile": "纹样\\植物\\植物22.jpg",
+    "sourceSHA256": "6f57dba09b4e705e3b49c5672ce69c6ae7625b85176a9a387cafcb7724d9507f",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-025.png"
+  },
+  {
+    "id": "DJ-BOT-026",
+    "category": "植物",
+    "chromaticPixelRatio": 0.332018156424581,
+    "colorShares": {
+      "red": 0.999789672941424,
+      "orange_gold": 5.258176464402145e-05,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.00015774529393206436
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 78.59414919506601,
+    "lightnessContrast": 23.5517769115775,
+    "originalFilename": "植物23.jpg",
+    "localFile": "纹样\\植物\\植物23.jpg",
+    "sourceSHA256": "a5d35154d6238cacd5064072633d757e9bdfa98e6a39e6b47b2b78e256a02133",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-026.png"
+  },
+  {
+    "id": "DJ-BOT-027",
+    "category": "植物",
+    "chromaticPixelRatio": 0.2526954976303318,
+    "colorShares": {
+      "red": 0.9938459735083812,
+      "orange_gold": 0.006154026491618802,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 45.18861321545027,
+    "lightnessContrast": 41.15875167277394,
+    "originalFilename": "植物24（博）.jpg",
+    "localFile": "纹样\\植物\\植物24（博）.jpg",
+    "sourceSHA256": "d4fc27f70a146a93c8c86ee1545eb488d92a8af2dc628115a5e74fd5ad60ce4d",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-027.png"
+  },
+  {
+    "id": "DJ-BOT-028",
+    "category": "植物",
+    "chromaticPixelRatio": 0.4524725274725275,
+    "colorShares": {
+      "red": 0.31287947783849424,
+      "orange_gold": 0.0004933211900425015,
+      "yellow_green": 0.6254174256223437,
+      "teal": 0.052861262902246506,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.008348512446873103
+    },
+    "present": [
+      "red",
+      "yellow_green",
+      "teal"
+    ],
+    "dominant": "yellow_green",
+    "meanLightness": 66.64928837087399,
+    "lightnessContrast": 31.45811934286651,
+    "originalFilename": "植物25.jpg",
+    "localFile": "纹样\\植物\\植物25.jpg",
+    "sourceSHA256": "5530cdb0ff3c480a3b57c29cbd80f0d955208ad5b922b8524247135a1b5330a2",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-028.png"
+  },
+  {
+    "id": "DJ-BOT-029",
+    "category": "植物",
+    "chromaticPixelRatio": 0.5456521739130434,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.32781374501992033,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.6721862549800797,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "orange_gold",
+      "blue"
+    ],
+    "dominant": "blue",
+    "meanLightness": 70.51922929169747,
+    "lightnessContrast": 33.24583087264997,
+    "originalFilename": "植物48.png",
+    "localFile": "纹样\\植物\\植物48.png",
+    "sourceSHA256": "849d1a5a1c201813a52bbc911fdbc2d0ccc60240d6eb186ed497f123730487cd",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-BOT-029.png"
+  },
+  {
+    "id": "DJ-ARC-001",
+    "category": "建筑",
+    "chromaticPixelRatio": 0.6694196428571428,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 58.37238731411622,
+    "lightnessContrast": 27.42046468117855,
+    "originalFilename": "建筑1.jpg",
+    "localFile": "纹样\\建筑\\建筑1.jpg",
+    "sourceSHA256": "764aac466d94cf172c6489fea1cd967c0dfdd825bcb0c64082c1d26493cbf308",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ARC-001.png"
+  },
+  {
+    "id": "DJ-ARC-002",
+    "category": "建筑",
+    "chromaticPixelRatio": 0.142703125,
+    "colorShares": {
+      "red": 0.9998905069528085,
+      "orange_gold": 0.00010949304719150334,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 45.671921329121105,
+    "lightnessContrast": 44.53618073571236,
+    "originalFilename": "建筑2.jpg",
+    "localFile": "纹样\\建筑\\建筑2.jpg",
+    "sourceSHA256": "85c701c02ae1adab7ecb3269c1510d11ee59b1c11e2cfb62f0d86d3dd9afb5f5",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ARC-002.png"
+  },
+  {
+    "id": "DJ-ARC-003",
+    "category": "建筑",
+    "chromaticPixelRatio": 0.6715709459459459,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 59.68455198359884,
+    "lightnessContrast": 26.367908021280417,
+    "originalFilename": "建筑3.jpg",
+    "localFile": "纹样\\建筑\\建筑3.jpg",
+    "sourceSHA256": "381d595ab4676b01fbb3bb7d507e6b25c63d12b0c0f7deb7ac8e319eedb2c559",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ARC-003.png"
+  },
+  {
+    "id": "DJ-ARC-004",
+    "category": "建筑",
+    "chromaticPixelRatio": 0.32461222627737224,
+    "colorShares": {
+      "red": 0.9998594617384583,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.00014053826154170472,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 49.11005420965335,
+    "lightnessContrast": 37.304308327159646,
+    "originalFilename": "建筑4.jpg",
+    "localFile": "纹样\\建筑\\建筑4.jpg",
+    "sourceSHA256": "d728e0fd9e2421039389ea3f0eb4a6cb27405c69ee25282e9b3a0761dc3aa742",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ARC-004.png"
+  },
+  {
+    "id": "DJ-ARC-005",
+    "category": "建筑",
+    "chromaticPixelRatio": 0.0,
+    "colorShares": {
+      "red": 0,
+      "orange_gold": 0,
+      "yellow_green": 0,
+      "teal": 0,
+      "blue": 0,
+      "purple": 0,
+      "magenta": 0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 39.76654802168937,
+    "lightnessContrast": 39.65114845576135,
+    "originalFilename": "建筑5.jpg",
+    "localFile": "纹样\\建筑\\建筑5.jpg",
+    "sourceSHA256": "a9d1084f1d659348a55950620ca9f5d56dffefa9b69d1a94911de085eea25b23",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-ARC-005.png"
+  },
+  {
+    "id": "DJ-TXT-001",
+    "category": "文字",
+    "chromaticPixelRatio": 0.0005540780141843972,
+    "colorShares": {
+      "red": 0.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.98,
+      "purple": 0.02,
+      "magenta": 0.0
+    },
+    "present": [],
+    "dominant": "no_stable_color",
+    "meanLightness": 58.835984930165694,
+    "lightnessContrast": 28.657570321325366,
+    "originalFilename": "1.jpg",
+    "localFile": "纹样\\文字\\1.jpg",
+    "sourceSHA256": "d12d4331404b9170f3b9b9349c51c711c53fffe8ae374a6fec613c049f680fda",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-TXT-001.png"
+  },
+  {
+    "id": "DJ-TXT-002",
+    "category": "文字",
+    "chromaticPixelRatio": 0.2692441860465116,
+    "colorShares": {
+      "red": 0.5350896134744115,
+      "orange_gold": 0.10046426257827683,
+      "yellow_green": 0.3576441373353487,
+      "teal": 0.006694018570503131,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.00010796804145972792
+    },
+    "present": [
+      "red",
+      "orange_gold",
+      "yellow_green"
+    ],
+    "dominant": "red",
+    "meanLightness": 81.72266186963626,
+    "lightnessContrast": 27.577542911730273,
+    "originalFilename": "2.jpg",
+    "localFile": "纹样\\文字\\2.jpg",
+    "sourceSHA256": "4fe5b44aa8b0966a2d83c3fa6323224467716122e3feeebc6a31620c7de663f7",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-TXT-002.png"
+  },
+  {
+    "id": "DJ-TXT-003",
+    "category": "文字",
+    "chromaticPixelRatio": 0.10437127976190476,
+    "colorShares": {
+      "red": 1.0,
+      "orange_gold": 0.0,
+      "yellow_green": 0.0,
+      "teal": 0.0,
+      "blue": 0.0,
+      "purple": 0.0,
+      "magenta": 0.0
+    },
+    "present": [
+      "red"
+    ],
+    "dominant": "red",
+    "meanLightness": 87.4419641254297,
+    "lightnessContrast": 23.87675635156479,
+    "originalFilename": "3.jpg",
+    "localFile": "纹样\\文字\\3.jpg",
+    "sourceSHA256": "2cddbf8664f6e80e206a719be9ce3af39598c2afcd83e2fe11a2574957f86f54",
+    "imageURL": "https://daijinwenlu.wang-jingjing.com/assets/patterns/DJ-TXT-003.png"
+  }
+]

@@ -4,7 +4,7 @@
 
 项目以傣锦为线索，把地域记录、制作工艺、纹样档案、色彩关系、互动设计和传承故事组织成可浏览、可检索、可体验的网站。仓库同时保存“傣锦织谱”课程设计使用的两套工艺插图，供后续信息图、PPT 与版面设计继续使用。
 
-[在线体验傣锦纹录](https://daijinwenlu.wang-jingjing.com) · [课程汇报 PDF](coursework/reports/daijinwenlu-visual-report.pdf) · [八章图表实例](coursework/chart-examples/) · [网站文件](website/) · [插图下载包](downloads/)
+[在线体验傣锦纹录](https://daijinwenlu.wang-jingjing.com) · [第二次小组汇报与配套资料](coursework/second-report/) · [草图修订版 PDF](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pdf) · [网站文件](website/) · [插图下载包](downloads/)
 
 ## 小红书织锦坊
 
@@ -18,7 +18,9 @@
 
 | 查看内容 | 文件 |
 | --- | --- |
-| 最新视觉汇报，11 页 | [在线阅读 PDF](coursework/reports/daijinwenlu-visual-report.pdf) · [下载可编辑 PowerPoint](coursework/reports/daijinwenlu-visual-report.pptx) |
+| 第二次小组汇报，17 页草图修订版 | [下载 PowerPoint](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pptx) · [阅读 PDF](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pdf) |
+| 最终数据、图表、排版草图、视觉参考与经纬动效 | [汇报资料总览](coursework/second-report/) · [图表与数据 ZIP](coursework/second-report/图表与数据_公开版.zip) |
+| 前期视觉汇报，11 页 | [在线阅读 PDF](coursework/reports/daijinwenlu-visual-report.pdf) · [下载 PowerPoint](coursework/reports/daijinwenlu-visual-report.pptx) |
 | 原始设计方案，16 页 | [傣锦织谱 · 王晶晶、张斯琪](coursework/reports/daijinwenlu-original-proposal.pptx) |
 | 《成锦》《识纹》两张草图 | [A3 打印版 PDF](coursework/key-visuals/傣锦织谱_两张A3横版关键视觉草图.pdf) · [高清 PNG 与 SVG 源文件](coursework/key-visuals/) |
 | 寻源、在地、成锦、识纹、观色、用锦、传艺、续锦 | [八章图表实例、读图方式与原始出处](coursework/chart-examples/) |
@@ -45,7 +47,7 @@
 ```text
 .
 ├── README.md
-├── coursework/                 # 两份课程 PPT、汇报 PDF、两张 A3 草图与图表实例
+├── coursework/                 # 各版课程汇报、最终数据、草图、动效、图表实例与历史双时间轴
 ├── website/                    # 可直接通过静态 HTTP 服务预览的网站
 │   ├── index.html              # 页面结构、章节与资源加载入口
 │   ├── site.css                # 全局样式、色板与基础布局

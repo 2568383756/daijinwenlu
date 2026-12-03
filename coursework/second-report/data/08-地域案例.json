@@ -1,0 +1,144 @@
+[
+  {
+    "id": "GEO-JINGHONG",
+    "label": "景洪市",
+    "fullName": "景洪市",
+    "prefecture": "西双版纳傣族自治州",
+    "lon": 100.79843,
+    "lat": 22.01479,
+    "sites": [
+      {
+        "name": "曼暖典／曼乱点",
+        "type": "village-activity",
+        "note": "曼暖典的织锦活动与村寨文化相伴，是认识景洪傣锦的一处窗口。"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "曼暖典傣族织锦之乡",
+        "publisher": "云南省非物质文化遗产保护中心",
+        "date": null,
+        "url": "https://www.ynich.cn/item/112.html"
+      },
+      {
+        "title": "云南西双版纳州“文化惠民示范村”创建工作成效显著",
+        "publisher": "文化和旅游部网站（来源：云南省文化厅）",
+        "date": "2013-07-05",
+        "url": "https://www.mct.gov.cn/whzx/qgwhxxlb/yn/201307/t20130705_791316.htm"
+      }
+    ],
+    "coordinateScope": "市县层级网页代表点；不是村寨实测点，来源精度未独立确认",
+    "verifiedEvidence": [
+      "W21",
+      "W13"
+    ]
+  },
+  {
+    "id": "GEO-MENGHAI",
+    "label": "勐海县",
+    "fullName": "勐海县",
+    "prefecture": "西双版纳傣族自治州",
+    "lon": 100.4353,
+    "lat": 21.95266,
+    "sites": [
+      {
+        "name": "勐遮镇曼洪村",
+        "type": "training-and-weaving",
+        "note": "2013年，傣族织锦技艺培训班在曼洪开班，玉儿甩受邀授课。"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "西双版纳州举办“傣族织锦技艺”传承人与生产性保护培训班",
+        "publisher": "西双版纳州文化馆，刊于云南省非遗保护中心网站",
+        "date": "2013-03-13",
+        "url": "https://www.ynich.cn/news/new/1108.html"
+      }
+    ],
+    "coordinateScope": "市县层级网页代表点；不是村寨实测点，来源精度未独立确认",
+    "verifiedEvidence": [
+      "W05"
+    ]
+  },
+  {
+    "id": "GEO-MENGLA",
+    "label": "勐腊县",
+    "fullName": "勐腊县",
+    "prefecture": "西双版纳傣族自治州",
+    "lon": 101.5637,
+    "lat": 21.46234,
+    "sites": [
+      {
+        "name": "勐仑镇曼边村委会勐醒下寨",
+        "type": "practitioner-record",
+        "note": "勐醒下寨是织锦传承人咪么生活与学艺的地方。"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "咪么",
+        "publisher": "云南省非物质文化遗产保护中心",
+        "date": null,
+        "url": "https://www.ynich.cn/men/631.html"
+      }
+    ],
+    "coordinateScope": "市县层级网页代表点；不是村寨实测点，来源精度未独立确认",
+    "verifiedEvidence": [
+      "W11"
+    ]
+  },
+  {
+    "id": "GEO-JIANGCHENG",
+    "label": "江城县",
+    "fullName": "江城哈尼族彝族自治县",
+    "prefecture": "普洱市",
+    "lon": 101.8679,
+    "lat": 22.55967,
+    "sites": [
+      {
+        "name": "整董镇城子三寨（曼贺 曼贺井 曼景寨）",
+        "type": "field-reported-weaving",
+        "note": "整董城子三寨的织锦延续至今，曼景寨的玉留香与咪宰金在经纬间织作。"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "一经一纬织傣锦 千丝万缕绣美好",
+        "publisher": "云南日报（胡梅君与沈浩实地采访）",
+        "date": "2024-07-06",
+        "url": "https://epaper.yndaily.com/app_ynrb/2024-07/06/content_99110748.html"
+      }
+    ],
+    "coordinateScope": "市县层级网页代表点；不是村寨实测点，来源精度未独立确认",
+    "verifiedEvidence": [
+      "W14"
+    ]
+  },
+  {
+    "id": "GEO-MANGSHI",
+    "label": "芒市",
+    "fullName": "芒市",
+    "prefecture": "德宏傣族景颇族自治州",
+    "lon": 98.58375,
+    "lat": 24.43532,
+    "sites": [
+      {
+        "name": "轩岗乡丙茂村委会芒茂村民小组",
+        "type": "weaving-and-teaching",
+        "note": "肖喊保在芒茂长期织锦并授徒传艺，也承接织锦订单。"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "肖喊保：做有“温度”的傣锦传承人",
+        "publisher": "德宏网（主办：德宏州融媒体中心；通讯员：龙兮）",
+        "date": "2024-11-13",
+        "url": "https://www.edehong.com/shiqu/mangshi/2024/1113/200151.html"
+      }
+    ],
+    "coordinateScope": "市县层级网页代表点；不是村寨实测点，来源精度未独立确认",
+    "verifiedEvidence": [
+      "W15"
+    ]
+  }
+]
