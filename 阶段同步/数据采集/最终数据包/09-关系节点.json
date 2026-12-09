@@ -1,0 +1,85 @@
+[
+  {
+    "id": "person-yuzhuang",
+    "label": "玉庄",
+    "type": "person",
+    "summary": "将织锦技艺传授给孙女玉儿甩。",
+    "region": "",
+    "age": null
+  },
+  {
+    "id": "person-yuershuai",
+    "label": "玉儿甩",
+    "type": "person",
+    "summary": "15岁随祖母玉庄学习织锦，2013年在曼洪村培训班授课。",
+    "region": "景洪（人物档案）；勐海曼洪（培训地点）",
+    "age": 15
+  },
+  {
+    "id": "person-yula",
+    "label": "玉腊",
+    "type": "person",
+    "summary": "叶娟的母亲，也是她学习织锦的老师。",
+    "region": "",
+    "age": null
+  },
+  {
+    "id": "person-yejuan",
+    "label": "叶娟",
+    "type": "person",
+    "summary": "11岁随母亲玉腊学习傣族织锦，2009年成为国家级代表性传承人。",
+    "region": "景洪",
+    "age": 11
+  },
+  {
+    "id": "person-mime-mother",
+    "label": "米坎为（咪么母亲）",
+    "type": "person",
+    "summary": "将纺线染线与织造手艺传授给女儿咪么。",
+    "region": "",
+    "age": null,
+    "sourceIds": [
+      "W11"
+    ]
+  },
+  {
+    "id": "person-mime",
+    "label": "咪么",
+    "type": "person",
+    "summary": "13岁随母亲学习纺线染线与织造，后来将技艺传授给咪香再。",
+    "region": "勐腊县勐仑镇勐醒下寨",
+    "age": 13
+  },
+  {
+    "id": "person-mixiangzai",
+    "label": "咪香再",
+    "type": "person",
+    "summary": "师从咪么学习傣族织锦。",
+    "region": "",
+    "age": null
+  },
+  {
+    "id": "org-xishuangbanna-cultural-center",
+    "label": "西双版纳州文化馆",
+    "type": "organization",
+    "summary": "与勐遮镇政府共同举办2013年曼洪村织锦培训。",
+    "region": "",
+    "age": null
+  },
+  {
+    "id": "org-mengzhe-government",
+    "label": "勐遮镇政府",
+    "type": "organization",
+    "summary": "与西双版纳州文化馆共同举办2013年曼洪村织锦培训。",
+    "region": "",
+    "age": null
+  },
+  {
+    "id": "event-manhong-training-2013",
+    "label": "2013曼洪培训班",
+    "type": "training_event",
+    "summary": "2013年3月，傣族织锦技艺培训班在曼洪村开班，玉儿甩受邀授课。",
+    "region": "",
+    "age": null
+  }
+]
