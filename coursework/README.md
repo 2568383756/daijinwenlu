@@ -4,6 +4,7 @@
 
 ## 文件
 
+- [情绪板、灵感拼贴与设计意向图](concept-boards/)可分别预览和下载。
 - [第二次小组汇报资料总览](second-report/)收录两张排版草图、36 份最终数据、9 张项目图表、9 张视觉参考图、复合图表实例及经纬穿梭动效。
 - 17 页草图修订版 · [PDF](second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pdf) · [PowerPoint](second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pptx)
 - 前期视觉汇报，11 页 · [PDF](reports/daijinwenlu-visual-report.pdf) · [PowerPoint](reports/daijinwenlu-visual-report.pptx)

@@ -18,6 +18,7 @@
 
 | 查看内容 | 文件 |
 | --- | --- |
+| 《傣锦织谱》概念图板 | [情绪板、灵感拼贴与设计意向图，三张独立 PNG](coursework/concept-boards/) |
 | 第二次小组汇报，17 页草图修订版 | [下载 PowerPoint](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pptx) · [阅读 PDF](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pdf) |
 | 最终数据、图表、排版草图、视觉参考与经纬动效 | [汇报资料总览](coursework/second-report/) · [图表与数据 ZIP](coursework/second-report/图表与数据_公开版.zip) |
 | 前期视觉汇报，11 页 | [在线阅读 PDF](coursework/reports/daijinwenlu-visual-report.pdf) · [下载 PowerPoint](coursework/reports/daijinwenlu-visual-report.pptx) |
