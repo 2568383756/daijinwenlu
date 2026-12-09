@@ -65,6 +65,22 @@ function renderAbout(root){
   <section><h2>项目与制作</h2><p>王晶晶、张斯琪 · 动态可视化设计课程<br>《傣锦织谱——从织造结构到社会生活》</p><p><a href="${share}" target="_blank" rel="noopener">项目资料与源码 ↗</a>　<a href="https://daijinwenlu.wang-jingjing.com" target="_blank" rel="noopener">傣锦纹录原站 ↗</a></p></section>
   </div></article>`;
 }
+function setLettering(el,file){
+  if(!el) return;
+  const title=el.textContent;
+  const art=new Image();
+  art.alt='';
+  art.className='grid-lettering';
+  art.onload=()=>{
+    const label=document.createElement('span');
+    label.textContent=title;
+    label.className='lettering-label';
+    el.style.setProperty('--title-length',String(Array.from(title).length));
+    el.classList.add('lettered');
+    el.replaceChildren(label,art);
+  };
+  art.src='./assets/headlines/'+file+'.svg';
+}
 function route(moveFocus=false){
   const key=decodeURIComponentSafe(location.hash.slice(1));
   const entry=key===''||key==='/';
@@ -73,7 +89,14 @@ function route(moveFocus=false){
   topbar.hidden=foot.hidden=entry;
   document.querySelector('.skip-link').hidden=entry;
   if(entry){renderEntry();document.title='傣锦织谱 · 数字展陈';}
-  else { const navPage=page==='tool-5'?'craft':page;header(navPage);renderers[page](main);document.title=(page==='tool-5'?'织机与经纬':navItems.find(([id])=>id===page)[2])+' · 傣锦织谱';}
+  else {
+    const navPage=page==='tool-5'?'craft':page;
+    header(navPage);
+    renderers[page](main);
+    setLettering(main.querySelector('h1'),page==='home'?'hero':page==='tool-5'?'loom':page);
+    setLettering(main.querySelector('.rg-glyph,.cw-monogram,.ar-glyph'),'mark-'+navPage);
+    document.title=(page==='tool-5'?'织机与经纬':navItems.find(([id])=>id===page)[2])+' · 傣锦织谱';
+  }
   window.scrollTo(0,0); if(moveFocus) main.focus({preventScroll:true});
 }
 function decodeURIComponentSafe(value){try{return decodeURIComponent(value);}catch{return '';}}

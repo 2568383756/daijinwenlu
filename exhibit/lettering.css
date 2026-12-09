@@ -1,0 +1,9 @@
+.lettered{position:relative}
+.lettering-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grid-lettering{display:block;width:calc(var(--title-length) * 1em);max-width:100%;height:auto;object-fit:contain;object-position:left center}
+.hero .lettered{margin-bottom:14px}
+.hero .grid-lettering{width:min(100%,5em)}
+.rg-glyph.lettered::after,.cw-monogram.lettered::after,.ar-glyph.lettered::after{display:none}
+.rg-glyph .grid-lettering,.cw-monogram .grid-lettering,.ar-glyph .grid-lettering{width:.96em;max-width:none}
+@media(max-width:650px){.hero .grid-lettering{width:min(100%,4.42em)}}
+@media(forced-colors:active){.grid-lettering{display:none}.lettering-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}}

@@ -16,7 +16,9 @@
 
 [工序插画总图](assets/stages/process.png)包含五幅操作场景和一幅成品。五个场景可在[插图目录](assets/stages/)逐张取用。人物与工具以黑白灰绘制，每一步的动作焦点使用朱红。这组教学示意使用内置图像生成工具绘制。[创作提示](assets/stages/prompt.txt)
 
-标题使用开源字体 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，字体与许可随站点保存在 [assets/type](assets/type/)。
+大标题以思源宋体 Heavy 转绘，上半部保留完整笔锋，下半部渐变为方格，主标题内嵌三点朱红。[标题 SVG](assets/headlines/hero.svg) · [透明 PNG](assets/headlines/hero.png) · [各章标题与字体许可](assets/headlines/)
+
+导航与数据标题使用开源字体 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，字体与许可保存在 [assets/type](assets/type/)。
 
 ## 本地运行
 
