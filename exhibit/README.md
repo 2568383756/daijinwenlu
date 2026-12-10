@@ -1,12 +1,13 @@
 # 傣锦织谱数字展陈
 
-[打开展陈总览](https://2568383756.github.io/daijinwenlu/#home) · [织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [下载完整工艺插图 PNG](assets/stages/process.png)
+[打开全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [展陈总览](https://2568383756.github.io/daijinwenlu/#home) · [十三幅图集](https://2568383756.github.io/daijinwenlu/#fig-01) · [下载完整工艺插图 PNG](assets/stages/process.png)
 
 王晶晶、张斯琪的动态可视化设计课程项目。由[逐页策划](https://github.com/2568383756/daijinwenlu/blob/daijin-project-handoff/阶段同步/新网页筹备/傣锦织谱-网页逐页设计策划.md)与[最终数据包](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步/数据采集/最终数据包)制作。
 
 | 页面 | 内容 |
 | --- | --- |
-| 入口、总览 | 几何锦纹转绘、130 幅档案的五类题材、两组共 13 幅可放大的图表 |
+| 入口、总览 | 几何锦纹转绘与题材环图。每条径线对应一幅纹样，线长显示该档案的彩色像素占比。 |
+| 全屏图集 | 从 `#fig-01` 至 `#fig-13` 单独分享每幅图。目录可跳图，方向键可翻页，手机竖屏采用纵向图版或上下排列图形与图例。 |
 | 域、源 | 云南五处地域案例与 2008—2024 年七项保护传习事件 |
 | 艺、织机详解 | 五个展示阶段、八项操作，器物和材料筛选，开口、引纬、打纬的结构与动态演示 |
 | 纹、承 | 130 幅原图，题材与配色色对筛选，十个节点和十条有出处的传习关系 |

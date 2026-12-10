@@ -1,17 +1,17 @@
 import { renderPlace, renderOrigin } from './region.js';
 import { renderCraft, renderTool } from './craft.js';
 import { renderPattern, renderPeople } from './archive.js';
-import { renderPlates } from './plates.js';
+import { renderFigure } from './plates.js';
+import { renderHome } from './overview.js';
 
 const main = document.querySelector('#content');
 const topbar = document.querySelector('#topbar');
 const foot = document.querySelector('#site-foot');
 const navItems = [
-  ['home', '总览', '展陈总览'], ['place', '域', '地域案例'], ['origin', '源', '保护与传习事件'],
-  ['craft', '艺', '织造工艺'], ['pattern', '纹', '纹样与配色'], ['people', '承', '人物与传习'], ['about', '关于', '关于展陈']
+  ['home','总览','展陈总览','Atlas'], ['place','域','地域案例','Distribution'], ['origin','源','保护与传习','Origin'],
+  ['craft','艺','织造工艺','Craftsmanship'], ['pattern','纹','纹样与配色','Pattern'], ['people','承','人物与传习','Inheritance'],
+  ['figures','图集','十三幅图表','Figures'], ['about','关于','资料与制作','About']
 ];
-const samples = [{id:'055', art:'55'}, {id:'035', art:'35'}, {id:'051', art:'51'}];
-const topics = [['几何',67], ['植物',29], ['动物',26], ['建筑',5], ['文字',3]];
 const share = 'https://github.com/2568383756/daijinwenlu';
 const projectData = share + '/tree/daijin-project-handoff/' + encodeURIComponent('阶段同步') + '/' + encodeURIComponent('数据采集');
 const renderers = { home:renderHome, place:renderPlace, origin:renderOrigin, craft:renderCraft, 'tool-5':renderTool, pattern:renderPattern, people:renderPeople, about:renderAbout };
@@ -21,41 +21,27 @@ function renderEntry() {
   main.querySelector('button').onclick = () => { location.hash='home'; };
 }
 function header(active){
-  topbar.innerHTML = `<div class="global-nav"><a class="brand" href="#home" aria-label="傣锦织谱，返回总览"><img src="./assets/mark.svg" alt=""><b>傣锦织谱</b></a><button class="menu-trigger" type="button" aria-expanded="false" aria-controls="chapter-nav">章节目录</button><nav id="chapter-nav" class="nav-list" aria-label="展陈章节">${navItems.map(([id,label,title])=>`<a class="nav-link" href="#${id}" aria-label="${title}" title="${title}" ${active===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav></div>`;
-  const trigger=topbar.querySelector('button'), list=topbar.querySelector('nav');
-  function openMenu(open){trigger.setAttribute('aria-expanded',String(open));list.classList.toggle('open',open);}
-  trigger.onclick=()=>openMenu(trigger.getAttribute('aria-expanded')==='false');
-  list.onclick=()=>openMenu(false);
-  topbar.onkeydown=e=>{if(e.key==='Escape' && list.classList.contains('open')){openMenu(false);trigger.focus();}};
-  foot.innerHTML=`<div class="foot-wrap"><span>傣锦织谱　王晶晶 · 张斯琪</span><a href="#about">资料与制作</a></div>`;
-}
-function fanPath(a,b){
-  const point=(rad,r)=>[110+r*Math.cos(rad),108-r*Math.sin(rad)].map(n=>n.toFixed(3)).join(' ');
-  return 'M '+point(a,101)+' A 101 101 0 0 1 '+point(b,101)+' L '+point(b,50)+' A 50 50 0 0 0 '+point(a,50)+' Z';
-}
-function renderHome(root){
-  root.innerHTML=`<article class="front">
-    <section class="hero"><div class="hero-copy"><h1>傣锦织谱</h1><p class="english-name" lang="en">Dai Brocade Atlas</p><p class="hero-sub">从织造结构到社会生活</p><div class="chapter-shortcuts"><a href="#craft">织造工艺<i>↗</i></a><a href="#pattern">纹样档案<i>↗</i></a><a href="#place">地域传习<i>↗</i></a></div></div>
-    <figure class="hero-sample"><div class="sample-frame"><img id="sample-art" src="./assets/specimen/55.svg" alt="几何纹样 DJ-GEO-055 的像素转绘"></div><figcaption><span>档案纹样转绘　<span class="sample-id" aria-live="polite">DJ-GEO-055</span></span><span class="sampler-control"><button type="button" aria-label="上一幅纹样">←</button><button type="button" aria-label="下一幅纹样">→</button></span></figcaption></figure></section>
-    <section class="home-data" aria-labelledby="distribution-title"><div class="home-data-intro"><h2 id="distribution-title">纹样题材构成</h2><div class="sample-total"><strong>130</strong><small>幅档案</small></div><p class="scope-stats"><a href="#place">5 处地域案例</a><a href="#origin">7 项保护与传习事件</a></p></div>
-    <div><div class="fanwrap"><svg class="fan-canvas" viewBox="0 0 220 116" role="img" aria-label="五种纹样题材在130幅样本中的占比"></svg><div class="topic-list">${topics.map(([name,n],i)=>`<button class="topic-row" type="button" aria-pressed="${i===0}" aria-label="${name}，${n}幅"><span>${name}</span><span class="topic-meter"><i style="width:${n/67*100}%"></i></span><b>${n} 幅</b></button>`).join('')}</div></div><p class="fan-caption" aria-live="polite"></p></div></section>
-    <section id="plates"></section></article>`;
-  let sampleIndex=0;
-  root.querySelectorAll('.sampler-control button').forEach((button,i)=>{button.onclick=()=>{
-    sampleIndex=(sampleIndex+(i?1:-1)+samples.length)%samples.length; const {id,art}=samples[sampleIndex];
-    const img=root.querySelector('#sample-art'); img.src='./assets/specimen/'+art+'.svg'; img.alt='几何纹样 DJ-GEO-'+id+' 的像素转绘';
-    root.querySelector('.sample-id').textContent='DJ-GEO-'+id;
-  };});
-  const grays=['#dbdbd7','#b6b6b2','#989893','#777773','#666663'];
-  const fan=root.querySelector('.fan-canvas');
-  function select(index){
-    let start=Math.PI;
-    fan.innerHTML=topics.map(([,n],i)=>{const end=start-n/130*Math.PI;const path=fanPath(start,end);start=end;return `<path d="${path}" fill="${i===index?'var(--accent)':grays[i]}" stroke="#050505" stroke-width="2"/>`;}).join('');
-    root.querySelectorAll('.topic-row').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
-    const [name,n]=topics[index];root.querySelector('.fan-caption').textContent=`${name}纹样共 ${n} 幅，占档案的 ${(n/130*100).toFixed(2)}%。`;
-  }
-  root.querySelectorAll('.topic-row').forEach((button,i)=>button.onclick=()=>select(i));select(0);
-  renderPlates(root.querySelector('#plates'));
+  const chapter=navItems.find(([id])=>id===active);
+  const menu=navItems.map(([id,glyph,title,en])=>`<a href="${id==='figures'?'#fig-01':'#'+id}" ${id===active?'aria-current="page"':''}><b class="pixel">${glyph}</b><span>${title}</span><small class="pixel" lang="en">${en}</small></a>`).join('');
+  topbar.innerHTML=`<div class="stage-controls"><button type="button" class="open-menu" aria-label="打开章节目录" aria-haspopup="dialog"><i aria-hidden="true"></i><span>目录</span></button><span class="current-chapter">${chapter[2]}</span>
+    <div class="stage-actions"><a href="#fig-01" aria-label="进入十三幅图表">图集</a><button class="full-button" type="button">全屏</button><a href="${active==='home'?'#/':'#home'}" class="return-home" aria-label="${active==='home'?'回到入口':'返回总览'}">↩</a></div></div>
+    <nav class="stage-rail" aria-label="快速切换章节">${navItems.filter(([id])=>id!=='about').map(([id,,title])=>`<a href="${id==='figures'?'#fig-01':'#'+id}" aria-label="${title}" ${id===active?'aria-current="page"':''}><span>${title}</span></a>`).join('')}</nav>
+    <dialog class="chapter-drawer" aria-label="章节目录"><div class="drawer-top"><span class="pixel">傣锦织谱</span><button type="button" aria-label="关闭目录">关闭 ×</button></div><nav aria-label="全部章节">${menu}</nav></dialog>`;
+  const open=topbar.querySelector('.open-menu'),drawer=topbar.querySelector('dialog');
+  open.onclick=()=>{drawer.showModal();drawer.querySelector('[aria-current]')?.focus({preventScroll:true});};
+  drawer.querySelector('button').onclick=()=>drawer.close();
+  drawer.onclick=e=>{if(e.target===drawer||e.target.closest('a')) drawer.close();};
+  drawer.onclose=()=>{if(open.isConnected)open.focus({preventScroll:true});};
+  const full=topbar.querySelector('.full-button');
+  function label(){const on=!!document.fullscreenElement||document.body.classList.contains('focus-stage');full.textContent=on?'退出全屏':'全屏';full.setAttribute('aria-pressed',String(on));}
+  label();document.onfullscreenchange=label;
+  full.onclick=async()=>{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(document.body.classList.contains('focus-stage'))document.body.classList.remove('focus-stage');
+    else {try{await document.documentElement.requestFullscreen();}catch{document.body.classList.add('focus-stage');}}
+    label();
+  };
+  foot.innerHTML=`<div class="foot-wrap"><span>傣锦织谱　王晶晶 · 张斯琪</span><a href="#home">返回总览</a></div>`;
 }
 function renderAbout(root){
   root.innerHTML=`<article class="about"><h1>关于织谱</h1><p class="lede">一幅傣锦如何织成，一种纹样又如何被记住？王晶晶、张斯琪以织造操作、纹样实物和村寨传习为线索，整理了这部可以逐页翻阅的傣锦织谱。</p><div class="about-grid">
@@ -84,22 +70,37 @@ function setLettering(el,file){
 function route(moveFocus=false){
   const key=decodeURIComponentSafe(location.hash.slice(1));
   const entry=key===''||key==='/';
-  const page=Object.hasOwn(renderers,key)?key:'home';
+  const figure=/^fig-(0[1-9]|1[0-3])$/.exec(key);
+  const page=figure?'figures':Object.hasOwn(renderers,key)?key:'home';
   document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
-  topbar.hidden=foot.hidden=entry;
+  topbar.hidden=entry;
+  foot.hidden=entry||page!=='about';
+  document.body.dataset.view=entry?'entry':page;
   document.querySelector('.skip-link').hidden=entry;
   if(entry){renderEntry();document.title='傣锦织谱 · 数字展陈';}
   else {
     const navPage=page==='tool-5'?'craft':page;
     header(navPage);
-    renderers[page](main);
-    setLettering(main.querySelector('h1'),page==='home'?'hero':page==='tool-5'?'loom':page);
-    setLettering(main.querySelector('.rg-glyph,.cw-monogram,.ar-glyph'),'mark-'+navPage);
-    document.title=(page==='tool-5'?'织机与经纬':navItems.find(([id])=>id===page)[2])+' · 傣锦织谱';
+    if(figure) {
+      const title=renderFigure(main,figure[1]);
+      document.title=title+' · 傣锦织谱';
+    } else {
+      renderers[page](main);
+      setLettering(main.querySelector('h1'),page==='home'?'hero':page==='tool-5'?'loom':page);
+      setLettering(main.querySelector('.rg-glyph,.cw-monogram,.ar-glyph'),'mark-'+navPage);
+      document.title=(page==='tool-5'?'织机与经纬':navItems.find(([id])=>id===page)[2])+' · 傣锦织谱';
+    }
   }
   window.scrollTo(0,0); if(moveFocus) main.focus({preventScroll:true});
 }
 function decodeURIComponentSafe(value){try{return decodeURIComponent(value);}catch{return '';}}
 document.querySelector('.skip-link').onclick=e=>{e.preventDefault();main.focus();};
+document.addEventListener('keydown',e=>{
+  if(document.body.dataset.view!=='figures'||document.querySelector('dialog[open],.plate-canvas.magnified')||topbar.contains(e.target)||e.altKey||e.ctrlKey||e.metaKey)return;
+  const direction=e.key==='ArrowLeft'?0:e.key==='ArrowRight'?1:-1;
+  if(direction===-1)return;
+  e.preventDefault();main.querySelectorAll('.plate-pager a')[direction].click();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focus-stage')){document.body.classList.remove('focus-stage');document.onfullscreenchange?.();}});
 window.addEventListener('hashchange',()=>route(true));
 route();

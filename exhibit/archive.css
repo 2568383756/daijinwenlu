@@ -154,14 +154,105 @@
   .ar-detail { grid-template-columns: 1fr; }
   .ar-detail figure { min-height: 0; }
   .ar-detail img { max-height: 30vh; }
-  .ar-network-node text { display: none; }
-  .ar-network-node[data-node="person-yuzhuang"]:not(.ar-dimmed) text,
-  .ar-network-node[data-node="person-yuershuai"]:not(.ar-dimmed) text,
-  .ar-network-node[data-node="event-manhong-training-2013"]:not(.ar-dimmed) text,
-  .ar-network-node[aria-pressed=true] text { display: block; font-size: 18px; }
+
   .ar-network { width: 100%; }
   .ar-note { line-height: 1.6; }
 }
 @media(prefers-reduced-motion: reduce) {
   .ar-page * { transition: none !important; animation: none !important; }
+}
+
+/* The exhibits share one edge-to-edge stage. Archive records continue below the color chart. */
+.ar-page:is(.ar-pattern,.ar-people) { width:100%; padding:0; }
+.ar-catalogue { width:min(calc(100% - 2 * var(--gutter,5vw)),1420px); margin:auto; padding:clamp(36px,6vw,90px) 0; }
+.ar-stage {
+  --rail:clamp(17px,3.3vw,66px);
+  position:relative; isolation:isolate; height:var(--stage-height,calc(100dvh - 74px));
+  min-height:490px; width:100%; overflow:hidden; border-bottom:1px solid var(--archive-line);
+}
+.ar-stage-title,.ar-stage-stat,.ar-chord-read,.ar-node-controls,.ar-stage .ar-dossier { position:absolute; z-index:2; }
+.ar-stage-title { left:var(--rail); top:clamp(18px,4vh,52px); }
+.ar-stage-title h1 { font-size:clamp(22px,2.6vw,45px); line-height:1.2; margin:8px 0 0; font-weight:400; }
+.ar-stage-title .ar-en { font-size:11px; letter-spacing:.13em; }
+.ar-stage-stat { left:var(--rail); bottom:clamp(23px,5vh,62px); width:min(17vw,235px); }
+.ar-stage-stat h2 { font-size:clamp(18px,1.9vw,30px); margin-top:6px; font-family:var(--pixel,monospace); font-weight:400; }
+.ar-stage-stat > p { font-size:13px; line-height:1.8; color:var(--archive-muted); margin-top:8px; }
+.ar-stage-stat .ar-chart-method { font-size:12px; }
+.ar-chord-wrap,.ar-network-wrap { position:absolute; display:grid; place-items:center; inset:1.6% 14%; }
+.ar-chord { width:100%; height:100%; max-height:100%; }
+.ar-chord text { fill:var(--ink,#eee); font:13px "Microsoft YaHei",sans-serif; paint-order:stroke; stroke:var(--bg,#050505); stroke-width:3; }
+.ar-ribbon { cursor:pointer; opacity:.82; stroke:var(--bg,#050505); stroke-width:1.8; transition:opacity .2s; }
+.ar-ribbon.ar-quiet-ribbon { opacity:.13; }
+.ar-ribbon:hover,.ar-ribbon:focus-visible { opacity:1; outline:0; stroke:var(--ink,#eee); stroke-width:2; }
+.ar-ribbon-overlay { pointer-events:none; stroke:#111; stroke-width:1.5; }
+.ar-chord-read { bottom:clamp(23px,5vh,62px); right:var(--rail); text-align:right; }
+.ar-chord-read p,.ar-chord-read small { font-size:13px; color:var(--archive-muted); }
+.ar-chord-read h2 { font:clamp(17px,1.8vw,28px)/1.3 var(--pixel,monospace); margin:4px 0; }
+.ar-chord-read strong { display:inline-block; font:clamp(52px,6vw,95px)/.95 var(--pixel,monospace); }
+.ar-chord-read button,.ar-node-controls > button { display:block; border-bottom:1px solid var(--archive-line); margin:12px 0 0 auto; padding:4px 0; font-size:13px; }
+.ar-chord-read [data-chord-clear] { margin-top:3px; color:var(--archive-muted); }
+.ar-stage .ar-network { width:100%; height:100%; overflow:visible; }
+.ar-network-wrap { inset:3% 7%; }
+.ar-mobile-label { display:none; }
+.ar-network .ar-edge { stroke-width:2; }
+.ar-network .ar-edge.ar-highlight { stroke-width:3; }
+.ar-network .ar-network-node text { font:13px "Microsoft YaHei",sans-serif; paint-order:stroke; stroke:var(--bg,#050505); stroke-width:3.5px; }
+.ar-stage .ar-orbit { stroke-dasharray:1 4; stroke:#767670; }
+.ar-stage .ar-legend { justify-content:flex-start; gap:7px 15px; padding:14px 0 0; }
+.ar-stage .ar-legend span { font-size:12px; }
+.ar-node-controls { top:clamp(18px,4vh,52px); right:var(--rail); display:flex; align-items:baseline; gap:14px; }
+.ar-node-controls > button { margin:0; font-size:13px; }
+.ar-node-controls > button[aria-pressed=true] { color:var(--archive-muted); }
+.ar-node-pick > summary,.ar-dossier > summary { cursor:pointer; list-style:none; }
+.ar-node-pick > summary::-webkit-details-marker,.ar-dossier > summary::-webkit-details-marker { display:none; }
+.ar-node-pick > summary { border-bottom:1px solid var(--archive-line); padding:4px 0; font-size:13px; }
+.ar-node-pick > summary span { font:11px monospace; }
+.ar-node-pick[open] .ar-node-list { position:absolute; top:calc(100% + 5px); right:0; width:min(290px,85vw); border:1px solid var(--archive-line); padding:12px; background:var(--bg,#050505); }
+.ar-stage .ar-dossier { right:var(--rail); bottom:clamp(23px,5vh,62px); width:clamp(165px,18vw,300px); border-block:1px solid var(--archive-line); padding:0; background:var(--bg,#050505); }
+.ar-stage .ar-dossier > summary { display:grid; grid-template-columns:1fr auto; align-items:center; padding:11px 0; }
+.ar-dossier > summary .ar-en { grid-column:1/-1; font-size:10px; }
+.ar-dossier > summary strong { font-size:17px; font-weight:500; }
+.ar-toggle { font-size:16px; }
+.ar-dossier[open] .ar-toggle { transform:rotate(45deg); }
+.ar-dossier [data-dossier] { max-height:min(48dvh,390px); overflow-y:auto; overscroll-behavior:contain; padding:0 4px 12px 0; }
+.ar-stage .ar-dossier h2 { font-size:clamp(17px,1.55vw,25px); }
+.ar-stage .ar-dossier p { font-size:13px; line-height:1.65; margin:8px 0; }
+.ar-stage .ar-dossier h3 { margin:14px 0 8px; }
+@media(max-width:780px) {
+  .ar-stage { --rail:18px; height:var(--stage-height,calc(100dvh - 60px)); min-height:490px; }
+  .ar-stage-title { top:18px; }
+  .ar-stage-title h1 { margin:4px 0 0; font-size:25px; }
+  .ar-stage-title .ar-en { font-size:10px; }
+  .ar-chord-wrap { inset:11% 0 19%; }
+  .ar-network-wrap { inset:13% 0 21%; }
+  .ar-stage-stat { bottom:18px; width:48%; }
+  .ar-stage-stat > .ar-en { display:none; }
+  .ar-stage-stat h2 { font-size:20px; }
+  .ar-stage-stat > p,.ar-stage-stat .ar-chart-method { font-size:12px; line-height:1.55; }
+  .ar-chord-read { bottom:18px; max-width:43%; }
+  .ar-chord-read strong { font-size:45px; }
+  .ar-chord-read h2 { font-size:18px; }
+  .ar-dossier > summary .ar-en { font-size:9px; }
+  .ar-stage .ar-dossier { bottom:18px; width:40%; }
+  .ar-stage .ar-dossier[open] { width:min(320px,90%); padding:0 10px; border:1px solid var(--archive-line); }
+  .ar-stage .ar-legend { gap:4px 9px; padding-top:8px; }
+  .ar-stage .ar-legend span { font-size:11px; }
+  .ar-stage .ar-legend svg { width:16px; }
+  .ar-node-controls { top:18px; right:18px; gap:9px; }
+}
+@media(max-width:540px) {
+  .ar-chord text { font-size:17px; }
+  .ar-network-wrap { overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .ar-stage .ar-network { width:157%; min-width:157%; height:100%; }
+  .ar-network .ar-network-node .ar-desktop-label { display:none; }
+  .ar-network .ar-network-node .ar-mobile-label { display:block; font-size:14px; }
+  .ar-node-controls { flex-direction:column-reverse; align-items:flex-end; gap:0; }
+  .ar-node-pick[open] .ar-node-list { z-index:4; }
+  .ar-stage .ar-dossier [data-dossier] { max-height:35dvh; }
+  .ar-stage-title h1 { font-size:22px; }
+}
+@media(max-height:480px) and (min-width:600px) {
+  .ar-stage { min-height:330px; }
+  .ar-stage-stat > p { font-size:11px; }
+  .ar-stage .ar-legend { gap:2px 8px; }
 }

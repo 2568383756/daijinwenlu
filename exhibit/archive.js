@@ -20,10 +20,42 @@ Object.keys(palette).forEach((a, i, colors) => {
 });
 pairs.sort((a, b) => b.count - a.count);
 
-const chapterHead = (glyph, title, en, description) => `<header class="ar-header">
-  <span class="ar-glyph pixel" aria-hidden="true">${glyph}</span>
-  <div><p class="ar-en">${en}</p><h1 class="pixel">${title}</h1>
-  <p class="ar-deck">${description}</p></div></header>`;
+const stageTitle = (en, title) => `<header class="ar-stage-title"><p class="ar-en">${en}</p><h1 class="pixel">${title}</h1></header>`;
+
+function colorChord() {
+  const colors = Object.keys(palette);
+  const total = pairs.reduce((sum, p) => sum + 2 * p.count, 0);
+  const gap = .052;
+  const unit = (2 * Math.PI - gap * colors.length) / total;
+  const slots = new Map();
+  const bands = [], labels = [];
+  const pt = (r, angle) => [272 + r * Math.cos(angle), 272 + r * Math.sin(angle)].map(n => n.toFixed(2)).join(' ');
+  let cursor = -Math.PI * .52;
+  for (const [index, color] of colors.entries()) {
+    const start = cursor;
+    const connected = pairs.filter(p => p.a === color || p.b === color);
+    const other = p => p.a === color ? p.b : p.a;
+    connected.sort((p, q) => ((colors.indexOf(other(p)) - index + colors.length) % colors.length) -
+      ((colors.indexOf(other(q)) - index + colors.length) % colors.length));
+    for (const pair of connected) {
+      const end = cursor + unit * pair.count;
+      slots.set(pair.key + color, [cursor, end]); cursor = end;
+    }
+    const mid = (start + cursor) / 2;
+    const largeArc = cursor - start > Math.PI ? 1 : 0;
+    bands.push(`<path d="M${pt(212,start)}A212 212 0 ${largeArc} 1 ${pt(212,cursor)}L${pt(197,cursor)}A197 197 0 ${largeArc} 0 ${pt(197,start)}Z" fill="${palette[color]}"/>`);
+    const [x,y] = pt(237,mid).split(' ');
+    labels.push(`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${colorNames[color]}</text>`);
+    cursor += gap;
+  }
+  const ribbons = pairs.map(p => {
+    const [a,b] = slots.get(p.key + p.a), [c,d] = slots.get(p.key + p.b);
+    const path = `M${pt(193,a)}A193 193 0 0 1 ${pt(193,b)}Q272 272 ${pt(193,c)}A193 193 0 0 1 ${pt(193,d)}Q272 272 ${pt(193,a)}Z`;
+    return `<path class="ar-ribbon" d="${path}" fill="${palette[p.a]}" role="button" tabindex="0" data-ribbon="${p.key}" aria-label="${colorNames[p.a]}与${colorNames[p.b]}，${p.count}幅" aria-pressed="false"><title>${colorNames[p.a]} × ${colorNames[p.b]}　${p.count} 幅</title></path>`;
+  });
+  return `<svg class="ar-chord" viewBox="0 0 544 544" aria-label="七个色系的共现弦图，弦宽对应共同出现的档案数。可选择色对。">
+    ${ribbons.join('')}${bands.join('')}${labels.join('')}</svg>`;
+}
 
 function openPattern(section, record, opener) {
   const dialog = section.querySelector('dialog');
@@ -51,7 +83,16 @@ export function renderPattern(root) {
   const batchSize = 15;
   let category = '', selectedPair = '', page = 0;
   root.innerHTML = `<article class="ar-page ar-pattern">
-    ${chapterHead('纹', '纹样档案与配色', 'PATTERN ARCHIVE', '130 幅织锦图像，按题材编目。沿一组配色，可以找到共享这两种颜色的纹样。')}
+    <section class="ar-stage ar-pattern-stage" aria-label="配色共现展台">
+    ${stageTitle('PATTERN ARCHIVE', '纹样档案与配色')}
+    <div class="ar-chord-wrap">${colorChord()}</div>
+    <div class="ar-stage-stat"><span class="ar-en">COLOR CO-OCCURRENCE</span><h2>色系共现</h2>
+    <p>弦越宽，两种颜色在同一幅纹样中出现的次数越多。</p>
+    <p class="ar-chart-method">130 幅纹样　/　7 个色系</p></div>
+    <div class="ar-chord-read"><div aria-live="polite" data-chord-read></div>
+    <button type="button" data-visit-index>查阅纹样档案 ↓</button><button type="button" data-chord-clear hidden>全部色对</button></div>
+    </section>
+    <div class="ar-catalogue">
     <section class="ar-samples" aria-label="代表纹样">
     ${['DJ-GEO-024', 'DJ-BOT-007', 'DJ-ANI-025'].map(id => {
       const item = patterns.find(p => p.id === id);
@@ -71,11 +112,31 @@ export function renderPattern(root) {
     ${['', ...categories].map(c => `<button type="button" data-category="${c}" aria-pressed="${c === ''}">${c || '全部'} <small>${c ? countWhere(patterns, p => p.category === c) : patterns.length}</small></button>`).join('')}</div>
     <div class="ar-result-meta"><span aria-live="polite" data-results></span><button type="button" data-reset>清空筛选</button></div>
     <div class="ar-grid" data-grid></div><nav class="ar-pages" aria-label="纹样翻页" data-pages></nav></section></div>
-    <dialog class="ar-dialog" aria-label="纹样档案详情"></dialog></article>`;
+    </div><dialog class="ar-dialog" aria-label="纹样档案详情"></dialog></article>`;
   const section = root.querySelector('.ar-pattern');
   function refresh() {
     const pair = pairs.find(p => p.key === selectedPair);
     const subset = patterns.filter(p => (!category || p.category === category) && (!pair || (p.present.includes(pair.a) && p.present.includes(pair.b))));
+    const leader = pair || pairs[0];
+    const read = section.querySelector('[data-chord-read]');
+    read.innerHTML = `<p>${pair ? '当前色对' : '共现最多'}</p><h2>${colorNames[leader.a]} × ${colorNames[leader.b]}</h2><strong>${leader.count}</strong><small> 幅</small>`;
+    section.querySelector('[data-chord-clear]').hidden = !pair;
+    section.querySelector('[data-visit-index]').textContent = pair ? `查阅匹配档案（${subset.length}）↓` : '浏览纹样档案 ↓';
+    section.querySelectorAll('[data-ribbon]').forEach(el => {
+      el.classList.toggle('ar-quiet-ribbon', !!pair && el.dataset.ribbon !== selectedPair);
+      el.setAttribute('aria-pressed', String(el.dataset.ribbon === selectedPair));
+    });
+    if (pair) {
+      const selected = section.querySelector(`[data-ribbon="${pair.key}"]`);
+      // Paint the active ribbon over crossing bands while retaining predictable keyboard order.
+      const overlay = section.querySelector('.ar-ribbon-overlay');
+      if (overlay) overlay.remove();
+      const copy = document.createElementNS('http://www.w3.org/2000/svg','path');
+      copy.setAttribute('d', selected.getAttribute('d'));
+      copy.setAttribute('fill', selected.getAttribute('fill'));
+      copy.setAttribute('class', 'ar-ribbon-overlay');
+      selected.ownerSVGElement.append(copy);
+    } else section.querySelector('.ar-ribbon-overlay')?.remove();
     const totalPages = Math.ceil(subset.length / batchSize);
     const first = page * batchSize;
     section.querySelectorAll('[data-category]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === category)));
@@ -90,9 +151,23 @@ export function renderPattern(root) {
       <span>${page + 1} / ${totalPages}</span><button type="button" data-page="1" ${page + 1 >= totalPages ? 'disabled' : ''}>下一页 →</button>` : '';
   }
   section.querySelector('[data-pair-select]').onchange = e => { selectedPair = e.target.value; page = 0; refresh(); };
+  function selectRibbon(el) {
+    category = ''; selectedPair = selectedPair === el.dataset.ribbon ? '' : el.dataset.ribbon;
+    page = 0; refresh();
+  }
+  section.addEventListener('keydown', e => {
+    const ribbon = e.target.closest('[data-ribbon]');
+    if (ribbon && ['Enter',' '].includes(e.key)) { e.preventDefault(); selectRibbon(ribbon); }
+  });
   section.addEventListener('click', e => {
+    const ribbon = e.target.closest('[data-ribbon]');
+    if (ribbon) { selectRibbon(ribbon); return; }
     const b = e.target.closest('button');
     if (!b || b.closest('dialog')) return;
+    if ('visitIndex' in b.dataset) {
+      const index = section.querySelector('.ar-index'); index.scrollIntoView({block:'start'}); index.querySelector('button').focus({preventScroll:true}); return;
+    }
+    if ('chordClear' in b.dataset) { selectedPair=''; page=0; refresh(); return; }
     if ('pattern' in b.dataset) return openPattern(section, patterns.find(r => r.id === b.dataset.pattern), b);
     if ('page' in b.dataset) {
       const direction = b.dataset.page;
@@ -143,10 +218,11 @@ function svgNode(n) {
   const lines = n.id === 'person-mime-mother' ? ['米坎为', '（咪么母亲）'] : [n.label];
   return `<g class="ar-network-node" tabindex="0" role="button" data-node="${n.id}" aria-label="${typeNames[n.type]}，${n.label}" aria-pressed="false">
     <g transform="translate(${n.x},${n.y})"><circle class="ar-hit" r="16"/><g class="ar-node-ink">${nodeMark(n)}</g></g>
-    <text x="${n.tx}" y="${n.ty}" text-anchor="${n.align}" dominant-baseline="middle">${lines.map((l, i) => `<tspan x="${n.tx}" dy="${i ? '1.2em' : '0'}">${l}</tspan>`).join('')}</text></g>`;
+    <text class="ar-desktop-label" x="${n.tx}" y="${n.ty}" text-anchor="${n.align}" dominant-baseline="middle">${lines.map((l, i) => `<tspan x="${n.tx}" dy="${i ? '1.2em' : '0'}">${l}</tspan>`).join('')}</text>
+    <text class="ar-mobile-label" x="${n.x}" y="${n.y + (n.y < 224 ? -12 : 22)}" text-anchor="${n.align === 'start' ? 'end' : n.align === 'end' ? 'start' : 'middle'}">${n.id === 'person-mime-mother' ? '米坎为' : n.label}</text></g>`;
 }
 function renderGraph() {
-  return `<svg class="ar-network" viewBox="0 0 700 450" aria-label="传习关系图。可选择节点查看人物、机构和培训事件。">
+  return `<svg class="ar-network" viewBox="32 15 636 415" aria-label="传习关系图。可选择节点查看人物、机构和培训事件。">
     <circle class="ar-orbit" cx="350" cy="224" r="156"/>
     ${links.map(l => `<path class="ar-edge" data-from="${l.s}" data-to="${l.t}" d="${curve(l)}" stroke-dasharray="${relationStyles[l.type][1] || 'none'}"><title>${graphById.get(l.s).label} → ${graphById.get(l.t).label} · ${l.label}</title></path>`).join('')}
     ${graphNodes.map(svgNode).join('')}</svg>`;
@@ -155,18 +231,22 @@ function nodeButton(n, content = n.label) {
   return `<button type="button" data-node="${n.id}" aria-pressed="false">${content}</button>`;
 }
 export function renderPeople(root) {
-  root.innerHTML = `<article class="ar-page ar-people">${chapterHead('承', '人物与传习', 'TRANSMISSION', '把七位传习人物、两家举办机构与一场织锦培训，连成十条有据可循的关系。')}
-    <div class="ar-people-layout"><section class="ar-graph-pane"><div class="ar-title-row"><h2 class="pixel">传习关系图</h2><span class="ar-en">10 个节点 / 10 条关系</span></div>
-    ${renderGraph()}<div class="ar-legend" aria-label="连线图例">${Object.entries(relationStyles).map(([, [label, dash]]) => `<span><svg viewBox="0 0 30 6" width="30" height="6" aria-hidden="true"><path d="M0 3H30" stroke="currentColor" stroke-width="2" stroke-dasharray="${dash || 'none'}"/></svg>${label}</span>`).join('')}</div>
-    <div class="ar-node-list" role="group" aria-label="选择档案节点">${graphNodes.map(n => nodeButton(n)).join('')}</div>
-    </section><section class="ar-dossier" aria-label="当前档案"><div class="ar-title-row"><span class="ar-en">FIELD RECORD</span><button type="button" data-all>全部关系</button></div>
-    <div data-dossier aria-live="polite"></div></section></div></article>`;
+  root.innerHTML = `<article class="ar-page ar-people"><section class="ar-stage ar-people-stage" aria-label="传习关系图展台">
+    ${stageTitle('TRANSMISSION', '人物与传习')}
+    <div class="ar-network-wrap">${renderGraph()}</div>
+    <div class="ar-stage-stat"><span class="ar-en">TRANSMISSION NETWORK</span><h2>传习关系</h2><p>7 位传习人物、2 家举办机构与 1 场培训，通过 10 条档案关系相连。</p>
+    <div class="ar-legend" aria-label="连线图例">${Object.entries(relationStyles).map(([, [label, dash]]) => `<span><svg viewBox="0 0 30 6" width="30" height="6" aria-hidden="true"><path d="M0 3H30" stroke="currentColor" stroke-width="2" stroke-dasharray="${dash || 'none'}"/></svg>${label}</span>`).join('')}</div></div>
+    <div class="ar-node-controls"><button type="button" data-all>全部关系</button>
+    <details class="ar-node-pick"><summary>节点索引 <span>10</span></summary><div class="ar-node-list" role="group" aria-label="选择档案节点">${graphNodes.map(n => nodeButton(n)).join('')}</div></details></div>
+    <details class="ar-dossier"><summary><span class="ar-en">FIELD RECORD</span><strong data-dossier-label>传习档案</strong><span class="ar-toggle">＋</span></summary>
+    <div data-dossier aria-live="polite"></div></details></section></article>`;
   const section = root.querySelector('.ar-people');
   function choose(id) {
     const current = graphById.get(id);
     const incident = links.filter(l => l.s === id || l.t === id);
     const connected = new Set([id, ...incident.flatMap(l => [l.s, l.t])]);
     const panel = section.querySelector('[data-dossier]');
+    section.querySelector('[data-dossier-label]').textContent = current ? current.label : '传习档案';
     if (!current) {
       panel.innerHTML = `<h2 class="pixel">两代织手，<br>一场培训</h2>
         <p>玉儿甩十五岁随祖母玉庄学艺。2013 年，她走进曼洪村的培训班，将织锦技艺带给更多学员。</p>
@@ -197,6 +277,10 @@ export function renderPeople(root) {
   function activate(button) {
     const fromPanel = !!button.closest('[data-dossier]');
     choose(button.dataset.node || '');
+    if (button.dataset.node) section.querySelector('.ar-dossier').open = true;
+    else section.querySelector('.ar-dossier').open = false;
+    const pick = section.querySelector('.ar-node-pick');
+    if (pick.open) { pick.open = false; if (button.closest('.ar-node-list')) pick.querySelector('summary').focus({preventScroll:true}); }
     if (fromPanel) section.querySelector('[data-all]').focus({ preventScroll: true });
   }
   section.addEventListener('click', e => {

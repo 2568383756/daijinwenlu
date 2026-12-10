@@ -1,105 +1,58 @@
-const groups = [
-  {
-    title: '工艺与历史',
-    figures: [
-      ['01', '纹样题材构成', '查看纹样档案', 'pattern'],
-      ['02', '经纬组织结构', '查看织机与经纬', 'tool-5'],
-      ['03', '织造工具与材料', '查看织造工艺', 'craft'],
-      ['04', '傣锦织造工序', '查看织造工艺', 'craft'],
-      ['05', '保护与传习时间轴', '浏览历史事件', 'origin']
-    ]
-  },
-  {
-    title: '纹样与人文',
-    figures: [
-      ['06', '色系共现关系', '查看配色与样本', 'pattern'],
-      ['07', '单幅样本色系占比', '查看纹样档案', 'pattern'],
-      ['08', '织锦制品应用分类'],
-      ['09', '地域案例数量', '查看地域案例', 'place'],
-      ['10', '村寨与人物线索', '查看人物与传习', 'people'],
-      ['11', '题材与主色关系', '查看纹样档案', 'pattern'],
-      ['12', '代表纹样图谱', '查看纹样档案', 'pattern'],
-      ['13', '地域案例点位', '查看地域案例', 'place']
-    ]
-  }
+const figures = [
+  ['纹样题材构成','pattern','纹样档案'],['经纬组织结构','tool-5','织机与经纬'],['织造工具与材料','craft','织造工艺'],
+  ['傣锦织造工序','craft','织造工艺'],['保护与传习时间轴','origin','保护与传习'],['色系共现关系','pattern','纹样配色'],
+  ['单幅样本色系占比','pattern','纹样配色'],['织锦制品应用分类'],['地域案例数量','place','地域案例'],
+  ['村寨与人物线索','people','人物与传习'],['题材与主色关系','pattern','纹样配色'],['代表纹样图谱','pattern','纹样档案'],['地域案例点位','place','地域案例']
 ];
-const platePath = id => new URL(`./assets/plates/${id}.svg`, import.meta.url).href;
-
-export function renderPlates(root) {
-  let group = 0, figure = 0;
-  root.classList.add('pl-collection');
-  root.innerHTML = `<header class="pl-header"><div><p class="pl-en">FIGURE INDEX</p><h2 class="pixel">展陈图集</h2></div>
-    <span class="pl-total"><b>13</b> 幅图表</span></header>
-    <div class="pl-groups" role="group" aria-label="选择图表主题">${groups.map((g, i) =>
-      `<button type="button" data-pl-group="${i}"><span>${g.title}</span><small>${g.figures.length} 幅</small></button>`).join('')}</div>
-    <div class="pl-layout"><figure class="pl-feature"><button class="pl-preview" type="button" data-pl-open>
-      <img alt="" loading="lazy" decoding="async"><span>放大图表 <i aria-hidden="true">⤢</i></span></button>
-      <figcaption><div><span class="pl-en" data-pl-id></span><h3 class="pixel" data-pl-title></h3></div>
-      <a class="pl-visit" data-pl-route></a></figcaption></figure>
-    <nav class="pl-list" aria-label="切换图表" data-pl-list></nav></div>
-    <dialog class="pl-dialog" aria-label="图表大图"><div class="pl-dialog-box"><header><div><span class="pl-en" data-pl-full-id></span>
-    <h3 class="pixel" data-pl-full-title></h3></div><button type="button" data-pl-close aria-label="关闭图表大图">关闭 ×</button></header>
-    <div class="pl-controls"><div role="group" aria-label="调整图表大小"><button type="button" data-pl-scale="-1" aria-label="缩小图表">−</button>
-    <output data-pl-zoom>100%</output><button type="button" data-pl-scale="1" aria-label="放大图表">＋</button>
-    <button type="button" data-pl-fit>适应窗口</button></div><a target="_blank" rel="noopener" data-pl-original>打开原图 ↗</a></div>
-    <div class="pl-viewer" tabindex="0" role="region" aria-label="图表，可滚动查看放大的细节"><img alt="" data-pl-full></div></div></dialog>`;
-  const find = key => root.querySelector(`[data-pl-${key}]`);
-  const preview = find('open'), image = preview.querySelector('img'), dialog = root.querySelector('dialog');
-  function selectFigure(index) {
-    figure = index;
-    const [id, title, linkText, route] = groups[group].figures[index];
-    image.src = platePath(id);
-    image.alt = title;
-    preview.setAttribute('aria-label', `放大图表，${title}`);
-    find('id').textContent = `FIG. ${id}`;
-    find('title').textContent = title;
-    const link = find('route');
-    link.hidden = !route;
-    if (route) { link.href = `#${route}`; link.textContent = `${linkText} →`; }
-    else { link.removeAttribute('href'); link.textContent = ''; }
-    root.querySelectorAll('[data-pl-fig]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.plFig) === index)));
-  }
-  function selectGroup(index) {
-    group = index;
-    root.querySelectorAll('[data-pl-group]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.plGroup) === index)));
-    find('list').innerHTML = groups[group].figures.map(([id, title], i) =>
-      `<button type="button" data-pl-fig="${i}"><span class="pl-no">${id}</span><span>${title}</span><i aria-hidden="true">●</i></button>`).join('');
-    selectFigure(0);
-  }
-  let zoomStep = 0;
-  const scales = [100, 125, 150, 200, 300];
-  function zoom(delta = null) {
-    zoomStep = delta === null ? 0 : Math.max(0, Math.min(scales.length - 1, zoomStep + delta));
-    const size = scales[zoomStep];
-    find('full').style.width = `${size}%`;
-    find('zoom').textContent = `${size}%`;
-    root.querySelector('[data-pl-scale="-1"]').disabled = zoomStep === 0;
-    root.querySelector('[data-pl-scale="1"]').disabled = zoomStep === scales.length - 1;
-  }
-  function open() {
-    const [id, title] = groups[group].figures[figure];
-    find('full-id').textContent = `FIG. ${id}`;
-    find('full-title').textContent = title;
-    find('full').src = platePath(id);
-    find('full').alt = title;
-    find('original').href = platePath(id);
-    zoom();
-    dialog.showModal();
-    const viewer = root.querySelector('.pl-viewer');
-    viewer.scrollTo(0, 0);
-    find('close').focus({preventScroll: true});
-  }
-  dialog.onclose = () => { if (root.isConnected) preview.focus({preventScroll: true}); };
-  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
-  root.onclick = e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    if ('plGroup' in b.dataset) selectGroup(Number(b.dataset.plGroup));
-    if ('plFig' in b.dataset) selectFigure(Number(b.dataset.plFig));
-    if ('plOpen' in b.dataset) open();
-    if ('plScale' in b.dataset) zoom(Number(b.dataset.plScale));
-    if ('plFit' in b.dataset) { zoom(); root.querySelector('.pl-viewer').scrollTo(0, 0); }
-    if ('plClose' in b.dataset) dialog.close();
+const appendix = [
+  '每幅纹样归入一种题材，弧长表示该类的档案数量。','纵向为经线，横向为纬线。相邻纬线交替从经线上下穿过。','外弧为工具，内弧为材料。节点编号对应五个工艺阶段。',
+  '沿工序次序读图，可进入工艺现场查看人物动作。','节点按日期排列，记录 2008 至 2024 年间的七项事件。','两种色系在同一幅图中各占有效彩色像素的 5% 及以上，计为一次共现。',
+  '各色带长度表示该色系占样本有效彩色像素的比例。','按文献记载的制品名称，分为服饰与随身、家用和仪式三类。','按州、市汇总五处案例，每个市县计一处。',
+  '从市县、村寨读到相应的人物和活动记录。','外环为五类题材，内环为对应档案的主色系。','四幅代表纹样按档案编号排列。','图中点位采用五个市县的代表坐标。'
+];
+const idFor = i=>String(i+1).padStart(2,'0');
+const linkFor = i=>'#fig-'+idFor(i);
+// These atlas plates pair a main plot and its key side by side. Stack the two regions on portrait screens.
+const portraitRegions = {
+  0:[[34,111,506,365],[537,120,380,338]],
+  1:[[65,117,513,347],[600,150,310,253]],
+  5:[[215,85,340,303],[607,139,311,298]],
+  10:[[36,119,545,360],[581,123,345,348]],
+  12:[[22,116,445,358],[476,116,449,338]]
+};
+function sectionName(i){return i<5?'工艺与历史':'纹样与人文';}
+function sliceView(path,box){
+  const [x,y,width,height]=box, view=box.join(' ');
+  return `<svg viewBox="${view}" aria-hidden="true"><svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${view}" overflow="hidden"><image href="${path}" width="960" height="540"/></svg></svg>`;
+}
+function indexLinks(from,to,active){
+  return figures.slice(from,to).map(([title],j)=>{const i=from+j;return `<a href="${linkFor(i)}" ${i===active?'aria-current="page"':''}><span>${idFor(i)}</span>${title}</a>`;}).join('');
+}
+export function renderFigure(root,id){
+  const index=Number(id)-1, [title,route,chapter]=figures[index], path='./assets/plates/'+id+'.svg';
+  const slices=portraitRegions[index];
+  const adjacent=step=>linkFor((index+step+figures.length)%figures.length);
+  root.innerHTML=`<article class="plate-stage">
+    <header class="plate-head"><div><p class="plate-section">图集　/　${sectionName(index)}</p><h1 class="pixel">${title}</h1></div><button class="plate-catalog" type="button">图表目录 <span>▤</span></button></header>
+    <div class="plate-canvas ${slices?'has-slices':''}" tabindex="0" role="region" aria-label="${title}，用左右方向键切换图表">
+      <div class="plate-drawing" role="img" aria-label="${title}">${sliceView(path,[19,92,922,394])}</div>
+      ${slices?`<div class="plate-portrait" role="img" aria-label="${title}，图形和图例">${slices.map(b=>sliceView(path,b)).join('')}</div>`:`<picture class="plate-mobile-sheet"><source media="(max-width:700px) and (orientation:portrait)" srcset="./assets/plates/mobile/${id}.svg"><img src="${path}" alt="${title}"></picture>`}
+    </div>
+    <p class="plate-caption">${appendix[index]}</p>
+    <div class="plate-foot"><div class="plate-pager"><a href="${adjacent(-1)}" aria-label="上一幅图表">←</a><span>${id} <i>/ 13</i></span><a href="${adjacent(1)}" aria-label="下一幅图表">→</a></div>
+    <div class="plate-actions"><button type="button" data-enlarge aria-pressed="false">放大</button>${route?`<a href="#${route}">${chapter} ↗</a>`:''}<a class="plate-original" href="${path}" target="_blank" rel="noopener">原图 ↗</a></div></div>
+    <dialog class="plate-directory"><div class="pd-head"><h2 class="pixel">图表目录</h2><button type="button" aria-label="关闭图表目录">关闭 ×</button></div><div class="pd-lists">
+    <section><h3>工艺与历史</h3>${indexLinks(0,5,index)}</section><section><h3>纹样与人文</h3>${indexLinks(5,13,index)}</section></div></dialog></article>`;
+  const article=root.querySelector('.plate-stage'), canvas=article.querySelector('.plate-canvas');
+  const dialog=article.querySelector('dialog'),trigger=article.querySelector('.plate-catalog');
+  trigger.onclick=()=>{dialog.showModal();dialog.querySelector('[aria-current="page"]').focus();};
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog || e.target.closest('a[href="'+linkFor(index)+'"]'))dialog.close();};
+  dialog.onclose=()=>{if(article.isConnected)trigger.focus({preventScroll:true});};
+  const magnify=article.querySelector('[data-enlarge]');
+  magnify.onclick=()=>{
+    const on=canvas.classList.toggle('magnified');
+    magnify.textContent=on?'适应屏幕':'放大';magnify.setAttribute('aria-pressed',String(on));canvas.scrollTo(0,0);
   };
-  selectGroup(0);
+  return title;
 }

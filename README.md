@@ -1,6 +1,6 @@
 # 傣锦纹录
 
-[打开《傣锦织谱》数字展陈](https://2568383756.github.io/daijinwenlu/#home) · [织造工艺与像素场景](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
+[打开《傣锦织谱》数字展陈](https://2568383756.github.io/daijinwenlu/#home) · [全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [十三幅图集](https://2568383756.github.io/daijinwenlu/#fig-01) · [织造工艺与像素场景](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
 
 **云南傣锦文化资源数字化展示与信息可视化课程项目。**
 
