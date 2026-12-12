@@ -2,6 +2,8 @@
 
 [打开《傣锦织谱》数字展陈](https://2568383756.github.io/daijinwenlu/#home) · [全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [十三幅图集](https://2568383756.github.io/daijinwenlu/#fig-01) · [织造工艺与像素场景](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
 
+[两汉至当代的织造沿革](https://2568383756.github.io/daijinwenlu/#history) · [130 幅纹样与色系](https://2568383756.github.io/daijinwenlu/#pattern) · [传习关系](https://2568383756.github.io/daijinwenlu/#people) · [两件馆藏织物对照](https://2568383756.github.io/daijinwenlu/#collection) · [数据下载 CSV](https://2568383756.github.io/daijinwenlu/#about)
+
 **云南傣锦文化资源数字化展示与信息可视化课程项目。**
 
 项目以傣锦为线索，把地域记录、制作工艺、纹样档案、色彩关系、互动设计和传承故事组织成可浏览、可检索、可体验的网站。仓库同时保存“傣锦织谱”课程设计使用的两套工艺插图，供后续信息图、PPT 与版面设计继续使用。
@@ -181,4 +183,3 @@ py -m http.server 8080 --directory website
 新增工艺插图由内置 imagegen 辅助生成，并根据设计反馈迭代，用于课程设计、工序解释与视觉排版。**插图属于情境和结构示意，不是特定文物或织机的测绘复原，也不能替代实际织造操作说明。**
 
 本仓库用于项目资料归档与继续编辑，未附带统一的开源授权。第三方纹样图像、文献、地图和其他素材的权利及使用要求以各来源说明为准；仓库归档不改变其原有权利归属。
-

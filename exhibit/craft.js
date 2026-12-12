@@ -1,3 +1,5 @@
+import { readings, notes, reference } from './assets/craft/readings.js';
+
 const stages = ['备线与染线', '设计图样', '制作纹版', '配置经纬', '织作成锦'];
 const stageActions = [
   '织者从染盆中提起线绞，身后的木架晾着纱线',
@@ -7,14 +9,17 @@ const stageActions = [
   '织者坐在脚踏织机前，送梭引纬，将新纬打入锦面'
 ];
 const sources = {
+  study: ['龙博等 · 云南傣族织锦技艺的调查', reference],
+  catalog: ['织机图录 · 傣锦机', 'https://iidos.cn/uploadfiles/2022/06/20220621113414552.pdf#page=15'],
+  cotton: ['西双版纳州文化馆 · 大渡岗织锦培训', 'https://www.ynich.cn/news/new/1239.html'],
   fiber: ['咪么传承人档案', 'https://www.ynich.cn/men/631.html'],
   local: ['昌宁卡斯工艺记录', 'https://www.yncn.gov.cn/info/3730/8613550.htm'],
   course: ['云南非遗公开课 · 西双版纳专场', 'https://www.ynich.cn/live/view/3491.html'],
   heritage: ['中国非遗网 · 傣族织锦', 'https://www.ihchina.cn/Article/Index/detail?id=11358'],
-  silk: ['中国丝绸博物馆 · 低花本织机', 'https://chinasilkmuseum.com/gskt/info_319.aspx?itemid=27774']
+  silk: ['中国丝绸博物馆 · 低花本织机', 'https://www.chinasilkmuseum.com/gskt/info_319.aspx?itemid=27774']
 };
 const scenes = [
-  {title:'棉纱准备', stage:0, group:'材料准备', tags:['棉线','纱锭'], note:'棉料经纺、搓、绕，成为可以染色和排经的线束。', focus:'纤维 → 线束', source:'fiber'},
+  {title:'棉纱准备', stage:0, group:'材料准备', tags:['棉线','纱锭'], note:'大渡岗乡的传习课从轧棉、弹棉和裹棉开始。织者把棉絮纺成线，再绕线、摆线，才开始织锦。', focus:'纤维 → 线束', source:'cotton'},
   {title:'染线', stage:0, group:'材料准备', tags:['棉线','染盆'], note:'将线束放入染液，着色后依次整理，为后续的经纬配色备线。', focus:'原色线 → 色线', source:'fiber'},
   {title:'理线整经', stage:3, group:'材料准备', tags:['经线','绕经架'], note:'理顺纱线，沿经架排列长短一致的经线，为上机保持次序。', focus:'线束 → 有序经面', source:'local'},
   {title:'图样规划', stage:1, group:'纹样准备', tags:['锦样','图样'], note:'选取要织的纹样单元，安排重复、对称与色线的位置。', focus:'纹样单元 → 连续锦纹', source:'course'},
@@ -43,14 +48,72 @@ function drawer(id, title, contents) {
 }
 
 function connectDrawer(scope) {
-  const dialog = scope.querySelector('dialog');
-  scope.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', () => dialog.showModal()));
-  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => {
-    if (e.target !== dialog) return;
-    const box=dialog.getBoundingClientRect();
-    if(e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
+  scope.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', () => {
+    scope.querySelector('#'+b.getAttribute('aria-controls')).showModal();
+  }));
+  scope.querySelectorAll('dialog').forEach(dialog=>{
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const box=dialog.getBoundingClientRect();
+      if(e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
+    });
   });
+}
+
+const measures = [
+  {name:'经纬密度', unit:'根 / 10 厘米', fields:['warp','weft'], limit:300},
+  {name:'幅宽', unit:'厘米', fields:['width'], limit:40},
+  {name:'总经根数', unit:'根', fields:['ends'], limit:750}
+];
+
+function measurePanel() {
+  return `<div class="cw-measures">
+    <h3 class="pixel">六件傣锦实测</h3>
+    <div class="cw-measure-tabs" role="group" aria-label="选择面料指标">
+      ${measures.map((m,i)=>`<button type="button" data-metric="${i}">${m.name}</button>`).join('')}
+    </div>
+    <div class="cw-measure-label"></div>
+    <div class="cw-measure-lines">${readings.map((r,i)=>`<button type="button" data-swatch="${i}"><span>${r.place}</span><span class="cw-sticks"><i></i><i></i></span><b></b></button>`).join('')}</div>
+    <div class="cw-measure-note" aria-live="polite"></div>
+    <a href="${reference}" class="cw-ref" target="_blank" rel="noopener">龙博等《丝绸》2011 年第 12 期 · 表 1 ↗</a>
+  </div>`;
+}
+
+function connectMeasures(scope) {
+  let selected = 3, metric = 0;
+  function draw() {
+    const {fields, unit, limit, name}=measures[metric];
+    const r=readings[selected];
+    scope.querySelectorAll('[data-metric]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.metric)===metric));
+    scope.querySelectorAll('.cw-measure-label').forEach(el=>{
+      el.innerHTML= `<span>${metric===0?'<i></i>经密　<i></i>纬密':name}</span><span>${unit}</span>`;
+    });
+    scope.querySelectorAll('[data-swatch]').forEach(el=>{
+      const i=Number(el.dataset.swatch);
+      const s=readings[i];
+      el.setAttribute('aria-pressed',i===selected);
+      el.querySelectorAll('i').forEach((bar,j)=>{
+        bar.hidden=!fields[j];
+        if(!bar.hidden) bar.style.width=s[fields[j]]/limit*100+'%';
+      });
+      el.querySelector('b').textContent=fields.map(k=>s[k]).join(' / ');
+      const reading=metric===0?`经密${s.warp}、纬密${s.weft}，单位为根每十厘米`:`${name}${s[fields[0]]}${unit}`;
+      el.setAttribute('aria-label',s.place+'，'+reading+'，查阅样本');
+    });
+    scope.querySelectorAll('.cw-measure-note').forEach(el=>{
+      el.innerHTML=`<h4>${r.place} · ${r.design}</h4><p>幅宽 ${r.width} 厘米，${r.ends} 根经线。<br>用作${r.purpose}面料。</p>`;
+    });
+  }
+  scope.addEventListener('click',event=>{
+    const b=event.target.closest('button');
+    if(!b)return;
+    if (b.hasAttribute('data-metric')) metric=Number(b.dataset.metric);
+    else if (b.hasAttribute('data-swatch')) selected=Number(b.dataset.swatch);
+    else return;
+    draw();
+  });
+  draw();
 }
 
 export function renderCraft(root) {
@@ -63,13 +126,25 @@ export function renderCraft(root) {
   const contents = '<section class="cw-detail" aria-live="polite"></section><section class="cw-tools"><div class="cw-group-head"><h3>器物与材料</h3><button data-tag="">全部操作</button></div>'+tags+'</section><section class="cw-flow"><h3>工序关系</h3><p>线材与纹样分别准备，在上机时汇合。</p>'+branches+'</section><a class="cw-source" href="./assets/stages/process.png" target="_blank" rel="noopener">查看整组工艺插画 ↗</a>';
   const control='<a class="cw-link" href="#tool-5">织机与经纬 ↗</a><button type="button" data-drawer aria-haspopup="dialog" aria-controls="cw-index">工序与器物 ＋</button>';
   root.innerHTML='<article class="cw cw-craft"><div class="cw-field">'+heading('织造工艺','CRAFT',control)+
-    '<figure class="cw-figure"><img class="cw-art" alt="" width="512" height="512" fetchpriority="high"></figure>'+
+    `<figure class="cw-figure">
+      <img class="cw-art" alt="" width="512" height="512" fetchpriority="high">
+      <figcaption class="cw-photo-caption" hidden></figcaption>
+    </figure>
+    <div class="cw-view">
+      <button type="button" class="cw-photo-switch" aria-pressed="false"><img alt=""><span></span></button>
+      <button type="button" data-drawer aria-haspopup="dialog" aria-controls="cw-samples" class="cw-open-samples">面料实测 ↗</button>
+    </div>
+    <aside class="cw-side"><div class="cw-field-note"></div></aside>
+    <aside class="cw-measure-aside" aria-label="织锦面料实测数据">${measurePanel()}</aside>`+
     '<div class="cw-readout" aria-live="polite"><span class="cw-count"></span><h2 class="pixel"></h2><p></p></div></div>'+
     '<nav class="cw-stagebar cw-stages" aria-label="五个织造阶段">'+stages.map((s,i)=>'<button type="button" data-stage="'+i+'"><small>'+num(i)+'</small><span>'+s+'</span></button>').join('')+'</nav>'+
-    drawer('cw-index','工序与器物',contents)+'</article>';
+    drawer('cw-index','工序与器物',contents)+drawer('cw-samples','面料实测',measurePanel())+'</article>';
 
   const scope=root.querySelector('.cw');
-  let chosen=lastScene, filter='';
+  let chosen=lastScene, filter='', photo=false;
+  connectMeasures(scope);
+  const photoSwitch=scope.querySelector('.cw-photo-switch');
+  photoSwitch.onclick=()=>{photo=!photo; update();};
   function update() {
     const s=scenes[chosen];
     lastScene=chosen;
@@ -84,12 +159,28 @@ export function renderCraft(root) {
       b.classList.toggle('cw-dim',Boolean(filter)&&!scenes[i].tags.includes(filter));
     });
     const img=scope.querySelector('.cw-art');
-    img.src='./assets/stages/stage-'+(s.stage+1)+'.webp';
-    img.alt=stageActions[s.stage]+'，工艺场景插画';
+    const info=notes[s.stage];
+    const artPath='./assets/stages/stage-'+(s.stage+1)+'.webp';
+    const photoPath='./assets/craft/'+info.photo+'-960.webp';
+    const path=photo?photoPath:artPath;
+    const changed=img.getAttribute('src')!==path;
+    img.src=path;
+    img.alt=photo?info.title:stageActions[s.stage]+'，工艺场景插画';
+    img.classList.toggle('is-photo',photo);
+    if(changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      img.animate([{opacity:.25,clipPath:'inset(0 12% 0 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:370,easing:'ease-out'});
+    }
+    photoSwitch.querySelector('img').src=photo?artPath:photoPath;
+    photoSwitch.querySelector('span').textContent=photo?'回到工序插画':'看实物照片';
+    photoSwitch.setAttribute('aria-pressed',photo);
+    const caption=scope.querySelector('.cw-photo-caption');
+    caption.textContent=info.title;
+    caption.hidden=!photo;
+    scope.querySelector('.cw-field-note').innerHTML='<p>'+info.detail+'</p><div class="cw-source">'+sourceLine(info.source)+'</div>';
     scope.querySelector('.cw-count').textContent='阶段　'+num(s.stage)+' / 05';
     scope.querySelector('.cw-readout h2').textContent=stages[s.stage];
-    scope.querySelector('.cw-readout p').textContent=stageActions[s.stage]+'。';
-    scope.querySelector('.cw-detail').innerHTML='<div class="cw-kicker">'+s.group+'　·　操作 '+num(chosen)+' / 08</div><div class="cw-detail-head"><h2 class="pixel">'+s.title+'</h2><div class="cw-pager"><button data-step="-1" aria-label="上一项相关操作">←</button><button data-step="1" aria-label="下一项相关操作">→</button></div></div><p>'+s.note+'</p><div class="cw-object"><img src="'+image(chosen)+'" alt="'+s.title+'器物细节"><div><strong>'+s.focus+'</strong><small>'+s.tags.join('　·　')+'</small></div></div><div class="cw-source">'+sourceLine(s.source)+'</div>'+(chosen>=5?'<a class="cw-link" href="#tool-5">查看织机结构 ↗</a>':'');
+    scope.querySelector('.cw-readout p').textContent=photo?s.note:stageActions[s.stage]+'。';
+    scope.querySelector('.cw-detail').innerHTML='<div class="cw-kicker">'+s.group+'　·　操作 '+num(chosen)+' / 08</div><div class="cw-detail-head"><h2 class="pixel">'+s.title+'</h2><div class="cw-pager"><button data-step="-1" aria-label="上一项相关操作">←</button><button data-step="1" aria-label="下一项相关操作">→</button></div></div><p>'+s.note+'</p><div class="cw-object"><img src="'+image(chosen)+'" alt="'+s.title+'器物细节"><div><strong>'+s.focus+'</strong><small>'+s.tags.join('　·　')+'</small></div></div><div class="cw-source">'+sourceLine(s.source)+'</div><p class="cw-side-note">'+info.detail+'</p><div class="cw-source">'+sourceLine(info.source)+'</div>'+(chosen>=5?'<a class="cw-link" href="#tool-5">查看织机结构 ↗</a>':'');
   }
   connectDrawer(scope);
   scope.addEventListener('click',e=>{
@@ -130,7 +221,7 @@ const loomModes = [
 ];
 const vermilion = '#ec6558';
 function loomView(mode, zoomed=false) {
-  const view=zoomed?['150 69 263 160','66 67 253 160','72 120 300 182'][mode]:'28 24 482 292';
+  const view=zoomed?['150 69 263 160','92 80 337 205','72 120 300 182'][mode]:'28 24 482 292';
   let svg = '<svg class="cw-loom-svg" viewBox="'+view+'" role="img" aria-label="木架式织机经纬结构示意，朱红标示'+loomModes[mode].k+'">';
   // Rear posts, side rails, lower stretchers and cloth beam.
   svg+=beam(-9,211,0,10,10,84)+beam(242,211,0,10,10,84)+beam(-8,6,0,10,10,77)+beam(243,6,0,10,10,77);
@@ -139,83 +230,187 @@ function loomView(mode, zoomed=false) {
   svg+=beam(-7,10,59,8,204,8)+beam(241,10,59,8,203,8);
   svg+=beam(-12,206,78,268,13,9)+beam(-13,4,65,270,14,10);
   svg+=beam(-10,123,150,264,10,9);
-  const reedY=mode===2?47:66;
+  const reedY=66;
   for(let n=0;n<32;n++) {
     const x=6+n*7.5;
     const top=mode===1?(n%2===0?102:64):85;
     const warp=[[x,212,85],[x,126,top],[x,reedY,78],[x,34,76],[x,10,74]];
-    svg+=line3(warp,n===13&&mode===0?vermilion:n%2===0?'#d1d1cd':'#81817f',n===13&&mode===0?2.8:.95);
-    if(n%2===0) svg+=line3([[x,127,150],[x,126,top+2],[x,124,top-2],[x,123,top+2],[x,122,150]],'#6e6e6b',.65);
+    svg+=line3(warp,n%2===0?'#d1d1cd':'#81817f',.95).replace('<polyline','<polyline data-warp="'+n+'"');
+    if(n===13 && mode===0) svg+=line3(warp,vermilion,2.35).replace('<polyline','<polyline pathLength="100" class="cw-warp-thread"');
+    if(n%2===0) svg+=line3([[x,127,150],[x,126,top+2],[x,124,top-2],[x,123,top+2],[x,122,150]],'#787875',.65).replace('<polyline','<polyline data-heddle="'+n+'"');
   }
   // Cloth with a regular woven diamond border across its face.
   svg+=face([[3,9,76],[240,9,76],[240,36,76],[3,36,76]],'#aaa9a4','#d3d3ce');
   for(let x=5;x<219;x+=19) svg+=line3([[x,21,77],[x+8,31,77],[x+16,21,77],[x+8,12,77],[x,21,77]],'#303030',2.2);
-  if(mode===2) svg+='<g class="cw-reed">';
+  svg+='<g class="cw-reed">';
   svg+=beam(1,reedY,74,241,3,3)+beam(1,reedY,99,241,3,3);
   for(let x=5;x<239;x+=7.5) svg+=line3([[x,reedY,76],[x,reedY,99]],'#c6c6c0',.65);
-  if(mode===2) svg+='</g>';
+  svg+='</g>';
   if(mode===1) {
-    svg+='<g class="cw-shuttle">'+face([[38,96,83],[50,103,86],[83,102,86],[94,96,83],[82,92,82],[50,92,82]],vermilion,vermilion)+line3([[52,97,85],[81,97,85]],'#262221',1.4)+'</g>';
+    svg+='<polyline class="cw-insert" stroke="'+vermilion+'" fill="none" stroke-width="1.5"/>';
+    svg+='<g class="cw-shuttle">'+face([[-23,96,83],[-14,102,86],[16,102,86],[24,96,83],[12,90,82],[-14,90,82]],vermilion,vermilion)+line3([[-13,97,85],[13,97,85]],'#252220',1.4)+'</g>';
   }
-  if(mode===2) {
-    svg+=line3([[4,36,77],[240,36,77]],vermilion,3.2);
-    [55,166].forEach(x=>{svg+=line3([[x,60,82],[x,43,79]],vermilion,1.5)+line3([[x-4,49,80],[x,43,79],[x+4,49,80]],vermilion,1.5);});
-  }
-  const label=mode===0?[6+13*7.5,157,85]:mode===1?[94,96,83]:[125,36,77];
-  const anchor=px(label);
-  const [lx,ly]=zoomed?[[350,106],[125,98],[275,146]][mode]:mode===1?[96,96]:[395,83];
-  svg+='<polyline points="'+anchor+' '+lx+','+ly+' '+(lx+(mode===1?-52:54))+','+ly+'" stroke="'+vermilion+'" fill="none" stroke-width="1" stroke-dasharray="3 3"/><rect x="'+(anchor[0]-2.5)+'" y="'+(anchor[1]-2.5)+'" width="5" height="5" fill="'+vermilion+'"/><text x="'+(lx+(mode===1?-52:8))+'" y="'+(ly-8)+'" fill="'+vermilion+'" font-size="12">'+loomModes[mode].k+'</text>';
-  return svg+'</svg>';
+  if(mode===2) svg+='<polyline class="cw-pick" stroke="'+vermilion+'" fill="none" stroke-width="2.5"/>';
+  const [lx,ly]=zoomed?[[345,106],[172,110],[276,148]][mode]:mode===1?[103,96]:[395,83];
+  svg+='<polyline class="cw-leader" stroke="'+vermilion+'" fill="none" stroke-width=".8" stroke-dasharray="2 3"/>'+
+    '<rect class="cw-point" x="-2.3" y="-2.3" width="4.6" height="4.6" fill="'+vermilion+'"/>'+
+    '<text x="'+(lx+(mode===1?-52:8))+'" y="'+(ly-7)+'" fill="'+vermilion+'" font-size="11">'+loomModes[mode].k+'</text>';
+  return {svg:svg+'</svg>',lx,ly};
 }
 
-export function renderTool(root, id='tool-5') {
-  let step=id==='tool-5'?Math.max(0,Math.min(2,lastAction)):0;
-  let timer, zoomed=false;
+const clamp01=n=>Math.max(0,Math.min(1,n));
+const ease=n=>n*n*(3-2*n);
+
+function drawMotion(svg,mode,lx,ly){
+  const leader=svg.querySelector('.cw-leader');
+  const point=svg.querySelector('.cw-point');
+  const reed=svg.querySelector('.cw-reed');
+  const warp=svg.querySelector('.cw-warp-thread');
+  const shuttle=svg.querySelector('.cw-shuttle');
+  const insert=svg.querySelector('.cw-insert');
+  const pick=svg.querySelector('.cw-pick');
+  const warps=svg.querySelectorAll('[data-warp]');
+  const heddles=svg.querySelectorAll('[data-heddle]');
+  let previousGap=-1;
+  return function paint(t) {
+    let anchor;
+    if(mode===0){
+      warp.style.strokeDasharray='100';
+      warp.style.strokeDashoffset=String(100*(1-t));
+      anchor=px([103.5,157,85]);
+    } else if(mode===1){
+      const gap=ease(clamp01(t/.28));
+      if(gap!==previousGap){
+        previousGap=gap;
+        warps.forEach((line,i)=>{
+          const x=6+i*7.5, top=85+(i%2===0?17:-21)*gap;
+          line.setAttribute('points',points([[x,212,85],[x,126,top],[x,66,78],[x,34,76],[x,10,74]]));
+        });
+        heddles.forEach(line=>{
+          const x=6+Number(line.dataset.heddle)*7.5, top=85+17*gap;
+          line.setAttribute('points',points([[x,127,150],[x,126,top+2],[x,124,top-2],[x,123,top+2],[x,122,150]]));
+        });
+      }
+      const x=13+212*ease(clamp01((t-.24)/.76));
+      shuttle.setAttribute('transform','translate('+(x*1.15)+' '+(x*.22)+')');
+      insert.setAttribute('points',points([[3,96,83],[x,96,83]]));
+      anchor=px([x,96,83]);
+    } else {
+      const move=27*ease(clamp01(t/.82));
+      reed.setAttribute('transform','translate('+(-move*.62)+' '+(move*.43)+')');
+      pick.setAttribute('points',points([[4,63-move,77],[240,63-move,77]]));
+      anchor=px([125,63-move,77]);
+    }
+    point.setAttribute('transform','translate('+anchor.join(' ')+')');
+    leader.setAttribute('points',anchor+' '+lx+','+ly+' '+(lx+(mode===1?-52:54))+','+ly);
+  };
+}
+
+export function renderTool(root) {
+  let step=lastAction, progress=0, playing=false, preview=false, zoomed=false, draw, frame=0;
   const tools='<a class="cw-back" href="#craft">← 织造工艺</a><button data-drawer type="button" aria-haspopup="dialog" aria-controls="cw-structure">结构说明 ＋</button>';
-  root.innerHTML='<article class="cw cw-loom"><div class="cw-field">'+heading('织机与经纬','LOOM',tools)+
-    '<figure class="cw-loom-figure"><div class="cw-drawing"></div></figure><button type="button" class="cw-zoom" aria-pressed="false">局部放大 ＋</button><div class="cw-readout" aria-live="polite"><span class="cw-count"></span><h2 class="pixel"></h2><p></p></div></div>'+
-    '<div class="cw-player"><nav class="cw-stagebar cw-modes" aria-label="选择织作动作">'+loomModes.map((s,i)=>'<button data-mode="'+i+'"><small>'+num(i)+'</small><span>'+s.t+'</span></button>').join('')+'</nav><button class="cw-play" type="button" aria-pressed="false">▷ 连续演示</button></div>'+
-    drawer('cw-structure','织机结构','<div class="cw-loom-aside" aria-live="polite"></div><div class="cw-legend"><i></i>朱红标出当前操作部位</div>')+'</article>';
+  root.innerHTML=`<article class="cw cw-loom">
+    <div class="cw-field">
+      ${heading('织机与经纬','LOOM',tools)}
+      <figure class="cw-loom-figure"><div class="cw-drawing"></div></figure>
+      <button type="button" class="cw-zoom" aria-pressed="false">局部放大 ＋</button>
+      <div class="cw-readout" aria-live="polite"><span class="cw-count"></span><h2 class="pixel"></h2><p></p></div>
+      <div class="cw-parts" role="group" aria-label="定位部件">${['经线穿综','梭过两层经线','筘将纬线推紧'].map((label,i)=>
+        `<button data-part="${i}"><img src="${image(i+5)}" alt=""><span>${label}</span></button>`).join('')}</div>
+    </div>
+    <div class="cw-playback">
+      <div class="cw-progress"><span class="cw-now"></span><input type="range" min="0" max="300" step="1" aria-label="织机演示进度"><output></output></div>
+      <div class="cw-player">
+        <nav class="cw-stagebar cw-modes" aria-label="选择织作动作">${loomModes.map((s,i)=>
+          `<button data-mode="${i}"><small>${num(i)}</small><span>${s.t}</span></button>`).join('')}</nav>
+        <button class="cw-play" type="button" aria-pressed="false">▷ 连续演示</button>
+      </div>
+    </div>
+    ${drawer('cw-structure','织机结构','<div class="cw-loom-aside" aria-live="polite"></div><div class="cw-legend"><i></i>朱红标出当前操作部位</div><img class="cw-study" src="./assets/craft/loom-960.webp" alt="织机的综线与经面"><p class="cw-actual">每根耳子线储存一纬提花次序，织者逐梭将它从花本上部移到下部。</p><div class="cw-source">'+sourceLine('catalog')+'</div>')}
+  </article>`;
   const scope=root.querySelector('.cw-loom');
   const toggle=scope.querySelector('.cw-play');
-  const dialog=scope.querySelector('dialog');
+  const zoom=scope.querySelector('.cw-zoom');
+  const range=scope.querySelector('input');
+  const output=scope.querySelector('output');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   connectDrawer(scope);
-  function update() {
+  function paint() {
+    const position=(step+progress)/3;
+    const percent=Math.round(position*100);
+    range.value=String(Math.round(300*position));
+    range.style.setProperty('--fill',percent+'%');
+    range.setAttribute('aria-valuetext',loomModes[step].t+'，本动作 '+Math.round(progress*100)+'%');
+    output.textContent=percent+'%';
+    draw(progress);
+  }
+  function render() {
     const mode=loomModes[step];
     lastAction=step;
-    scope.querySelector('.cw-drawing').innerHTML=loomView(step,zoomed);
+    const {svg,lx,ly}=loomView(step,zoomed);
+    scope.querySelector('.cw-drawing').innerHTML=svg;
+    draw=drawMotion(scope.querySelector('.cw-loom-svg'),step,lx,ly);
     scope.querySelector('.cw-count').textContent='动作　'+num(step)+' / 03';
     scope.querySelector('.cw-readout h2').textContent=mode.t;
-    scope.querySelector('.cw-readout p').textContent=mode.short+'。';
+    scope.querySelector('.cw-readout p').textContent=mode.desc;
+    scope.querySelector('.cw-now').textContent=mode.k;
     scope.querySelector('.cw-loom-aside').innerHTML='<div class="cw-kicker">动作　'+num(step)+' / 03</div><h2 class="pixel">'+mode.t+'</h2><p>'+mode.desc+'</p><div class="cw-source">'+sourceLine(mode.source)+'</div>';
-    scope.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===step));
+    scope.querySelectorAll('[data-mode],[data-part]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode??b.dataset.part)===step));
+    paint();
   }
-  const zoom=scope.querySelector('.cw-zoom');
-  zoom.addEventListener('click',()=>{
+  function pause(){
+    cancelAnimationFrame(frame);
+    playing=false;preview=false;
+    toggle.setAttribute('aria-pressed','false');
+    toggle.textContent='▷ 连续演示';
+  }
+  function play(single=false) {
+    cancelAnimationFrame(frame);
+    playing=true;preview=single;
+    toggle.setAttribute('aria-pressed',String(!single));
+    toggle.textContent=single?'▷ 连续演示':'Ⅱ 暂停演示';
+    let last=performance.now();
+    function advance(now) {
+      if(!scope.isConnected||!playing){pause();return;}
+      progress+=Math.min(80,now-last)/(single?1600:3200);
+      last=now;
+      if(progress>=1){
+        if(single||step===2){progress=1;paint();pause();return;}
+        step++;progress=0;render();
+      }
+      paint();
+      frame=requestAnimationFrame(advance);
+    }
+    frame=requestAnimationFrame(advance);
+  }
+  zoom.onclick=()=>{
     zoomed=!zoomed;
+    scope.classList.toggle('cw-closeup',zoomed);
     zoom.setAttribute('aria-pressed',String(zoomed));
     zoom.textContent=zoomed?'完整织机 －':'局部放大 ＋';
-    update();
+    render();
+  };
+  scope.querySelectorAll('[data-mode],[data-part]').forEach(b=>b.onclick=()=>{
+    pause();step=Number(b.dataset.mode??b.dataset.part);
+    progress=reduced.matches?1:0;render();
+    if(!reduced.matches)play(true);
   });
-  function stop() {
-    clearInterval(timer);timer=undefined;
-    scope.classList.add('cw-paused');
-    toggle.setAttribute('aria-pressed','false');toggle.textContent='▷ 连续演示';
-  }
-  scope.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
-    stop();scope.classList.remove('cw-paused');
-    step=Number(b.dataset.mode);update();
-  }));
-  toggle.addEventListener('click',()=>{
-    if(timer){stop();return;}
-    scope.classList.remove('cw-paused');
-    toggle.setAttribute('aria-pressed','true'); toggle.textContent='Ⅱ 暂停演示';
-    timer=setInterval(()=>{
-      if(!scope.isConnected){stop();return;}
-      step=(step+1)%3;update();
-    },2900);
-  });
-  scope.querySelector('[data-drawer]').addEventListener('click',()=>{if(dialog.open&&timer)stop();});
-  window.addEventListener('hashchange',stop,{once:true});
-  update();
+  toggle.onclick=()=>{
+    if(playing&&!preview){pause();return;}
+    if(progress>=1){if(step===2)step=0;progress=0;render();}
+    play();
+  };
+  range.oninput=()=>{
+    pause();
+    const pos=Number(range.value)/100;
+    const next=Math.min(2,Math.floor(pos));
+    progress=pos-next;
+    if(step===next)paint();
+    else {step=next;render();}
+  };
+  scope.querySelector('[data-drawer]').addEventListener('click',pause);
+  window.addEventListener('hashchange',pause,{once:true});
+  progress=reduced.matches?1:0;
+  render();
+  if(!reduced.matches)play(true);
 }
