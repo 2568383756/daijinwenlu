@@ -51,3 +51,21 @@
 @media(max-height:500px) and (orientation:landscape) {
   .hs-band{min-height:160px;margin:6px 0}.hs-scroll{min-height:142px}.hs-view h1{margin:0}
 }
+
+/* Preserve room for both tracks and the full source line above chapter navigation. */
+@media(min-width:901px) and (max-height:840px){
+  .hs-view{padding-block:14px 10px}
+  .hs-view h1{margin-top:5px;font-size:clamp(38px,6.5vh,58px)}
+  .hs-band{min-height:clamp(152px,26vh,218px);margin:10px 0}
+  .hs-axis button span:first-child{padding-bottom:7px}
+  .hs-axis button span:last-child{padding-top:7px}
+  .hs-selection{padding:6px 0}
+  .hs-stories{min-height:0;margin-top:12px}
+  .hs-stories h2{margin:5px 0;font-size:clamp(16px,2.45vh,21px)}
+  .hs-stories p{font-size:14px;line-height:1.65;margin:4px 0 8px}
+}
+@media(max-width:650px) and (orientation:portrait){
+  .hs-view{padding-bottom:10px}
+  .hs-band{margin-top:8px;min-height:192px}
+  .hs-scroll{min-height:160px}
+}

@@ -335,3 +335,8 @@
   .ar-stat-heading strong{font-size:28px}.ar-legend{font-size:10px;gap:8px;margin-top:4px}
   .ar-stage .ar-dossier{bottom:4%}.ar-stage .ar-dossier[open]{width:30vw;max-height:76%;overflow:auto}
 }
+
+.ar-catalogue{min-height:var(--stage-height);padding:clamp(16px,3vh,44px) 0}
+.ar-catalogue .ar-explore{margin-top:0}
+.ar-catalogue .ar-samples{display:none}
+.ar-catalogue .ar-index{scroll-margin-top:calc(var(--nav-h) + 12px)}

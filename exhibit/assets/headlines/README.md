@@ -1,7 +1,13 @@
 # 傣锦织谱标题字
 
-十幅网页标题、十三幅图表标题及五幅单字章标 SVG 使用思源宋体 CN Heavy 的简体中文字形。每幅图将原始字形轮廓裁切为上方实笔、下方渐疏的方格。主色为灰白，朱红点穿插在笔画内部。
+[主标题 SVG](hero.svg) · [透明底 PNG（2880 × 668）](hero.png)
 
-字形源自 Adobe 的 Source Han Serif CN Heavy，字体内部版本为 1.000，PostScript 名为 SourceHanSerifCN-Heavy。原字体的版权标注为 Copyright © 2017 Adobe Systems Incorporated，保留字体名称 Source。[字体源项目](https://github.com/adobe-fonts/source-han-serif)
+以思源黑体 CN Heavy 的厚笔画为基础，上部保留完整字形，下部逐行缩小方格，形成疏密变化。主标题内嵌三格朱红。小号章节标题使用更大的网格与较高的覆盖率，便于在窄屏上阅读。
 
-原字体采用 SIL Open Font License 1.1。随附其许可文本。[OFL.txt](OFL.txt)
+该目录含 11 幅主标题及页面标题、7 个单字章标和 13 幅专题图表标题。SVG 字形已转为路径，浏览器无需安装原字体。
+
+字形来自 Adobe 的 [Source Han Sans](https://github.com/adobe-fonts/source-han-sans) 简体中文版本。字体内部名称为 SourceHanSansCN-Heavy，版本为 1.004。
+
+Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+原字体采用 SIL Open Font License 1.1，随附[许可全文](OFL.txt)。

@@ -1,21 +1,28 @@
-.plate-stage{height:var(--stage-height);background:#080808;padding:clamp(8px,2vh,24px) clamp(20px,4.3vw,90px) clamp(12px,2vh,28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;position:relative;min-width:0}
-.plate-stage :is(h1,h2,h3,p){margin:0}.plate-stage button,.plate-stage a{background:none;color:inherit;border:0;text-decoration:none}.plate-head,.plate-foot,.pd-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.plate-section,.plate-caption{color:#aaa;font-size:13px}.plate-head h1{font-size:clamp(29px,3.45vw,58px);line-height:1.2}.plate-catalog{font-size:14px;padding:8px 0}.plate-catalog span{margin-left:7px}.plate-canvas{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;position:relative}.plate-drawing,.plate-drawing>svg{display:block;width:100%;height:100%}.plate-portrait{display:none}
-.plate-caption{padding:7px 0;line-height:1.55}.plate-foot{border-top:1px solid var(--line);padding-top:8px}.plate-pager,.plate-actions{display:flex;align-items:center;gap:clamp(12px,2vw,32px)}.plate-pager a{display:grid;place-items:center;min-width:36px;min-height:34px;font:24px var(--pixel)}.plate-pager span{white-space:nowrap;font:21px var(--pixel)}.plate-pager i{color:#888;font-style:normal}.plate-actions :is(a,button){font-size:13px;padding:6px 1px}.plate-stage :is(a,button):hover{color:white;text-decoration:underline;text-underline-offset:4px}
-.plate-canvas.magnified .plate-portrait{display:none}.plate-canvas.magnified .plate-drawing{display:block;width:max(160%,920px);height:max(140%,410px)}
-.plate-directory{width:min(740px,92vw);max-height:85dvh;border:1px solid #686868;background:#141414;color:#eee;padding:clamp(20px,3vw,44px)}.plate-directory::backdrop{background:#000c}.pd-head h2{font-size:30px}.pd-lists{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}.pd-lists h3{color:#aaa;font-size:13px;padding:6px 0}.pd-lists a{display:flex;gap:14px;padding:8px 0;border-top:1px solid #373737;font-size:15px}.pd-lists a span{font:16px var(--pixel);color:#888}.pd-lists a[aria-current=page] span{color:var(--accent)}
-@media(max-width:700px) and (orientation:portrait){.plate-stage{padding:10px 16px 12px}.plate-head h1{font-size:27px}.plate-canvas:not(.magnified).has-slices .plate-drawing{display:none}.plate-canvas:not(.magnified) .plate-portrait{display:grid;height:100%;grid-template-rows:minmax(0,1.2fr) minmax(0,.85fr);gap:9px;padding:10px 0}.plate-portrait>svg{height:100%;width:100%;min-height:0}.plate-canvas:not(.has-slices):not(.magnified) .plate-drawing{min-width:min(660px,160vw)}.plate-caption,.plate-section{font-size:12px}.plate-actions{gap:13px}.plate-original{display:none}.pd-lists{grid-template-columns:1fr;gap:14px}.plate-stage .plate-catalog{font-size:12px;white-space:nowrap}.plate-foot{gap:6px}.plate-pager{gap:4px}}
-@media(max-height:480px) and (orientation:landscape){.plate-stage{padding:0 4vw 3px}.plate-head h1{font-size:22px}.plate-section{font-size:10px}.plate-foot{padding-top:0}.plate-caption{padding:1px 0;font-size:11px}.plate-pager a{min-height:25px}}
-.plate-mobile-sheet{display:none}
+.plate-stage{height:var(--stage-height);background:#080808;padding:clamp(8px,2vh,24px) var(--stage-edge) clamp(8px,2vh,28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;min-width:0}
+.plate-stage :is(h1,p){margin:0}
+.plate-stage button,.plate-stage a{background:none;color:inherit;border:0;text-decoration:none}
+.plate-head,.plate-actions{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.plate-head .plate-section,.plate-caption{color:#bbb;font-size:13px}
+.plate-head h1{margin:8px 0 3px;font-size:clamp(29px,2.75vw,56px);line-height:1.2}
+.plate-canvas{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;position:relative}
+.plate-drawing,.plate-drawing>svg{display:block;width:100%;height:100%}
+.plate-portrait,.plate-mobile-sheet{display:none}
+.plate-caption{padding:7px 0;line-height:1.55;text-align:center}
+.plate-actions :is(a,button){font-size:13px;padding:6px 1px}
+.plate-stage :is(a,button):hover{color:var(--bright);text-decoration:underline;text-underline-offset:4px}
+.plate-canvas.magnified .plate-drawing{width:max(160%,920px);height:max(140%,410px)}
+.plate-canvas:not(.magnified){touch-action:pan-y pinch-zoom}
+.plate-canvas:not(.magnified)>*{animation:unfold-chart .4s cubic-bezier(.18,.62,.37,1)}
+@keyframes unfold-chart{from{opacity:.1;translate:0 7px}}
 @media(max-width:700px) and (orientation:portrait){
-  .plate-canvas:not(.has-slices):not(.magnified) .plate-drawing{display:none}
+  .plate-stage{padding:10px 16px 12px}
+  .plate-head h1{font-size:clamp(20px,6.6vw,30px)}
+  .plate-canvas:not(.magnified) .plate-drawing{display:none}
+  .plate-canvas:not(.magnified) .plate-portrait{display:grid;height:100%;grid-template-rows:minmax(0,1.2fr) minmax(0,.85fr);gap:9px;padding:10px 0}
+  .plate-portrait>svg{height:100%;width:100%;min-height:0}
+  .plate-caption,.plate-head .plate-section{font-size:12px}
+  .plate-actions{flex-direction:column;gap:1px;white-space:nowrap}
+  .plate-actions :is(a,button){font-size:12px;padding:4px}
   .plate-canvas:not(.magnified) .plate-mobile-sheet,.plate-mobile-sheet img{display:block;width:100%;height:100%;object-fit:contain}
 }
-.plate-head h1{margin:8px 0 3px;font-size:clamp(29px,2.75vw,56px)}
-.plate-foot{position:relative}
-.plate-foot::before{content:"";position:absolute;top:-1px;left:0;width:var(--plate-progress);height:1px;background:var(--bright)}
-.plate-canvas:not(.magnified){touch-action:pan-y pinch-zoom}
-.plate-canvas:not(.magnified)>*{animation:unfold-chart .48s cubic-bezier(.18,.62,.37,1)}
-.plate-actions a:not(.plate-original){color:#f3b9b0}
-@keyframes unfold-chart{from{opacity:.1;translate:0 7px}}
-@media(max-width:700px) and (orientation:portrait){.plate-head h1{font-size:clamp(20px,6.6vw,30px)}.plate-pager a{min-width:31px}.plate-actions{gap:9px}.plate-pager span{font-size:18px}}
-@media(max-height:480px) and (orientation:landscape){.plate-head h1{font-size:21px;margin:3px 0}.plate-canvas{min-height:0}}
+@media(max-height:480px) and (orientation:landscape){.plate-stage{padding:0 4vw 3px}.plate-head h1{font-size:21px;margin:3px 0}.plate-head .plate-section{font-size:10px}.plate-caption{padding:1px 0;font-size:11px}}

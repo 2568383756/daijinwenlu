@@ -120,7 +120,7 @@ export function renderPattern(root, filter = {}) {
   const batchSize = 15;
   const target=patterns.find(p=>p.id===filter.id);
   let category=target?.category || (categories.includes(filter.category)?filter.category:'');
-  let selectedPair='', page=0;
+  let selectedPair=[...pairs,...bands].find(p=>p.key===filter.pair)?.key || '', page=0;
   if(target)page=Math.floor(patterns.filter(p=>p.category===category).indexOf(target)/batchSize);
   root.innerHTML = `<article class="ar-page ar-pattern">
     <section class="ar-stage ar-pattern-stage" aria-label="配色共现展台">
@@ -165,13 +165,16 @@ export function renderPattern(root, filter = {}) {
     <div class="ar-grid" data-grid></div><nav class="ar-pages" aria-label="纹样翻页" data-pages></nav></section></div>
     </div><dialog class="ar-dialog" aria-label="纹样档案详情"></dialog></article>`;
   const section = root.querySelector('.ar-pattern');
+  const browsing=!!(filter.index||category||target);
+  section.querySelector('.ar-pattern-stage').hidden=browsing;
+  section.querySelector('.ar-catalogue').hidden=!browsing;
   function refresh() {
     const pair = [...pairs,...bands].find(p => p.key === selectedPair);
     const subset = patterns.filter(p => (!category || p.category === category) && (!pair || matching(pair,p)));
     const leader = pair || pairs[0];
     paintPair(section,leader);
     section.querySelector('[data-chord-clear]').hidden = !pair&&!category;
-    section.querySelector('[data-visit-index]').textContent = pair||category ? `匹配档案 · ${subset.length} ↓` : '浏览全部纹样 ↓';
+    section.querySelector('[data-visit-index]').textContent = pair||category ? `匹配档案 · ${subset.length} ↗` : '浏览全部纹样 ↗';
     section.querySelectorAll('[data-band]').forEach(el=>{
       el.setAttribute('aria-pressed',String(selectedPair===el.dataset.band));
       el.classList.toggle('ar-off-band',!!pair&&![pair.a,pair.b].includes(el.dataset.band));
@@ -223,7 +226,10 @@ export function renderPattern(root, filter = {}) {
     const b = e.target.closest('button');
     if (!b || b.closest('dialog')) return;
     if ('visitIndex' in b.dataset) {
-      const index = section.querySelector('.ar-index'); index.scrollIntoView({block:'start'}); index.querySelector('button').focus({preventScroll:true}); return;
+      const params=new URLSearchParams({index:1});
+      if(selectedPair)params.set('pair',selectedPair);
+      if(category)params.set('category',category);
+      location.hash='pattern?'+params; return;
     }
     if ('chordClear' in b.dataset) { selectedPair='';category=''; page=0; refresh(); return; }
     if ('pattern' in b.dataset) return openPattern(section, patterns.find(r => r.id === b.dataset.pattern), b);

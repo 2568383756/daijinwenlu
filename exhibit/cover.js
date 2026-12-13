@@ -1,9 +1,11 @@
-export function renderCover(root) {
+import {playOpening} from './weave.js';
+
+export function renderCover(root, opening) {
   root.innerHTML=`<section class="atlas-cover">
     <button class="cover-launch" aria-label="进入傣锦织谱展陈">
       <canvas aria-hidden="true"></canvas>
       <span class="cover-copy"><span class="cover-en">Dai Brocade Atlas</span>
-        <img src="./assets/headlines/hero.svg" alt="傣锦织谱">
+        <img src="./assets/headlines/hero.svg?v=weave" alt="傣锦织谱">
         <span class="cover-subject">从织造结构到社会生活</span>
       </span>
       <span class="cover-enter"><i></i>进入展陈 <span aria-hidden="true">→</span></span>
@@ -56,7 +58,7 @@ export function renderCover(root) {
   }
   function animate(now){
     if(!canvas.isConnected||reduce.matches)return;
-    if(now-lastTime>50){draw(now);lastTime=now;}
+    if(now-lastTime>50&&!button.inert){draw(now);lastTime=now;}
     frame=requestAnimationFrame(animate);
   }
   let lastTime=0;
@@ -69,4 +71,5 @@ export function renderCover(root) {
   };
   motif.src='./assets/specimen/55.svg';
   window.addEventListener('hashchange',stop,{once:true});
+  if(opening)playOpening(button.parentElement);
 }
