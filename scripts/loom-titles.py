@@ -109,10 +109,49 @@ def emblem(name, letter, top, left, right, square, bottom):
     save("mark-" + name, letter, "-3 -28 228 228", art)
 
 
+def wordmark():
+    """Project the threads a little farther for the small navigation logo."""
+    title = TITLES["home"]
+    art = f'<path fill="#fff" d="{outline(title, 218, 2.25)}"/>'
+    for index, color, x, y, w, h in [
+        (0, ORANGE, -1.1, 4.9, 4.5, 1.3),
+        (0, PINK, 6.8, -.9, 1.4, 2.9),
+        (1, VIOLET, 6.9, 8.5, 1.3, 3.3),
+        (2, BLUE, 8.8, 2.8, 4.1, 1.4),
+        (3, RED, 8.4, 7.8, 2.5, 2.5),
+    ]:
+        art += stitch(color, index * 218 / CELL + x, y, w, h)
+    save("wordmark", title, "-20 -16 856 208", art)
+
+
 def small_title(name, title):
+    """Inlay five short threads, following the actual strokes at small sizes."""
     advance = 208
     width = (len(title) - 1) * advance + 184
     art = f'<path fill="#fff" d="{outline(title, advance, 2)}"/>'
+
+    def accent(index, color, x, y, length, vertical=False):
+        # Find the nearest run of ink of this length. Keep every accent
+        # inside its character, including on the narrowest screens.
+        ink = {(col, row) for start, row, size in runs(title[index])
+               for col in range(start, start + size)}
+        dx, dy = (0, 1) if vertical else (1, 0)
+        def score(start):
+            sx, sy = start
+            missing = sum((sx + i * dx, sy + i * dy) not in ink for i in range(length))
+            return 14 * missing + (sx - x)**2 + (sy - y)**2, sy, sx
+        col, row = min((pt for pt in ink if pt[0] + dx*(length-1) <= 10
+                        and pt[1] + dy*(length-1) <= 10), key=score)
+        return stitch(color, index * advance / CELL + col - .16, row - .16,
+                      (1 if vertical else length) + .32, (length if vertical else 1) + .32)
+
+    # Alternate warp and weft. The knot at the last character closes the line.
+    last = len(title) - 1
+    art += accent(0, ORANGE, 0, 5, 3)
+    art += accent(1, PINK, 4, 0, 2, True)
+    art += accent(last // 2, VIOLET, 8, 8, 2, True)
+    art += accent(last - 1, BLUE, 7, 3, 3)
+    art += accent(last, RED, 7, 8, 2)
     save(name, title, f"-4 -4 {width} 184", art)
 
 
@@ -146,6 +185,7 @@ if __name__ == "__main__":
     DEST.mkdir(parents=True, exist_ok=True)
     for name, args in MARKS.items():
         emblem(name, *args)
+    wordmark()
     for name, text in TITLES.items():
         if name != "home":
             small_title(name, text)

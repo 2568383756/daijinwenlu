@@ -41,7 +41,7 @@ function detailArt(i){
   const cols=3,rows=sheet==='tools'?3:2;
   return `<span class="thread-detail" role="img" aria-label="${scenes[i].title}局部" style="--paper:url('./assets/stages/${sheet}-bitmap.webp');--tx:${j%cols*50}%;--ty:${Math.floor(j/cols)*100/(rows-1)}%;--sheet-size:300% ${rows*100}%"></span>`;
 }
-let lastAction = 0;
+let entryAction = 0;
 const stageExamples = [1, 3, 4, 2, 6];
 let lastScene = stageExamples[0];
 
@@ -238,7 +238,7 @@ export function renderCraft(root, options={}) {
   }
   connectDrawer(scope);
   scope.addEventListener('click',e=>{
-    if(e.target.closest('.cw-link')) {lastAction=chosen>=5?chosen-5:0;return;}
+    if(e.target.closest('.cw-link')) {entryAction=chosen>=5?chosen-5:0;return;}
     const b=e.target.closest('button');
     if(!b) return;
     if(b.hasAttribute('data-stage')) {
@@ -294,9 +294,21 @@ function loomView(mode, zoomed=false) {
     if(n===13 && mode===0) svg+=line3(warp,vermilion,2.35).replace('<polyline','<polyline pathLength="100" class="cw-warp-thread"');
     if(n%2===0) svg+=line3([[x,127,150],[x,126,top+2],[x,124,top-2],[x,123,top+2],[x,122,150]],'#787875',.65).replace('<polyline','<polyline data-heddle="'+n+'"');
   }
-  // Cloth with a regular woven diamond border across its face.
-  svg+=face([[3,9,76],[240,9,76],[240,36,76],[3,36,76]],'#aaa9a4','#d3d3ce');
-  for(let x=5;x<219;x+=19) svg+=line3([[x,21,77],[x+8,31,77],[x+16,21,77],[x+8,12,77],[x,21,77]],'#303030',2.2);
+  // The same DJ-GEO-055 repeat as the opening, projected onto the cloth.
+  // The outermost 6 and 7 columns of the archive drawing overlap its neighbors.
+  svg+=face([[3,9,76],[240,9,76],[240,36,76],[3,36,76]],'#222','#c6c5bf');
+  const [left,top]=px([3,36,76]);
+  const colors=['blue','red','orange','violet','red','pink'];
+  svg+='<g transform="matrix(1.15 .22 -.62 .43 '+left+' '+top+') scale('+(237/396)+' '+(27/56)+')" aria-hidden="true">';
+  for(let repeat=0;repeat<4;repeat++){
+    svg+='<svg x="'+repeat*99+'" width="99" height="56" viewBox="6 0 99 56" overflow="hidden">'+
+      '<image href="./assets/specimen/55.svg" width="112" height="56"/></svg>';
+  }
+  for(let i=0;i<12;i++){
+    const dye=colors[Math.min(i,11-i)];
+    svg+='<path fill="var(--thread-'+dye+')" d="M'+(i*33+16.5)+' 20l6 8-6 8-6-8z"/>';
+  }
+  svg+='</g>';
   svg+='<g class="cw-reed">';
   svg+=beam(1,reedY,74,241,3,3)+beam(1,reedY,99,241,3,3);
   for(let x=5;x<239;x+=7.5) svg+=line3([[x,reedY,76],[x,reedY,99]],'#c6c6c0',.65);
@@ -362,7 +374,8 @@ function drawMotion(svg,mode,lx,ly){
 }
 
 export function renderTool(root) {
-  let step=lastAction, progress=0, playing=false, preview=false, zoomed=false, draw, frame=0;
+  let step=entryAction, progress=0, playing=false, preview=false, zoomed=false, draw, frame=0;
+  entryAction=0;
   const tools='<a class="cw-back" href="#craft">← 织造工艺</a><button data-drawer type="button" aria-haspopup="dialog" aria-controls="cw-structure">结构说明 ＋</button>';
   root.innerHTML=`<article class="cw cw-loom">
     <div class="cw-field">
@@ -374,7 +387,7 @@ export function renderTool(root) {
         `<button data-part="${i}"><img src="${image(i+5)}" alt=""><span>${label}</span></button>`).join('')}</div>
     </div>
     <div class="cw-playback">
-      <div class="cw-progress"><span class="cw-now"></span><input type="range" min="0" max="300" step="1" aria-label="织机演示进度"><output></output></div>
+      <div class="cw-progress"><span class="cw-now"></span><input type="range" min="0" max="300" step="1" aria-label="织机演示进度"><output aria-live="off"></output></div>
       <div class="cw-player">
         <nav class="cw-stagebar cw-modes" aria-label="选择织作动作">${loomModes.map((s,i)=>
           `<button data-mode="${i}"><small>${num(i)}</small><span>${s.t}</span></button>`).join('')}</nav>
@@ -401,7 +414,6 @@ export function renderTool(root) {
   }
   function render() {
     const mode=loomModes[step];
-    lastAction=step;
     const {svg,lx,ly}=loomView(step,zoomed);
     scope.querySelector('.cw-drawing').innerHTML=svg;
     draw=drawMotion(scope.querySelector('.cw-loom-svg'),step,lx,ly);
@@ -413,8 +425,10 @@ export function renderTool(root) {
     scope.querySelectorAll('[data-mode],[data-part]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode??b.dataset.part)===step));
     paint();
   }
+  const readout=scope.querySelector('.cw-readout');
   function pause(){
     cancelAnimationFrame(frame);
+    readout.setAttribute('aria-live','polite');
     playing=false;preview=false;
     toggle.setAttribute('aria-pressed','false');
     toggle.textContent='▷ 连续演示';
@@ -424,16 +438,27 @@ export function renderTool(root) {
     playing=true;preview=single;
     toggle.setAttribute('aria-pressed',String(!single));
     toggle.textContent=single?'▷ 连续演示':'Ⅱ 暂停演示';
-    let last=performance.now();
+    readout.setAttribute('aria-live',single?'polite':'off');
+    // Hold the completed pose briefly so the viewer can read the diagram.
+    // Use active frame time so returning to the tab never skips an action.
+    const duration=single?1600:4400;
+    let last=performance.now(), elapsed=progress*duration;
     function advance(now) {
       if(!scope.isConnected||!playing){pause();return;}
-      progress+=Math.min(80,now-last)/(single?1600:3200);
+      const dt=Math.max(0,Math.min(80,now-last));
       last=now;
-      if(progress>=1){
-        if(single||step===2){progress=1;paint();pause();return;}
-        step++;progress=0;render();
+      if(!document.hidden&&!document.querySelector('dialog[open],.chapter-loom')){
+        elapsed+=dt;
+        if(elapsed>=duration+(single?0:600)){
+          if(single){progress=1;paint();pause();return;}
+          step=(step+1)%loomModes.length;
+          elapsed=progress=0;
+          render();
+        } else if(progress<1) {
+          progress=Math.min(1,elapsed/duration);
+          paint();
+        }
       }
-      paint();
       frame=requestAnimationFrame(advance);
     }
     frame=requestAnimationFrame(advance);
@@ -463,9 +488,15 @@ export function renderTool(root) {
     if(step===next)paint();
     else {step=next;render();}
   };
-  scope.querySelector('[data-drawer]').addEventListener('click',pause);
-  window.addEventListener('hashchange',pause,{once:true});
+  scope.addEventListener('focusin',e=>{
+    if(e.target.matches('[data-mode],[data-part],input'))pause();
+  });
+  reduced.addEventListener('change',pause);
+  window.addEventListener('hashchange',()=>{
+    pause();
+    reduced.removeEventListener('change',pause);
+  },{once:true});
   progress=reduced.matches?1:0;
   render();
-  if(!reduced.matches)play(true);
+  if(!reduced.matches)play();
 }

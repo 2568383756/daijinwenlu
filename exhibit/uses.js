@@ -1,5 +1,5 @@
 import { groups,items,sources } from './assets/uses/records.js';
-import { glyph,textileDefs } from './assets/uses/glyphs.js';
+import { glyph,textileDefs } from './assets/uses/glyphs.js?v=threads';
 import { readings } from './assets/craft/readings.js';
 
 const pad=n=>String(n).padStart(2,'0');
@@ -61,12 +61,23 @@ export function renderUses(root){
     </section>
     <section class="use-read" aria-label="选中内容">
       <div class="use-info" aria-live="polite"></div>
-      <div class="use-arrows"><button type="button" data-step="-1" aria-label="上一种制品">←</button><output></output><button type="button" data-step="1" aria-label="下一种制品">→</button></div>
+      <div class="use-arrows">
+        <button type="button" class="use-play"><span></span></button>
+        <button type="button" data-step="-1" aria-label="上一种制品">←</button>
+        <output></output>
+        <button type="button" data-step="1" aria-label="下一种制品">→</button>
+      </div>
     </section>
   </article>`;
   const host=root.querySelector('.use-page');
   const all=s=>[...host.querySelectorAll(s)];
   const info=host.querySelector('.use-info');
+  const count=host.querySelector('output');
+  const play=host.querySelector('.use-play');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const interval=5000;
+  const drawer=document.querySelector('.chapter-drawer');
+  let playing=false,timer;
   let index=0, selected='item';
   const matched=(kind,k,i,j)=>kind==='group'?items[i].group===k:kind==='item'?i===k:j===k;
   function trace(kind,k){
@@ -107,7 +118,7 @@ export function renderUses(root){
     info.innerHTML=`<div class="use-thumb">${icon}</div>
       <div class="use-selected"><small>${lead}</small><h2 class="pixel">${record.name}</h2></div>
       <div class="use-story"><p>${record.detail}${sample}</p><div>${original.join('')}${more}${object}</div></div>`;
-    host.querySelector('output').textContent=pad(k+1)+' / '+pad(rows.length);
+    count.textContent=pad(k+1)+' / '+pad(rows.length);
     const unit=item?'制品':kind==='group'?'用途':'文献';
     all('[data-step]').forEach(b=>b.setAttribute('aria-label',(b.dataset.step==='1'?'下一':'上一')+unit));
     trace(kind,k);
@@ -117,7 +128,50 @@ export function renderUses(root){
     const total=selected==='item'?items.length:selected==='group'?groups.length:sources.length;
     select(selected,(index+n+total)%total);
   }
+
+  // Suspend behind the menu and in background tabs. Resume with a full reading interval.
+  function schedule(){
+    clearTimeout(timer);
+    count.firstElementChild?.remove();
+    if(!playing||document.hidden||drawer?.open||!host.isConnected)return;
+    const progress=document.createElement('i');
+    progress.style.animationDuration=interval+'ms';
+    count.append(progress);
+    timer=setTimeout(()=>{
+      step(1);
+      schedule();
+    },interval);
+  }
+  function setPlaying(on){
+    playing=on;
+    play.dataset.playing=String(on);
+    play.title=on?'暂停轮播':'自动轮播';
+    play.firstElementChild.textContent=on?'暂停':'播放';
+    play.setAttribute('aria-label',play.title);
+    info.setAttribute('aria-live',on?'off':'polite');
+    count.setAttribute('aria-live',on?'off':'polite');
+    if(on&&selected!=='item'){
+      const list=selected==='group'?members[index]:products[index];
+      select('item',items.indexOf(list[0]));
+    }
+    schedule();
+  }
+  function pause(){if(playing)setPlaying(false);}
+  const observer=new MutationObserver(()=>{
+    if(host.isConnected)return schedule();
+    clearTimeout(timer);
+    observer.disconnect();
+    motion.removeEventListener('change',pause);
+    document.removeEventListener('visibilitychange',schedule);
+  });
+  observer.observe(root,{childList:true});
+  if(drawer)observer.observe(drawer,{attributes:true,attributeFilter:['open']});
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',pause);
+  host.addEventListener('focusin',e=>{if(e.target!==play)pause();});
   host.onclick=e=>{
+    if(e.target.closest('.use-play'))return setPlaying(!playing);
+    if(e.target.closest('button,a,[data-from]'))pause();
     const link=e.target.closest('[data-from]');
     if(link)return select('item',Number(link.dataset.from));
     const b=e.target.closest('button');
@@ -136,9 +190,10 @@ export function renderUses(root){
   host.onkeydown=e=>{
     if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-      e.preventDefault();step(e.key==='ArrowRight'?1:-1);
+      e.preventDefault();pause();step(e.key==='ArrowRight'?1:-1);
       if(e.target.closest('.use-figure'))host.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     }
   };
   select('item',0);
+  setPlaying(!motion.matches);
 }

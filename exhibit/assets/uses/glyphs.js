@@ -50,4 +50,18 @@ const glyphs=[
   // 佛幡
   patch(5,4,22,2)+patch(14,1,4,3)+patch(10,6,12,21)+cut(10,8,12,1)+cut(10,24,12,1)+cloth(11,10,10,13)+tab(11,27,4)+patch(6,6,1,13)+patch(25,6,1,13)
 ];
-export const glyph = index => '<svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor" shape-rendering="crispEdges">'+glyphs[index]+'</svg>';
+// Two woven details per silhouette: a short weft stripe and a small square knot.
+// The selection color is kept on the body of the glyph and on the flow lines.
+const details=[
+  [5,14,8,21,25], [7,7,7,15,15], [6,9,7,19,21], [5,15,8,15,10],
+  [3,7,8,15,21], [8,8,7,19,18], [3,13,7,23,20], [6,11,7,15,19],
+  [16,12,10,8,18], [6,17,10,22,21], [9,9,7,23,19], [4,11,7,20,22],
+  [8,5,8,15,14], [17,10,8,6,20], [5,8,10,22,21], [5,4,8,15,22]
+];
+const wefts=['blue','orange','violet','pink'];
+export function glyph(index) {
+  const [x,y,length,kx,ky]=details[index];
+  const thread=offset=>'var(--thread-'+wefts[(index+offset)%wefts.length]+')';
+  const inlay=patch(x,y,length,2,thread(0))+patch(kx,ky,3,3,thread(1));
+  return '<svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor" shape-rendering="crispEdges">'+glyphs[index]+inlay+'</svg>';
+}

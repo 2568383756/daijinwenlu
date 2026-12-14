@@ -1,5 +1,5 @@
 import { renderPlace, renderOrigin } from './region.js';
-import { renderCraft, renderTool } from './craft.js?v=dot';
+import { renderCraft, renderTool } from './craft.js?v=threads';
 import { renderPattern, renderPeople } from './archive.js?v=dot';
 import { renderFigure } from './plates.js?v=dot';
 import { renderHome } from './overview.js';
@@ -10,7 +10,7 @@ import { renderCover } from './cover.js?v=dot';
 import { places, events } from './assets/region/records.js';
 import { nodes, links } from './assets/archive/transmission.js';
 
-import {renderUses} from './uses.js';
+import {renderUses} from './uses.js?v=threads';
 import {changeChapter} from './weave.js';
 import {chapters, chapterAt, chartFor, mountRail, listenWheel} from './chapters.js';
 
@@ -26,14 +26,15 @@ function header(active){
   const menu=chapters.map(([id,tab,glyph,title,en])=>`<a href="#${id}" ${id===active?'aria-current="page"':''}><b class="pixel"><img alt="" src="./assets/headlines/mark-${id==='tool-5'?'loom':id}.svg?v=dot"></b><span>${title}</span><small lang="en">${en}</small></a>`).join('');
   const links=chapters.map(([id,tab,,title])=>`<a href="#${id}" aria-label="${title}" ${active===id?'aria-current="page"':''}>${tab}</a>`).join('');
   topbar.innerHTML=`<div class="stage-controls">
-    <a class="brand" href="#home"><img src="./assets/mark.svg" alt=""><span>傣锦织谱</span></a>
+    <a class="brand" href="#home"><img src="./assets/mark.svg" alt=""><span class="wordmark">傣锦织谱</span></a>
     <nav class="stage-tabs" aria-label="展陈章节">${links}</nav>
     <div class="stage-actions">
       <button class="full-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3V8M12 3H17V8M3 12V17H8M17 12V17H12"/></svg><span>全屏</span></button>
       <button type="button" class="open-menu" aria-label="打开章节目录" aria-haspopup="dialog"><i aria-hidden="true"></i></button>
     </div>
   </div>
-  <dialog class="chapter-drawer" aria-label="章节目录"><div class="drawer-top"><span class="pixel">傣锦织谱</span><button type="button" aria-label="关闭目录">关闭 ×</button></div><nav aria-label="全部章节">${menu}</nav></dialog>`;
+  <dialog class="chapter-drawer" aria-label="章节目录"><div class="drawer-top"><span class="wordmark pixel">傣锦织谱</span><button type="button" aria-label="关闭目录">关闭 ×</button></div><nav aria-label="全部章节">${menu}</nav></dialog>`;
+  topbar.querySelectorAll('.wordmark').forEach(el=>setLettering(el,'wordmark'));
   const open=topbar.querySelector('.open-menu'),drawer=topbar.querySelector('dialog');
   open.onclick=()=>{drawer.showModal();drawer.querySelector('[aria-current]')?.focus({preventScroll:true});};
   drawer.querySelector('button').onclick=()=>drawer.close();
@@ -75,7 +76,7 @@ function setLettering(el,file){
     el.classList.add('lettered');
     el.replaceChildren(label,art);
   };
-  art.src='./assets/headlines/'+file+'.svg?v=dot';
+  art.src='./assets/headlines/'+file+'.svg?v='+(file==='hero'||file.startsWith('mark-')?'dot':'threads');
 }
 function readLocation(){
   const [key,params]=location.hash.slice(1).split('?');

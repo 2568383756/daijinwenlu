@@ -61,7 +61,17 @@
 .use-story a{font-size:13px;text-decoration:none;border-bottom:1px solid #666;color:#b6b5ae}
 .use-arrows{display:flex;align-items:center;gap:12px}
 .use-arrows button{width:34px;height:36px;display:grid;place-items:center;font:23px var(--pixel)}
-.use-arrows output{white-space:nowrap;font:15px var(--numeric)}
+.use-arrows output{position:relative;white-space:nowrap;font:15px var(--numeric)}
+.use-arrows .use-play{display:flex;justify-content:center;align-items:center;gap:.55em;font:510 var(--label) var(--reading);width:auto;min-width:34px}
+@media(max-width:1100px){.use-play span{display:none}}
+.use-arrows .use-play::before{
+  content:"";width:12px;height:14px;background:currentColor;
+  clip-path:polygon(0 0,25% 0,25% 14%,50% 14%,50% 29%,75% 29%,75% 43%,100% 43%,100% 57%,75% 57%,75% 71%,50% 71%,50% 86%,25% 86%,25% 100%,0 100%)
+}
+.use-arrows .use-play[data-playing=true]::before{clip-path:none;background:linear-gradient(90deg,currentColor 33%,transparent 33% 67%,currentColor 67%)}
+.use-arrows output i{position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--u-red);transform-origin:left;animation:use-elapse linear both}
+@keyframes use-elapse{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.use-arrows output i{display:none}}
 @media(max-width:1100px){
   .use-page{gap:3.8vh}.use-head h1{font-size:24px}.use-head .use-glyph{font-size:44px}
   .use-items button{font-size:12px}.use-groups button{font-size:14px}
@@ -99,7 +109,7 @@
   .use-sources{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
   .use-sources button{flex-direction:column;align-items:flex-start;gap:4px;padding:0 0 0 12px;font-size:clamp(12px,2.6vw,16px);white-space:nowrap}
   .use-sources small{font-size:11px}.use-sources button::before{top:50%;left:0;width:5px;height:5px}
-  .use-read{padding-top:12px;display:block;position:relative;height:155px;min-height:0}
+  .use-read{padding-top:12px;display:block;position:relative;min-height:168px}
   .use-info{grid-template-columns:48px 1fr;gap:8px 13px}
   .use-thumb{height:48px}.use-thumb b{font-size:40px}
   .use-selected small{display:block;font-size:11px}.use-selected h2{font-size:21px;margin-top:3px}
@@ -113,7 +123,7 @@
   .use-groups button,.use-groups button:last-child span{font-size:20px}
   .use-items button,.use-sources button,.use-sources small{font-size:20px}
   .use-items button,.use-sources button{gap:12px;padding-left:21px}
-  .use-read{height:198px}.use-info{grid-template-columns:65px 1fr}
+  .use-read{min-height:198px}.use-info{grid-template-columns:65px 1fr}
   .use-thumb{height:65px}.use-story p{font-size:18px}
   .use-selected small,.use-story a,.use-total span{font-size:16px}
   .use-head h1,.use-head .use-glyph,.use-total strong{font-size:46px}
@@ -123,7 +133,7 @@
 @media(max-width:365px) and (orientation:portrait){
   .use-page{padding-inline:12px;gap:11px}.use-head .use-glyph{font-size:35px}.use-head h1{font-size:21px}
   .use-figure{grid-template-columns:24px 90px 1fr 71px}.use-items button{padding-left:6px;gap:4px}
-  .use-sources button{padding-left:9px}.use-read{height:165px}.use-story div{gap:4px 10px}
+  .use-sources button{padding-left:9px}.use-story div{gap:4px 10px}
 }
 @media(max-height:600px) and (orientation:landscape){
   .use-page{padding:6px var(--stage-edge);gap:1.6vh;min-height:248px}
@@ -134,14 +144,14 @@
   .use-items svg{height:7vh;width:auto}.use-items button{padding:6px 0 8px}
   .use-groups button{padding-bottom:5px}.use-groups button::after{height:3px}
   .use-sources button{padding-top:7px}.use-sources small{font-size:11px}
-  .use-info{grid-template-columns:110px 1fr}.use-read{padding-top:6px;min-height:0;height:70px}
+  .use-info{grid-template-columns:110px 1fr}.use-read{padding-top:6px;min-height:72px}
   .use-selected h2{font-size:19px;margin-top:2px}.use-selected small{font-size:11px}
   .use-story p{font-size:12px;line-height:1.5}.use-story div{margin-top:2px}.use-story a{font-size:11px}
   .use-arrows output{font-size:11px}.use-arrows button{width:24px}
 }
 @media(max-height:739px) and (orientation:portrait),(max-width:725px) and (min-height:501px) and (max-height:739px){
   .use-page{gap:10px;padding-block:9px}
-  .use-read{height:135px;padding-top:7px}
+  .use-read{min-height:148px;padding-top:7px}
   .use-head p{display:none}.use-head .use-glyph{font-size:30px}.use-head h1{font-size:21px}
   .use-story p{font-size:12px;line-height:1.5}.use-story div{gap:4px 9px}
   .use-thumb{height:41px}.use-info{gap:5px 11px}
@@ -154,20 +164,37 @@
   .use-groups span{font-size:11px}
   .use-items button,.use-sources button{font-size:11px}
   .use-story a{font-size:11px}
-  .use-read{height:125px}
+  .use-read{min-height:136px}
   .use-info{grid-template-columns:38px 1fr}
   .use-thumb{height:35px}
 }
 @media(max-width:700px) and (orientation:landscape) and (max-height:500px){
-  .use-page{padding-inline:13px}.use-items button{font-size:10px}.use-items button:nth-child(4) span{transform:scale(.88)}.use-groups button{font-size:10px}.use-selected h2{font-size:16px}.use-read{height:82px}.use-arrows output{display:none}.use-info{grid-template-columns:92px 1fr}
+  .use-page{padding-inline:13px}.use-items button{font-size:10px}.use-items button:nth-child(4) span{transform:scale(.88)}.use-groups button{font-size:10px}.use-selected h2{font-size:16px}.use-read{min-height:82px}.use-arrows output{display:none}.use-info{grid-template-columns:92px 1fr}
 }
 @media(max-height:345px) and (orientation:landscape){
   .use-page{padding-block:4px;gap:4px}
   .use-head .use-glyph,.use-total strong{font-size:21px}
   .use-total span{line-height:1.1;font-size:10px}
-  .use-read{height:58px;padding-top:3px}
+  .use-read{min-height:58px;padding-top:3px}
   .use-story p{font-size:11px;line-height:1.38}
   .use-items button{padding-block:2px 5px}
   .use-sources button{padding-top:4px}
   .use-items button,.use-groups button,.use-sources button{gap:2px}
+}
+/* Keep the thread diagram still as captions and reference counts change. */
+@media(max-width:1100px),(max-height:600px){
+  #content .use-page .use-story a{font-size:var(--note);white-space:nowrap}
+  .use-story div{column-gap:10px}
+}
+@media(orientation:landscape) and (max-height:600px){
+  #content .use-page .use-selected h2{font-size:min(var(--featured-title),19px)}
+  #content .use-page .use-story p{font-size:min(var(--copy),14px);line-height:1.45}
+}
+@media(orientation:landscape) and (min-width:726px) and (max-width:960px) and (min-height:601px){
+  .use-read{min-height:134px}
+  #content .use-page .use-story p{font-size:var(--note);line-height:1.55}
+}
+@media(max-width:540px) and (orientation:portrait){
+  #content .use-page .use-story p{font-size:var(--label);line-height:1.5}
+  .use-story div{justify-content:space-between;max-width:max-content;column-gap:8px}
 }

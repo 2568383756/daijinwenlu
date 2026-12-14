@@ -1,6 +1,6 @@
 # 傣锦织谱数字展陈
 
-[观看织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入总览](https://2568383756.github.io/daijinwenlu/#home) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [织锦用途](https://2568383756.github.io/daijinwenlu/#uses) · [工艺插画 PNG](assets/stages/process-bitmap.png)
+[观看织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入总览](https://2568383756.github.io/daijinwenlu/#home) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [织机演示](https://2568383756.github.io/daijinwenlu/#tool-5) · [织锦用途](https://2568383756.github.io/daijinwenlu/#uses) · [工艺插画 PNG](assets/stages/process-bitmap.png)
 
 王晶晶、张斯琪的动态可视化设计课程项目。由[逐页策划](https://github.com/2568383756/daijinwenlu/blob/daijin-project-handoff/阶段同步/新网页筹备/傣锦织谱-网页逐页设计策划.md)与[最终数据包](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步/数据采集/最终数据包)制作。
 
@@ -9,6 +9,8 @@
 开场从档案 DJ-GEO-055 的菱形连续纹取样。经线垂落，梭子左右穿行，朱红纬线与经线交错，依次织出纹带、标题和下缘。可点「跳过开场」或按 Esc 进入封面。在「关于」中可以重看开场。直接打开章节链接会进入相应内容，系统开启“减弱动态效果”时会略过织布动画。
 
 滚轮上下切章，底栏两端也可以前后翻章。阅读长页时先滚到边界，再继续切章。打开抽屉或放大图表后，滚轮留给局部内容。13 幅专题图按主题收进底栏，图表上可用左右方向键或横滑切换本章视图。原有的 `#fig-01` 至 `#fig-13` 链接会定位到对应章节。
+
+[织机与经纬](https://2568383756.github.io/daijinwenlu/#tool-5)循环演示上机穿线、开口引纬、打纬成锦。拖动进度条可停在任意位置，点选部件可单看一个动作。[织锦用途](https://2568383756.github.io/daijinwenlu/#uses)每 5 秒展示一种制品，朱红连线指向记载它的文献。手动选择后会暂停轮播。两页均可用播放按钮恢复演示，系统开启“减弱动态效果”时由读者手动播放。
 
 | 章节 | 主要内容 | 章内专题图 |
 | --- | --- | --- |
@@ -45,7 +47,7 @@
 
 ## 字体与配色
 
-[主标题](assets/headlines/hero.svg)和单字章标以 Fusion Pixel 12px 的 11 × 11 字格为基础，横竖色线取自五幅纹样档案。主标题下半部分的方格逐行变疏。[透明底 PNG](assets/headlines/hero.png) · [各章标题与取色记录](assets/headlines/)
+[主标题](assets/headlines/hero.svg)、[导航题字](assets/headlines/wordmark.svg)、章标和图表标题以 Fusion Pixel 12px 的 11 × 11 字格为基础，横竖色线取自五幅纹样档案。主标题下半部分的方格逐行变疏。织机锦边沿用开场的 [DJ-GEO-055 菱形连续纹带](assets/specimen/55.svg)，制品图标以短色线和方格点出局部织纹。[透明底 PNG](assets/headlines/hero.png) · [各章标题与取色记录](assets/headlines/)
 
 正文、数字、交互标签和图注使用同一套可变字重黑体。静态图表内嵌各图的文字子集，单独查看时也保留相同字形。[正文与数据字体](assets/type/brocade-sans.md) · [字体许可](assets/type/)
 

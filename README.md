@@ -2,7 +2,7 @@
 
 [观看《傣锦织谱》织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入展陈总览](https://2568383756.github.io/daijinwenlu/#home) · [全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [织锦用途与文献](https://2568383756.github.io/daijinwenlu/#uses) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
 
-[工艺插画与手势](exhibit/README.md#织造工艺的三组插图) · [工具与材料](https://2568383756.github.io/daijinwenlu/#craft?chart=03) · [织造工序](https://2568383756.github.io/daijinwenlu/#craft?chart=04) · [标题与纹样取色](exhibit/assets/headlines/)
+[工艺插画与手势](exhibit/README.md#织造工艺的三组插图) · [织机循环演示](https://2568383756.github.io/daijinwenlu/#tool-5) · [工具与材料](https://2568383756.github.io/daijinwenlu/#craft?chart=03) · [织造工序](https://2568383756.github.io/daijinwenlu/#craft?chart=04) · [标题与纹样取色](exhibit/assets/headlines/)
 
 [两汉至当代的织造沿革](https://2568383756.github.io/daijinwenlu/#history) · [130 幅纹样与色系](https://2568383756.github.io/daijinwenlu/#pattern) · [传习关系](https://2568383756.github.io/daijinwenlu/#people) · [两件馆藏织物对照](https://2568383756.github.io/daijinwenlu/#collection) · [数据下载 CSV](https://2568383756.github.io/daijinwenlu/#about)
 

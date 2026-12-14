@@ -3,6 +3,9 @@
 @font-face{font-family:"Brocade Sans";font-weight:400 700;font-display:swap;src:url(./assets/type/brocade-sans.woff2) format("woff2")}
 @font-face{font-family:"Brocade Sans Extra";font-weight:400 700;font-display:swap;src:url(./assets/type/brocade-sans-extra.woff2) format("woff2")}
 :root{
+  /* Thread accents sampled from the archive. See assets/headlines/README.md. */
+  --thread-blue:#47b4f9;--thread-orange:#fe8141;--thread-violet:#b090e3;
+  --thread-pink:#f256a7;--thread-red:#f24f4d;
   --reading:"Brocade Sans","Brocade Sans Extra","PingFang SC","Microsoft YaHei",sans-serif;
   --numeric:var(--reading);
   --pixel:var(--reading);
@@ -32,6 +35,8 @@ b,strong{font-weight:650}
 #topbar .brand,.drawer-top>span,.cover-copy .cover-en,.atlas-heading .en-title{font-family:var(--display)}
 /* Top controls, local views and directory. */
 #topbar .brand{font-size:clamp(23px,1.68vw,36px);letter-spacing:.035em}
+#topbar .wordmark{display:block;width:4.75em;flex:none;line-height:1}
+#topbar .wordmark img{width:100%;height:auto}
 .stage-controls{gap:1.6vw}
 .stage-tabs{gap:clamp(18px,2.45vw,57px)}
 .stage-tabs a,#chapter-rail,.stage-actions button,.drawer-top button{font-size:var(--label);font-weight:500;letter-spacing:.035em}
