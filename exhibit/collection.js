@@ -4,7 +4,7 @@ export const objects=[
 ];
 export function renderCollection(root){
   root.innerHTML=`<article class="museum">
-    <header class="museum-head"><p>Yunnan Museum of Nationalities</p><h1>馆藏织物</h1><div>云南民族博物馆藏　/　通经断纬织花</div></header>
+    <header class="museum-head"><section class="chapter-sign"><span class="sign-mark" aria-hidden="true">藏</span><div><small>COLLECTIONS</small><h1>馆藏织物</h1></div></section><div>云南民族博物馆藏　/　通经断纬织花</div></header>
     <section class="museum-objects" aria-label="选择一件藏品">
       ${objects.map((item,i)=>`<button data-object="${i}" aria-pressed="${!i}"><span>${item.name}</span><small>${item.length} × ${item.width} cm</small></button>`).join('')}
     </section>

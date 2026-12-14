@@ -1,12 +1,12 @@
 import { renderPlace, renderOrigin } from './region.js';
-import { renderCraft, renderTool } from './craft.js?v=weave';
-import { renderPattern, renderPeople } from './archive.js?v=weave';
-import { renderFigure } from './plates.js?v=weave';
+import { renderCraft, renderTool } from './craft.js?v=dot';
+import { renderPattern, renderPeople } from './archive.js?v=dot';
+import { renderFigure } from './plates.js?v=dot';
 import { renderHome } from './overview.js';
-import { renderHistory } from './history.js';
-import { renderCollection } from './collection.js';
+import { renderHistory } from './history.js?v=dot';
+import { renderCollection } from './collection.js?v=dot';
 import { downloads } from './datasets.js';
-import { renderCover } from './cover.js?v=weave';
+import { renderCover } from './cover.js?v=dot';
 import { places, events } from './assets/region/records.js';
 import { nodes, links } from './assets/archive/transmission.js';
 
@@ -23,7 +23,7 @@ const projectData=share+'/tree/daijin-project-handoff/'+encodeURIComponent('阶�
 const renderers={home:renderHome,place:renderPlace,history:renderHistory,craft:renderCraft,'tool-5':renderTool,pattern:renderPattern,uses:renderUses,collection:renderCollection,origin:renderOrigin,people:renderPeople,about:renderAbout};
 
 function header(active){
-  const menu=chapters.map(([id,tab,glyph,title,en])=>`<a href="#${id}" ${id===active?'aria-current="page"':''}><b class="pixel">${glyph}</b><span>${title}</span><small lang="en">${en}</small></a>`).join('');
+  const menu=chapters.map(([id,tab,glyph,title,en])=>`<a href="#${id}" ${id===active?'aria-current="page"':''}><b class="pixel"><img alt="" src="./assets/headlines/mark-${id==='tool-5'?'loom':id}.svg?v=dot"></b><span>${title}</span><small lang="en">${en}</small></a>`).join('');
   const links=chapters.map(([id,tab,,title])=>`<a href="#${id}" aria-label="${title}" ${active===id?'aria-current="page"':''}>${tab}</a>`).join('');
   topbar.innerHTML=`<div class="stage-controls">
     <a class="brand" href="#home"><img src="./assets/mark.svg" alt=""><span>傣锦织谱</span></a>
@@ -51,10 +51,10 @@ function header(active){
   foot.innerHTML=`<div class="foot-wrap"><span>傣锦织谱　王晶晶 · 张斯琪</span><a href="#home">返回总览</a></div>`;
 }
 function renderAbout(root){
-  root.innerHTML=`<article class="about"><h1>关于织谱</h1><p class="lede">一幅傣锦如何织成，一种纹样又如何被记住？王晶晶、张斯琪以织造操作、纹样实物和村寨传习为线索，整理了这部可以逐页翻阅的傣锦织谱。</p><section class="read-data"><h2>数据下载 <small>CSV</small></h2><div class="download-index"></div></section><div class="about-grid">
+  root.innerHTML=`<article class="about"><header class="chapter-sign"><span class="sign-mark" aria-hidden="true">序</span><div><small>ABOUT</small><h1>关于织谱</h1></div></header><p class="lede">一幅傣锦如何织成，一种纹样又如何被记住？王晶晶、张斯琪以织造操作、纹样实物和村寨传习为线索，整理了这部可以逐页翻阅的傣锦织谱。</p><section class="read-data"><h2>数据下载 <small>CSV</small></h2><div class="download-index"></div></section><div class="about-grid">
   <section><h2>图像与统计</h2><p>130 幅纹样按几何、植物、动物、建筑、文字五类编目。配色分析以 HSV-v1 规则归并像素。两种色系在同一幅图中各占有效彩色像素的 5% 及以上，计为一次共现。</p><p><a href="#pattern">浏览纹样档案</a>　<a href="${projectData}" target="_blank" rel="noopener">查阅逐条数据 ↗</a></p></section>
   <section><h2>地域与传习</h2><p>${places.length} 个区县的案例、${events.length} 项保护与传习记录、${nodes.length} 个节点和 ${links.length} 条关系，来自非遗名录、传承人档案与培训记录。织造沿革将云南织造与傣锦史料分作两条时间线，可按时期对读。</p><p><a href="https://www.ynich.cn/news/new/1108.html" target="_blank" rel="noopener">曼洪村培训记录 ↗</a>　<a href="#people">浏览传习关系</a>　<a href="#history">织造沿革</a></p></section>
-  <section><h2>织物与像素</h2><p>总览沿圆周排入 130 幅档案，一条径线对应一幅纹样，点选即可查看原图。工艺场景以像素插画描绘手势与工具，朱红指向正在操作的纱线、纹版或梭子。</p><p><a href="#craft">浏览工艺</a>　<a href="./assets/stages/process-v2.png" target="_blank" rel="noopener">工艺插画总图 ↗</a></p></section>
+  <section><h2>织物与像素</h2><p>总览沿圆周排入 130 幅档案，一条径线对应一幅纹样，点选即可查看原图。黑白网点勾出织者与器物，朱红标出正在操作的纱线、纹版与梭子。</p><p><a href="#craft">浏览工艺</a>　<a href="./assets/stages/process-bitmap.png" target="_blank" rel="noopener">工艺插画总图 ↗</a></p></section>
   <section><h2>项目与制作</h2><p>王晶晶、张斯琪 · 动态可视化设计课程<br>《傣锦织谱——从织造结构到社会生活》</p><p><a href="${share}" target="_blank" rel="noopener">项目资料与源码 ↗</a>　<a href="https://daijinwenlu.wang-jingjing.com" target="_blank" rel="noopener">傣锦纹录原站 ↗</a></p></section>
   <section><h2>实物与织造</h2><p>织造页收录龙博等人发表的六件傣锦样本实测数据。馆藏页按同一比例比较云南民族博物馆的德宏织锦与耿马织锦被面。</p><p><a href="#collection">馆藏织物</a>　<a href="https://www.ynnmuseum.cn/collection-6/show-214.html" target="_blank" rel="noopener">云南民族博物馆 ↗</a></p></section>
   <section><h2>浏览织谱</h2><p>滚动鼠标滚轮可上下切换章节。点选底栏中的图名，可以对照本章的数据与图解。打开长文或放大图表时，滚轮用于查看细节。</p><p><a href="#uses">织锦用途</a>　<a href="#/">重看织锦开场</a></p></section>
@@ -75,7 +75,7 @@ function setLettering(el,file){
     el.classList.add('lettered');
     el.replaceChildren(label,art);
   };
-  art.src='./assets/headlines/'+file+'.svg?v=weave';
+  art.src='./assets/headlines/'+file+'.svg?v=dot';
 }
 function readLocation(){
   const [key,params]=location.hash.slice(1).split('?');
@@ -117,7 +117,7 @@ function render(next){
       renderers[page](main,options);
       const file=page==='home'?'hero':page==='tool-5'?'loom':page;
       setLettering(main.querySelector('h1'),file);
-      setLettering(main.querySelector('.rg-glyph,.cw-monogram,.ar-glyph,.use-glyph'),'mark-'+(page==='tool-5'?'craft':page));
+      setLettering(main.querySelector('.rg-glyph,.cw-monogram,.ar-glyph,.use-glyph,.sign-mark'),'mark-'+(page==='tool-5'?'loom':page));
     }
     document.title=(chart?.title||chapter[3])+' · 傣锦织谱';
   }
@@ -138,7 +138,7 @@ document.addEventListener('keydown',e=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{
   const next=readLocation();
-  if(next.page==='craft'&&!next.chart)new Image().src='./assets/stages/process-v2.png';
+  if(next.page==='craft'&&!next.chart)new Image().src='./assets/stages/process-bitmap.webp';
   const delta=chapters.indexOf(chapterAt(next.page))-chapters.indexOf(chapterAt(current));
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   // Page changes are covered by the loom. Swapping a chart stays immediate.

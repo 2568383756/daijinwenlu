@@ -35,6 +35,12 @@ const sourceLine = key => {
 };
 const num = n => String(n + 1).padStart(2,'0');
 const image = i => './assets/craft/scene-' + num(i) + '.webp';
+// Pair each detailed operation with the corresponding material or hand gesture.
+function detailArt(i){
+  const [sheet,j]=[['tools',0],['actions',0],['actions',3],['actions',1],['actions',2],['tools',3],['actions',4],['actions',5]][i];
+  const cols=3,rows=sheet==='tools'?3:2;
+  return `<span class="thread-detail" role="img" aria-label="${scenes[i].title}局部" style="--paper:url('./assets/stages/${sheet}-bitmap.webp');--tx:${j%cols*50}%;--ty:${Math.floor(j/cols)*100/(rows-1)}%;--sheet-size:300% ${rows*100}%"></span>`;
+}
 let lastAction = 0;
 const stageExamples = [1, 3, 4, 2, 6];
 let lastScene = stageExamples[0];
@@ -168,7 +174,7 @@ function connectFlow(scope){
   };
 }
 
-export function renderCraft(root) {
+export function renderCraft(root, options={}) {
   const categories = [
     ['材料', ['棉线','经线','纬线','锦样']],
     ['工具与图样', ['纱锭','染盆','绕经架','图样','花本','综','筘','梭子','织机']]
@@ -199,7 +205,7 @@ export function renderCraft(root) {
     drawer('cw-photos','实物照片','<figure><img class="cw-study" alt=""><figcaption></figcaption></figure><div class="cw-field-note"></div>')+'</article>';
 
   const scope=root.querySelector('.cw');
-  let chosen=lastScene, filter='';
+  let chosen=stageExamples[Number(options.stage)-1]??lastScene, filter='';
   connectMeasures(scope);
   connectFlow(scope);
   function update() {
@@ -228,7 +234,7 @@ export function renderCraft(root) {
     scope.querySelector('.craft-focus p').textContent=stageActions[s.stage]+'。';
     scope.querySelector('.craft-materials span').textContent=s.focus;
     scope.querySelector('.craft-materials p').textContent=s.tags.join('　·　');
-    scope.querySelector('.cw-detail').innerHTML='<div class="cw-kicker">'+s.group+'　·　操作 '+num(chosen)+' / 08</div><div class="cw-detail-head"><h2 class="pixel">'+s.title+'</h2><div class="cw-pager"><button data-step="-1" aria-label="上一项相关操作">←</button><button data-step="1" aria-label="下一项相关操作">→</button></div></div><p>'+s.note+'</p><div class="cw-object"><img src="'+image(chosen)+'" alt="'+s.title+'器物细节"><div><strong>'+s.focus+'</strong><small>'+s.tags.join('　·　')+'</small></div></div><div class="cw-source">'+sourceLine(s.source)+'</div><p class="cw-side-note">'+info.detail+'</p><div class="cw-source">'+sourceLine(info.source)+'</div>'+(chosen>=5?'<a class="cw-link" href="#tool-5">查看织机结构 ↗</a>':'');
+    scope.querySelector('.cw-detail').innerHTML='<div class="cw-kicker">'+s.group+'　·　操作 '+num(chosen)+' / 08</div><div class="cw-detail-head"><h2 class="pixel">'+s.title+'</h2><div class="cw-pager"><button data-step="-1" aria-label="上一项相关操作">←</button><button data-step="1" aria-label="下一项相关操作">→</button></div></div><p>'+s.note+'</p><div class="cw-object">'+detailArt(chosen)+'<div><strong>'+s.focus+'</strong><small>'+s.tags.join('　·　')+'</small></div></div><div class="cw-source">'+sourceLine(s.source)+'</div><p class="cw-side-note">'+info.detail+'</p><div class="cw-source">'+sourceLine(info.source)+'</div>'+(chosen>=5?'<a class="cw-link" href="#tool-5">查看织机结构 ↗</a>':'');
   }
   connectDrawer(scope);
   scope.addEventListener('click',e=>{
@@ -247,6 +253,7 @@ export function renderCraft(root) {
       const pool=scenes.map((s,i)=>i).filter(i=>!filter||scenes[i].tags.includes(filter));
       chosen=pool[(pool.indexOf(chosen)+pool.length+Number(b.dataset.step))%pool.length];
     } else return;
+    history.replaceState(history.state,'','#craft?stage='+(scenes[chosen].stage+1));
     update();
     if(b.hasAttribute('data-step')) scope.querySelector('[data-step="'+b.dataset.step+'"]').focus({preventScroll:true});
   });

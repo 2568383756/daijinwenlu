@@ -1,0 +1,288 @@
+/* Two text roles: variable-weight grotesk for reading, pixel signs for wayfinding.
+   Numeric tables use the same family with equal-width digits. */
+@font-face{font-family:"Brocade Sans";font-weight:400 700;font-display:swap;src:url(./assets/type/brocade-sans.woff2) format("woff2")}
+@font-face{font-family:"Brocade Sans Extra";font-weight:400 700;font-display:swap;src:url(./assets/type/brocade-sans-extra.woff2) format("woff2")}
+:root{
+  --reading:"Brocade Sans","Brocade Sans Extra","PingFang SC","Microsoft YaHei",sans-serif;
+  --numeric:var(--reading);
+  --pixel:var(--reading);
+  --display:WeavePixel,var(--reading);
+  --copy:clamp(16px,1.16vw,23px);
+  --label:clamp(15px,1.08vw,21px);
+  --note:clamp(14px,.97vw,19px);
+  --section-title:clamp(31px,2.62vw,64px);
+  --sign-size:calc(var(--section-title) * 1.75);
+  --section-gap:clamp(12px,1.12vw,26px);
+  --subhead:clamp(21px,1.6vw,36px);
+  --featured-title:clamp(27px,2vw,46px);
+  --number:clamp(51px,4.4vw,100px);
+  --nav-h:clamp(66px,5vw,90px);
+  --rail-h:clamp(54px,3.9vw,78px);
+  --soft:#c7c7c4;
+  --muted:#bdbdb9;
+  --stage-top:clamp(16px,2.55vh,46px)
+}
+body{font-family:var(--reading);font-size:var(--copy);line-height:1.55;font-weight:430;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+button,a,select,input,output{font-family:inherit}
+b,strong{font-weight:650}
+#content :is(.ar-en,.ar-caption span,.ar-record-id,.ar-pages span,.ar-pairs button strong,.ar-filters small,.ar-shares strong,.ar-dossier h3 small,.ar-sample-label,.mono),
+#content :is(.ar-chord,.ar-network,.rg-pin,.rg-map-figure,.workshop) text{font-family:var(--reading)}
+#content :is(.cw,.rg-stage){--cw-type:var(--reading);--rg-mono:var(--reading);--rg-muted:var(--muted);--cw-muted:var(--muted)}
+.ar-page{--archive-muted:var(--muted)}
+#topbar .brand,.drawer-top>span,.cover-copy .cover-en,.atlas-heading .en-title{font-family:var(--display)}
+/* Top controls, local views and directory. */
+#topbar .brand{font-size:clamp(23px,1.68vw,36px);letter-spacing:.035em}
+.stage-controls{gap:1.6vw}
+.stage-tabs{gap:clamp(18px,2.45vw,57px)}
+.stage-tabs a,#chapter-rail,.stage-actions button,.drawer-top button{font-size:var(--label);font-weight:500;letter-spacing:.035em}
+.stage-tabs a[aria-current],#chapter-rail a[aria-current]{font-weight:640}
+#chapter-rail a{color:var(--soft)}
+#chapter-rail a[aria-current],#chapter-rail a:hover{color:#fff}
+#chapter-rail i{font-size:1.5em;line-height:1}
+#chapter-rail .position-label{font:520 var(--note) var(--reading);color:#bebebc}
+.chapter-drawer nav a{grid-template-columns:clamp(42px,6.3vh,70px) 1fr;column-gap:1.2em;padding-block:clamp(12px,1.75vh,22px)}
+.chapter-drawer nav b img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.chapter-drawer nav span{font-weight:600;font-size:clamp(18px,1.32vw,26px)}
+.chapter-drawer nav small{color:#bdbdb9;font:16px/1.3 var(--display);text-transform:uppercase;letter-spacing:.07em}
+.stage-controls,.stage-tabs,.chapter-views,#chapter-rail a,.stage-actions{white-space:nowrap}
+.cover-subject{font-size:clamp(16px,1.35vw,26px);font-weight:500}
+.cover-enter,.opening-loom button{font-size:var(--copy);font-weight:540}
+
+/* Chapter headings all sit on the same type grid. */
+#content :is(.chapter-sign,.rg-heading,.cw-titles,.use-head,.ar-stage-title){display:flex;align-items:center;gap:var(--section-gap)}
+#content :is(.chapter-sign,.rg-heading,.cw-titles,.use-head,.ar-stage-title,.plate-head) h1{
+  font-size:var(--section-title);line-height:1.12;letter-spacing:0;margin:0;font-weight:650
+}
+#content :is(.sign-mark,.rg-glyph,.cw-monogram,.ar-glyph,.use-glyph){
+  display:block;width:var(--sign-size);font-size:var(--sign-size);flex:none;line-height:1
+}
+#content :is(.sign-mark,.rg-glyph,.cw-monogram,.ar-glyph,.use-glyph) img{
+  width:100%;height:1em;object-fit:contain;object-position:center
+}
+#content :is(.chapter-sign small,.use-head p,.ar-stage-title .ar-en,.cw-top .cw-kicker,.rg-heading .rg-en){
+  display:block;font:560 var(--note)/1.15 var(--reading);letter-spacing:.095em;color:var(--muted);margin:0 0 .44em
+}
+#content .rg-heading{top:var(--stage-top)}
+#content .cw .cw-top{padding-top:var(--stage-top);align-items:center}
+#content :is(.hs-view,.use-page){padding-top:var(--stage-top)}
+#content .museum-head>div{margin-top:1em;font-size:var(--note);line-height:1.6;color:var(--muted)}
+#content .plate-section{display:inline-block;margin-bottom:.45em}
+#content :is(.plate-head .plate-section,.plate-actions button,.plate-actions a,.cw-top .cw-actions button,.cw-top .cw-actions a,.hs-view header a,.cw .cw-zoom){
+  font-size:var(--label);font-weight:510;letter-spacing:0
+}
+#content .plate-caption{font-size:var(--label);color:var(--soft);font-weight:450}
+#content .plate-head h1 img{max-width:100%}
+#content :is(.about-grid h2,.read-data h2,.ar-catalogue h2,.cw-drawer-head h2,.rg-sheet-head h2,.rg-note h2,.craft-focus h2,.ar-chord-read h2,.hs-selection strong,.museum-notes h2,.use-selected h2,.ar-detail-text h2){
+  font-size:var(--subhead);line-height:1.35;font-weight:640;letter-spacing:0
+}
+#content :is(.atlas-focus .focus-title,.cw-readout h2,.museum-notes h2,.use-selected h2){font-size:var(--featured-title);font-weight:640;line-height:1.24}
+#content :is(.atlas-count strong,.ar-pair-metric strong,.ar-stat-totals strong,.ar-stat-heading strong,.use-total strong,.rg-stat .pixel){
+  font-weight:610;font-size:var(--number);line-height:1.08;letter-spacing:-.035em
+}
+#content :is(.ar-network,.ar-chord) text{font-weight:530}
+#content :is(.rg-text,.cw-readout p,.craft-focus p,.craft-materials p,.hs-text p,.ar-short-note,.ar-node-story p,.use-story p,.museum-notes p,.about-grid p,.ar-detail-text p){
+  font-size:var(--copy);line-height:1.65;font-weight:430;color:#d0d0cd;letter-spacing:.01em
+}
+#content :is(.craft-guide .craft-photo,.craft-guide .craft-inspect,.craft-materials span,.cw-player .cw-play,.cw-stages button,.cw-drawer-head button,
+  .atlas-topic>span,.atlas-heading .subtitle,.focus-shares p,.category-link,.rg-location-list button,.rg-bar span,.rg-note .rg-next,.rg-actions .rg-open,.rg-history-link,
+  .hs-key,.hs-axis button,.hs-stories small,.ar-chord-actions button,.ar-event-index button,.ar-node-pick>summary,.ar-node-list button,.ar-filters button,.ar-stage-stat button,.ar-pages button,
+  .museum-head>div,.museum-notes .museum-spec,.museum-zoom span,.museum-notes a,.use-total span,.use-story a,.download-index a,.about-grid a){
+  font-size:var(--label);font-weight:500
+}
+#content :is(.cw-progress .cw-now,.cw-progress output,.cw-count,.cw-stagebar small,.plate-caption small,.ar-note,.ar-sample-label,.ar-ranking-heading span,.ar-result-meta,
+  .ar-people-stage .ar-stage-stat>p:not(.ar-stat-heading),.ar-stat-totals span,.ar-pair-metric small,.ar-legend span,.ar-record-id,.ar-pages span,.ar-graph-guide span,.ar-ring-guide,
+  .atlas-topic small,.atlas-count span,.atlas-links a,.atlas-wheel-wrap figcaption,.focus-id,.focus-palette,.atlas-focus dt,
+  .rg-map-figure figcaption,.rg-location-list p,.rg-location-list button small,.rg-reading b,.rg-reading span,.rg-bar b,.rg-stat small,.rg-coordinate,.rg-filters small,
+  .hs-stories nav button,.hs-selection output,.hs-text a,.hs-text cite,.museum-objects small,.museum-figure figcaption,.museum-diagram p,.museum-diagram header span,.size-band span,.size-band small,.read-data small){
+  font-size:var(--note);font-weight:470;line-height:1.45;letter-spacing:.012em
+}
+#content :is(.ar-page .ar-note,.ar-ring-guide,.ar-graph-guide,.atlas-count span,.focus-id,.rg-coordinate,.rg-reading,.museum-figure figcaption,.hs-text a,.museum-diagram p){color:var(--muted)}
+
+#content .step-label{font-weight:600;letter-spacing:.01em;line-height:1.35;font-size:clamp(17px,1.44vw,33px)}
+#content .step-label b{font-weight:550;letter-spacing:.02em}
+#content .cw-stagebar button{font-size:var(--copy);font-weight:550}
+#content .ar-stat-heading,.rg-filters button,.hs-axis b,.museum-objects span,.atlas-topic strong{font-weight:580}
+#content .hs-text h2{font-size:clamp(18px,1.32vw,26px);line-height:1.4;font-weight:620}
+#content .hs-text em{font-size:var(--label)}
+#content .about{padding-top:var(--stage-top)}
+#content .about .lede{font-size:clamp(18px,1.48vw,28px);line-height:1.68;margin:1.6em 0}
+#content .ar-guide{letter-spacing:0}
+#content .use-story a{line-height:1.45}
+#content .rg-event-year .pixel{font-weight:560;font-size:clamp(24px,2.18vw,56px);line-height:1.25}
+#content .rg-period .pixel{font-weight:500;letter-spacing:-.025em}
+#content .ar-record-id{background:#06060680}
+#content .ar-chord-actions button{letter-spacing:0}
+#content .cw-drawer-content :is(.cw-kicker,.cw-source,.cw-side-note,.cw-tags button),
+#content .rg-sheet :is(small,.rg-coords){font-size:var(--note);font-weight:460;letter-spacing:.01em}
+#content .cw-drawer-content :is(.cw-detail>p,.cw-measure-note,.cw-measure-lines button,.cw-field-note p),
+#content .ar-dialog-box p,#content .rg-sheet p{font-size:var(--copy);line-height:1.65}
+#content .cw-drawer-content :is(h2,h3),#content .ar-dialog-box h2{font-weight:600;font-size:var(--subhead)}
+@media(max-width:1200px),(max-height:780px){
+  :root{--nav-h:60px;--rail-h:49px;--label:14px;--note:13px;--copy:15px;--section-title:clamp(28px,2.55vw,33px);--stage-top:15px;--section-gap:11px;--subhead:20px}
+  #content .hs-text p{line-height:1.56}
+  .stage-tabs{gap:1.85vw}
+  .stage-actions{gap:14px}
+}
+@media(max-width:960px){
+  .stage-tabs{display:none}
+  :root{--nav-h:54px;--rail-h:46px;--number:44px}
+  .chapter-views{gap:21px}
+  #content .museum-head>div{margin-top:.62em}
+}
+@media(max-width:700px){
+  :root{--nav-h:52px;--rail-h:46px;--stage-top:14px;--copy:15px;--label:14px;--note:13px;--subhead:19px;--number:38px;--featured-title:21px;--sign-size:42px;--section-title:clamp(21px,6.15vw,27px);--section-gap:8px}
+  #topbar .brand{font-size:20px}
+  #chapter-rail{font-size:13px}
+  #content :is(.chapter-sign small,.use-head p,.ar-stage-title .ar-en,.cw-top .cw-kicker,.rg-heading .rg-en){font-size:11px;letter-spacing:.075em;margin-bottom:4px}
+  #content .plate-head{gap:10px}
+  #content .plate-head h1{font-size:clamp(20px,5.8vw,26px)}
+  #content :is(.cw-top .cw-actions button,.cw-top .cw-actions a,.hs-view header a,.plate-actions a,.plate-actions button,.plate-head .plate-section,.plate-caption){font-size:13px}
+  #content .plate-caption{line-height:1.5}
+  #content .step-label{font-size:clamp(14px,3.8vw,18px);gap:6px;padding-top:7px}
+  #content .craft-focus p{font-size:14px;line-height:1.5}
+  #content .craft-focus h2{font-size:17px}
+  #content .cw-top{align-items:center}
+  #content .cw-top .cw-actions{gap:10px}
+  #content .craft-guide{gap:2px 10px;padding:10px 0}
+  #content .museum-head>div{font-size:13px}
+  #content .rg-event-year .pixel{font-size:21px}
+  #content .ar-pair-metric strong{font-size:36px}
+  #content .ar-short-note{font-size:13px;line-height:1.48}
+  #content .ar-pair-metric small{font-size:11px}
+  #content .hs-selection strong{font-size:16px}
+  #content .hs-axis button{font-size:13px}
+  #content .hs-stories nav button{font-size:12px}
+  #content .hs-text h2{font-size:17px}
+  #content .cw-readout p{font-size:14px;line-height:1.48}
+  .plate-actions{gap:0}
+}
+@media(max-width:370px){
+  :root{--sign-size:34px;--section-title:20px;--section-gap:6px;--nav-h:46px;--rail-h:40px;--stage-top:9px;--copy:14px;--label:13px;--note:12px;--subhead:17px}
+  #content :is(.cw-top .cw-actions button,.cw-top .cw-actions a,.plate-actions button,.plate-actions a,.plate-head .plate-section,.plate-caption){font-size:12px}
+  #content .cw-top .cw-actions{gap:7px}
+  #content .cw-top{gap:2px}
+  #content .craft-guide{padding:5px 0}
+  #content .craft-focus p{font-size:13px}
+  #content .step-label{font-size:13px;padding-top:4px}
+  #chapter-rail{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  :root{--nav-h:36px;--rail-h:33px;--section-title:21px;--sign-size:34px;--section-gap:8px;--number:31px;--stage-top:6px;--subhead:16px;--copy:13px;--label:12px;--note:11px;--featured-title:18px}
+  #topbar .brand{font-size:17px}
+  #content :is(.chapter-sign small,.use-head p,.ar-stage-title .ar-en,.cw-top .cw-kicker,.rg-heading .rg-en){font-size:10px;margin:0 0 3px}
+  #content .plate-head h1{margin:0;font-size:20px}
+  #content .plate-section{margin:0}
+  #content .step-label{font-size:13px;padding-top:6px}
+  #content .craft-focus p{line-height:1.35;font-size:12px}
+  #content .craft-guide{gap:1.5vw}
+  #content .cw-actions button{min-height:27px}
+  #content .museum-head>div{font-size:11px;margin-top:5px}
+  #content .museum-notes p{font-size:12px;line-height:1.42}
+}
+
+/* Keep chart labels on one line as the reading size grows. */
+#content .atlas-topic{font-size:var(--label);white-space:nowrap}
+#content .atlas-topic strong{font-size:var(--copy)}
+#content .rg-distribution .rg-bar{font-size:var(--label)}
+#content .rg-distribution .rg-bar span{white-space:nowrap}
+#content .ar-stage{--margin:var(--stage-top)}
+#content .museum-head{align-self:start}
+#content .museum{padding-top:var(--stage-top)}
+#content .cw-object .thread-detail{width:clamp(92px,9vw,152px);aspect-ratio:1;background:var(--paper) var(--tx) var(--ty)/var(--sheet-size) no-repeat;display:block;mix-blend-mode:screen}
+#content .cw-object strong{font-weight:600;font-size:var(--copy)}
+#content .cw-object small{font-size:var(--note)}
+#content .plate-head h1{white-space:nowrap}
+#content .plate-head .sign-mark{width:var(--sign-size);height:var(--sign-size);object-fit:contain}
+@media(min-width:971px){
+  #content .ar-stage{--rail:var(--stage-edge);--column:min(19vw,430px)}
+  #content .ar-stage-stat .ar-stat-totals b{font-weight:580}
+  #content .ar-stage-stat .ar-pair-rank button b{font-size:var(--label);font-weight:580}
+  #content .ar-stage .ar-dossier p{font-size:var(--label);line-height:1.65}
+  #content .ar-stage .ar-dossier :is(a,small,summary,.ar-note){font-size:var(--note)}
+  #content .rg-event-year .rg-event-node{font-size:clamp(11px,1.02vw,20px)}
+  #content .rg-event-year h3{display:flex;align-items:center}
+  #content .rg-axis span,#content .rg-axis h3{font-size:var(--label)}
+  #content .museum-head .chapter-sign{width:max-content}
+  #content .museum-head>div{font-size:var(--note)}
+  #content .rg-distribution .rg-bar{gap:7px}
+}
+@media(min-width:1600px){
+  #content :is(.focus-stats dd,.ar-stage-stat .ar-pair-rank button b,.ar-event-index button strong,.museum-objects button span,.rg-filters button,.use-arrows output){font-size:var(--copy)}
+  #content :is(.ar-dossier summary strong,.use-selected small,.ar-sample-label,.use-groups small,.use-sources span,.cw-stagebar button small,.cw-progress .cw-now,.ar-stat-heading,.ar-event-index button small,.rg-location-list p,.ar-event-index .ar-note){font-size:var(--note)}
+  #content .rg-location-list{width:min(12vw,275px)}
+  #content .rg-distribution{width:min(14vw,320px)}
+  #content .rg-event-year .rg-event-node{font-weight:450}
+  #content .ar-event-index button,#content .ar-pair-rank button{padding-block:.75em}
+}
+@media(max-width:970px){
+  #content .plate-head .sign-mark{width:calc(.85 * var(--sign-size))}
+  #content .ar-stage{--margin:var(--stage-top)}
+}
+@media(max-width:970px) and (orientation:portrait){
+  #content .rg-distribution .rg-bar{gap:3px}
+  #content .rg-distribution .rg-bar span{font-size:clamp(11px,3.27vw,14px)}
+  #content .rg-distribution .rg-bar b{font-size:12px}
+  #content .use-head p{font-size:10px;white-space:nowrap}
+  #content .use-total{gap:6px}
+  #content .use-total span{font-size:12px}
+  #content .atlas-topic{min-width:0;gap:3px}
+  #content .atlas-topic>span,#content .atlas-topic>strong{font-size:var(--label)}
+}
+@media(max-width:540px){
+  #content .plate-head .sign-mark{width:34px;height:38px}
+  #content .plate-head .chapter-sign{gap:7px}
+  #content .plate-head h1{font-size:clamp(18px,5.65vw,26px)}
+  #content .plate-head{gap:6px}
+  #content .hs-view .hs-selection strong{font-size:15px}
+  #content .hs-selection>div{gap:1px}
+  #content .hs-selection output{font-size:11px;letter-spacing:0}
+  #content .museum-head>div{margin-top:.42em}
+  #content .ar-stage .ar-stat-heading strong{font-size:31px}
+  #content .atlas-topic>span,#content .atlas-topic>strong{font-size:clamp(12px,3.3vw,14px)}
+  #content .rg-stage .rg-event-year .rg-event-node{font-size:clamp(11px,3.25vw,14px)}
+  #content .rg-event-year h3.pixel{font-size:clamp(18px,5.2vw,22px)}
+}
+@media(max-width:370px){
+  #content .use-total span{font-size:10.8px;white-space:nowrap}
+  #content .use-total strong{font-size:27px}
+  #content .use-head p{font-size:9px}
+  #content .use-head{gap:5px}
+  #content .plate-head .sign-mark{width:30px;height:33px}
+}
+@media(max-width:970px) and (orientation:landscape){
+  #content .rg-distribution .rg-bar span{font-size:12px}
+  #content .rg-event-year .pixel{font-size:clamp(16px,2.3vw,21px);line-height:1.05}
+  #content .ar-short-note{font-size:12px;line-height:1.45}
+  #content .ar-stage .ar-stat-heading strong{font-size:26px}
+  #content .atlas-topic{font-size:12px}
+}
+
+/* The counts in the narrow columns sit beside the diagram. */
+#content .rg-location-list p{letter-spacing:0;white-space:nowrap}
+@media(min-width:971px){
+  #content .rg-location-list{width:clamp(152px,12.2vw,270px)}
+}
+@media(orientation:landscape) and (max-width:1050px){
+  #content .rg-location-list p{font-size:11px}
+  #content .rg-location-list{width:max(13%,145px)}
+}
+@media(orientation:portrait) and (max-width:970px){
+  #content .use-head .use-total span{font-size:12px;line-height:1.55;white-space:nowrap}
+  #content .use-head .use-total strong{font-size:32px}
+  #content .use-page .use-head p{font-size:10px}
+  #content .cw-field .cw-readout{max-width:calc(100% - 2 * var(--cw-edge) - 92px)}
+}
+@media(max-width:370px){
+  #content .use-head .use-total span{font-size:11px}
+  #content .use-head .use-total strong{font-size:26px}
+  #content .use-page .use-head p{font-size:9.5px}
+  #content .use-page .use-story p{font-size:13px;line-height:1.46}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #content .ar-stage .ar-stage-stat>p.ar-short-note{font-size:12px;line-height:1.45;margin:0 0 6px}
+  #content .ar-stage .ar-stage-stat{bottom:6%}
+  #content .ar-stage .ar-stage-stat .ar-pair-rank button{padding-block:3px}
+  #content .use-page .use-head p{display:none}
+  #content .use-head .use-total span{font-size:11px}
+  #content .use-head .use-total strong{font-size:23px}
+}

@@ -251,7 +251,7 @@
 @keyframes pick-glow{0%{stroke-dashoffset:4;opacity:0}4%{opacity:1}22%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
 .cw .craft-step{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f0efea;min-width:0;mix-blend-mode:screen;translate:0 min(10cqh,6vw);text-decoration:none;gap:0}
 .craft-step:nth-child(odd){translate:0 max(-10cqh,-6vw)}
-.weaver{display:block;width:min(113%,66cqh);aspect-ratio:1;background:url('./assets/stages/process-v2.png') var(--tile-x) var(--tile-y)/300% 200% no-repeat;pointer-events:none;transition:scale .35s ease,filter .3s ease;animation:loom-figure .48s ease-out calc(var(--i)*90ms) both}
+.weaver{display:block;width:min(103%,61cqh);aspect-ratio:1;background:url('./assets/stages/process-bitmap.webp') var(--tile-x) var(--tile-y)/300% 200% no-repeat;pointer-events:none;transition:scale .35s ease,filter .3s ease;animation:loom-figure .48s ease-out calc(var(--i)*90ms) both}
 @keyframes loom-figure{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 .craft-step:is(:hover,:focus-visible) .weaver{scale:1.055;filter:brightness(1.1)}
 .craft-knot{width:12px;height:12px;rotate:45deg;background:#080808;box-shadow:0 0 0 4px #000;border:1.5px solid #f95d54;display:grid;place-items:center}
@@ -285,7 +285,7 @@
   .cw .craft-step{translate:none}
   .craft-step[data-stage="2"]{grid-row:2;grid-column:2}
   .craft-step[data-stage="3"]{grid-row:2;grid-column:1}
-  .weaver{width:min(78%,calc(32cqh - 30px))}
+  .weaver{width:min(78%,calc(31cqh - 31px))}
   .craft-knot{width:9px;height:9px;box-shadow:0 0 0 2px #000}
   .step-label{font-size:clamp(12px,3.6vw,21px);padding-top:8px;gap:6px}
   .craft-step[aria-pressed=true] .craft-knot{outline-offset:2px}
@@ -297,11 +297,13 @@
   .craft-guide .craft-photo,.craft-guide .craft-inspect{font-size:12px;padding:6px 0;border-bottom:1px solid #555}
   .cw-craft .cw-top{padding-top:12px}.cw-craft .cw-actions{gap:10px}
 }
-@media(max-height:670px) and (orientation:portrait){.craft-guide{padding:6px 0}.cw-craft .cw-top{padding-top:6px}.step-label{font-size:12px;padding-top:6px}.weaver{width:min(78%,calc(32cqh - 27px))}}
+@media(max-height:670px) and (orientation:portrait){.craft-guide{padding:6px 0}.cw-craft .cw-top{padding-top:6px}.step-label{font-size:12px;padding-top:6px}.weaver{width:min(78%,calc(31cqh - 27px))}}
 @media(max-height:530px) and (orientation:landscape){
  .cw.cw-craft{min-height:244px}.cw-craft .cw-top{padding-top:6px}
  .craft-guide{padding:5px 0 8px;min-height:0;grid-template-columns:1fr auto auto;gap:22px}
  .craft-guide .craft-materials,.craft-guide .craft-photo img{display:none}
  .craft-guide .craft-photo{font-size:11px}.craft-focus h2{font-size:15px}.craft-focus p{font-size:11px;line-height:1.35;margin-top:2px}
- .weaver{width:min(102%,60cqh)}.step-label{font-size:13px;padding-top:7px}.craft-knot{width:8px;height:8px}
+ .weaver{width:min(97%,57cqh)}.step-label{font-size:13px;padding-top:7px}.craft-knot{width:8px;height:8px}
 }
+
+.craft-step[data-stage="4"] .weaver{translate:0 4%}

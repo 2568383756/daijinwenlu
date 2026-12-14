@@ -8,7 +8,7 @@ const tracks = ['云南织造背景','傣锦与傣族服饰'];
 const icon = `<svg aria-hidden="true" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M14 0h4v4h4v4h4v4h4v8h-4v4h-4v4h-4v4h-4v-4h-4v-4H6v-4H2v-8h4V8h4V4h4z M14 6v4h-4v4H6v4h4v4h4v4h4v-4h4v-4h4v-4h-4v-4h-4V6z M13 13h6v6h-6z"/></svg>`;
 export function renderHistory(root) {
   let active=2, pos=[0,1];
-  root.innerHTML=`<section class="hs-view"><header><div><small>DAI BROCADE　 /　 HISTORY</small><h1 class="pixel">织造沿革</h1></div><a href="#origin">←　保护与传习</a></header>
+  root.innerHTML=`<section class="hs-view"><header><div class="chapter-sign"><span class="sign-mark" aria-hidden="true">史</span><div><small>HISTORY</small><h1 class="pixel">织造沿革</h1></div></div><a href="#origin">←　保护与传习</a></header>
   <div class="hs-band"><div class="hs-key">${tracks.map(t=>`<span>${t}</span>`).join('')}</div><div class="hs-scroll"><div class="hs-axis">${labels.map(([era,upper,lower],i)=>`<button data-time="${i}" aria-label="${era} ${upper} ${lower}"><span>${upper}</span><i>${icon}</i><b>${era}</b><i class="${lower?'':'hs-empty'}">${lower?icon:''}</i><span>${lower||'—'}</span></button>`).join('')}</div></div></div>
   <div class="hs-selection"><strong aria-live="polite"></strong><div><button data-skip="-1" aria-label="上一时期">←</button><output></output><button data-skip="1" aria-label="下一时期">→</button></div></div>
   <div class="hs-stories">${tracks.map((t,j)=>`<article><div><small>${t}</small><nav aria-label="${t}事件"></nav></div><div class="hs-text" aria-live="polite"></div></article>`).join('')}</div></section>`;

@@ -5,7 +5,7 @@ export function renderCover(root, opening) {
     <button class="cover-launch" aria-label="进入傣锦织谱展陈">
       <canvas aria-hidden="true"></canvas>
       <span class="cover-copy"><span class="cover-en">Dai Brocade Atlas</span>
-        <img src="./assets/headlines/hero.svg?v=weave" alt="傣锦织谱">
+        <img src="./assets/headlines/hero.svg?v=dot" alt="傣锦织谱">
         <span class="cover-subject">从织造结构到社会生活</span>
       </span>
       <span class="cover-enter"><i></i>进入展陈 <span aria-hidden="true">→</span></span>

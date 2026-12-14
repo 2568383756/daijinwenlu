@@ -1,6 +1,6 @@
 # 傣锦织谱数字展陈
 
-[观看织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入总览](https://2568383756.github.io/daijinwenlu/#home) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [织锦用途](https://2568383756.github.io/daijinwenlu/#uses) · [工艺插画 PNG](assets/stages/process-v2.png)
+[观看织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入总览](https://2568383756.github.io/daijinwenlu/#home) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [织锦用途](https://2568383756.github.io/daijinwenlu/#uses) · [工艺插画 PNG](assets/stages/process-bitmap.png)
 
 王晶晶、张斯琪的动态可视化设计课程项目。由[逐页策划](https://github.com/2568383756/daijinwenlu/blob/daijin-project-handoff/阶段同步/新网页筹备/傣锦织谱-网页逐页设计策划.md)与[最终数据包](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步/数据采集/最终数据包)制作。
 
@@ -33,14 +33,26 @@
 - 实测值见龙博、赵丰、吴子婴、彭婕《云南傣族织锦技艺的调查》，《丝绸》2011 年第 12 期表 1。[中国丝绸博物馆成果目录第 147 条](https://www.chinasilkmuseum.com/xscg/info_28.aspx?itemid=4326) · [论文](https://www.academia.edu/36209356/Investigate_on_the_technique_and_artistry_of_Dai_brocade_in_Yunnan_province)。
 - 馆藏图像与尺寸来自云南民族博物馆藏品档案，[德宏织锦](https://www.ynnmuseum.cn/collection-6/show-213.html)和[耿马织锦被面](https://www.ynnmuseum.cn/collection-6/show-214.html)。织造现场照片沿用原站资料。
 
-## 插图与字体
+## 织造工艺的三组插图
 
-[新版工序插画总图](assets/stages/process-v2.png)包含五幅操作场景和一幅成品，按三列两行排列，每格 512 × 512 像素。人物与工具以黑白灰绘制，朱红突出线束、图样和梭子。插图由内置图像生成工具绘制。[创作提示](assets/stages/process-v2.txt) · [前版插图归档](assets/stages/process.png)
+朱红标记正在操作的纱线、纹样和梭子。黑白网点构成人物与器物的明暗，放大后可以看到交叉针脚。三组图均由内置图像生成工具绘制，原始 PNG 和创作提示一并保留。
 
-标题以思源黑体 CN Heavy 转绘，上部保留厚实笔画，下部逐行缩小方格，主标题内嵌三格朱红。[标题 SVG](assets/headlines/hero.svg) · [透明 PNG](assets/headlines/hero.png) · [各章标题与字体许可](assets/headlines/)
+| 网页 | 阅读方式 | 插图 |
+| --- | --- | --- |
+| [工艺流程](https://2568383756.github.io/daijinwenlu/#craft) | 按朱红线从备线染线看到织作成锦。点选人物可查阅操作、器物与实物照片。 | [织者与工具](assets/stages/process-bitmap.png) · [创作提示](assets/stages/process-bitmap.txt) |
+| [工具与材料](https://2568383756.github.io/daijinwenlu/#craft?chart=03) | 五组工具沿外弧排列，四种材料沿内弧排列。点选图形可查看用途，按编号跳到对应阶段。 | [器物与材料](assets/stages/tools-bitmap.png) · [创作提示](assets/stages/tools-bitmap.txt) |
+| [织造工序](https://2568383756.github.io/daijinwenlu/#craft?chart=04) | 五个手势依次展示提线、画样、结线、整经和送梭。点选手势可回看对应的完整操作。 | [手部特写](assets/stages/actions-bitmap.png) · [创作提示](assets/stages/actions-bitmap.txt) |
 
-导航与数据标题使用开源字体 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，字体与许可保存在 [assets/type](assets/type/)。
+## 字体与配色
+
+[主标题](assets/headlines/hero.svg)和单字章标以 Fusion Pixel 12px 的 11 × 11 字格为基础，横竖色线取自五幅纹样档案。主标题下半部分的方格逐行变疏。[透明底 PNG](assets/headlines/hero.png) · [各章标题与取色记录](assets/headlines/)
+
+正文、数字、交互标签和图注使用同一套可变字重黑体。静态图表内嵌各图的文字子集，单独查看时也保留相同字形。[正文与数据字体](assets/type/brocade-sans.md) · [字体许可](assets/type/)
 
 ## 本地运行
 
 在本目录运行 `python -m http.server 8000`，在浏览器打开 `http://localhost:8000/`。所有页面和图表都由本目录静态文件提供。推送本目录更新到 main 后，GitHub Actions 发布到 GitHub Pages。
+
+### 更新插图和字库
+
+在仓库根目录使用 Node.js 22 或更新版本和 sharp 运行 [build-workshop.mjs](../scripts/build-workshop.mjs)。脚本把三个原始图集转为网页使用的 WebP，并按 [workshop.js](workshop.js) 的布局生成可独立查看的横、竖版 SVG。修改文案后，先按[字体说明](assets/type/brocade-sans.md)重建正文子集，再运行 [subset-plate-fonts.py](../scripts/subset-plate-fonts.py) 嵌入图表用字。
