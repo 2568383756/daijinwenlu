@@ -1,5 +1,7 @@
 # 傣锦织谱 · 成锦与识纹
 
+[查看新版《成锦》《识纹》《用锦》三张横向长幅及打印稿](panorama/)
+
 王晶晶、张斯琪　信息可视化设计
 
 [双页 A3 校样](Daijin-A3.pdf)　[第一张高清图](01-weaving.png)　[第二张高清图](02-patterns.png)　[交互展陈](https://2568383756.github.io/daijinwenlu/)
