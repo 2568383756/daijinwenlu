@@ -2,6 +2,8 @@
 
 王晶晶、张斯琪　信息可视化设计
 
+[下载本版 Figma 原生文件](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/panorama-v2/Daijin-Caixian.fig)　文件中保留了早期草图和长幅版本，黑底彩线版位于最右列。[查看后续织影版](../panorama-v3/)
+
 [三页打印稿](Daijin-Panorama.pdf)　[成锦](01-weaving.png)　[识纹](02-motifs.png)　[用锦](03-uses.png)　[Figma 分层导入包](Figma-Import.zip)　[前版长幅](../panorama/)
 
 ![成锦、识纹、用锦三张展板](overview.png)

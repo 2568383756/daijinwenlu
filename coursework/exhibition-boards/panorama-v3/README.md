@@ -2,6 +2,8 @@
 
 王晶晶、张斯琪　信息可视化设计
 
+[下载 Figma 原生文件](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/panorama-v3/Daijin-Zhiying.fig)　原生文件包含历次设计，最右列自上而下为织影版《成锦》《识纹》《用锦》。只需本版时，可使用下方的分层导入包。
+
 [展板全览](overview.png)　[三页打印稿](Daijin-Panorama.pdf)　[成锦](01-weaving.png)　[识纹](02-motifs.png)　[用锦](03-uses.png)　[Figma 分层导入包](Figma-Import.zip)　[前版](../panorama-v2/)
 
 ![傣锦织谱三联展板](overview.png)
