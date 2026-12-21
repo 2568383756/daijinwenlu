@@ -20,7 +20,7 @@
 
 ## 课程汇报与关键视觉
 
-**《傣锦织谱》黑底彩线三联展板**　[成锦、识纹、用锦 · 三页 PDF](coursework/exhibition-boards/panorama-v2/Daijin-Panorama.pdf)　[高清图、Figma 分层稿及数据](coursework/exhibition-boards/panorama-v2/)　[前版长幅](coursework/exhibition-boards/panorama/)　[A3 双联展板](coursework/exhibition-boards/)
+**《傣锦织谱》织影版三联展板**　[成锦、识纹、用锦 · 三页 PDF](coursework/exhibition-boards/panorama-v3/Daijin-Panorama.pdf)　[高清图、Figma 分层稿与取色表](coursework/exhibition-boards/panorama-v3/)　[黑底彩线版](coursework/exhibition-boards/panorama-v2/)　[历版展板](coursework/exhibition-boards/)
 
 王晶晶、张斯琪以“傣锦怎样织成”和“锦面怎样读”为题，分别设计了《成锦》《识纹》两张 A3 横版草图。第一张用细密织线插画串起材料与纹样准备、上机及织作循环，第二张将纹样档案、取样色卡和分类数量并排展示。
 
