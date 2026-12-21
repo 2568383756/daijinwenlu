@@ -1,5 +1,7 @@
 # 傣锦纹录
 
+**项目交付索引**　[织影版展板与打印稿](coursework/exhibition-boards/panorama-v3/) · [下载 Figma 原生工程](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/panorama-v3/Daijin-Zhiying.fig) · [课程汇报与调研](coursework/) · [网页逐页策划与阶段资料](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步)
+
 [观看《傣锦织谱》织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入展陈总览](https://2568383756.github.io/daijinwenlu/#home) · [全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [织锦用途与文献](https://2568383756.github.io/daijinwenlu/#uses) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
 
 [工艺插画与手势](exhibit/README.md#织造工艺的三组插图) · [织机循环演示](https://2568383756.github.io/daijinwenlu/#tool-5) · [工具与材料](https://2568383756.github.io/daijinwenlu/#craft?chart=03) · [织造工序](https://2568383756.github.io/daijinwenlu/#craft?chart=04) · [标题与纹样取色](exhibit/assets/headlines/)
@@ -26,6 +28,9 @@
 
 | 查看内容 | 文件 |
 | --- | --- |
+| 灵感与田野调研增补版，25 页 | [PowerPoint](coursework/field-study/Daijin-Fieldwork.pptx) · [PDF](coursework/field-study/Daijin-Fieldwork.pdf) · [现场影像与图板源文件](coursework/field-study/) |
+| 第二次小组汇报，16 页 | [小组汇报稿](coursework/second-report/reports/Daijin-Group-16.pptx) |
+| 概念设计过程 | [织物与纸张版](coursework/concept-boards/textile-paper/) · [可编辑图板](coursework/field-study/boards/Daijin-Concepts.pptx) · [像素粗宋字标](coursework/wordmark/) |
 | 《傣锦织谱》概念图板 | [情绪板、灵感拼贴与设计意向图，三张独立 PNG](coursework/concept-boards/) |
 | 第二次小组汇报，17 页草图修订版 | [下载 PowerPoint](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pptx) · [阅读 PDF](coursework/second-report/reports/傣锦织谱_第二次小组汇报_草图修订版.pdf) |
 | 最终数据、图表、排版草图、视觉参考与经纬动效 | [汇报资料总览](coursework/second-report/) · [图表与数据 ZIP](coursework/second-report/图表与数据_公开版.zip) |

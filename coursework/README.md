@@ -2,6 +2,21 @@
 
 王晶晶 / 张斯琪的信息可视化课程设计资料。
 
+## 展板与源文件
+
+| 版本 | 预览与打印 | 编辑文件 |
+| --- | --- | --- |
+| 织影版 | [三张高清展板与图表数据](exhibition-boards/panorama-v3/) · [PDF](exhibition-boards/panorama-v3/Daijin-Panorama.pdf) | [原生 FIG](exhibition-boards/panorama-v3/Daijin-Zhiying.fig) · [分层导入包](exhibition-boards/panorama-v3/Figma-Import.zip) |
+| 黑底彩线版 | [高清展板](exhibition-boards/panorama-v2/) · [PDF](exhibition-boards/panorama-v2/Daijin-Panorama.pdf) | [原生 FIG](exhibition-boards/panorama-v2/Daijin-Caixian.fig) · [分层导入包](exhibition-boards/panorama-v2/Figma-Import.zip) |
+| 早期长幅与 A3 稿 | [横向三联展板](exhibition-boards/panorama/) · [双联稿](exhibition-boards/) | [A3 关键视觉草图](key-visuals/) |
+
+## 汇报与过程资料
+
+- [25 页灵感与田野调研增补版](field-study/)收录完整汇报、现场影像与三个可编辑图板。
+- [16 页第二次小组汇报](second-report/reports/Daijin-Group-16.pptx)与[其他汇报版本](second-report/)分别保留。
+- [前期选题分享](reports/Topic-Study.pptx) · [选题分享重排版](reports/Topic-Revised.pptx) · [网站迭代与小红书适配](reports/Website-to-Weaving-Studio.pptx)
+- [织物与纸张版概念图板](concept-boards/textile-paper/) · [绿色像素粗宋字标](wordmark/) · [图板素材与数据来源](field-study/boards/素材与数据来源.md)
+
 ## 文件
 
 - [情绪板、灵感拼贴与设计意向图](concept-boards/)可分别预览和下载。
