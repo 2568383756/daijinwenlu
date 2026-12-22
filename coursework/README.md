@@ -6,6 +6,8 @@
 
 | 版本 | 预览与打印 | 编辑文件 |
 | --- | --- | --- |
+| 锦心版 | [三张高清展板与图表数据](exhibition-boards/panorama-v5/) · [PDF](exhibition-boards/panorama-v5/Daijin-Panorama.pdf) | [分层导入包](exhibition-boards/panorama-v5/Figma-Import.zip) · [矢量纹样](exhibition-boards/panorama-v5/motifpack/) |
+| 纹序版 | [三张高清展板与图表数据](exhibition-boards/panorama-v4/) · [PDF](exhibition-boards/panorama-v4/Daijin-Panorama.pdf) | [分层导入包](exhibition-boards/panorama-v4/Figma-Import.zip) |
 | 织影版 | [三张高清展板与图表数据](exhibition-boards/panorama-v3/) · [PDF](exhibition-boards/panorama-v3/Daijin-Panorama.pdf) | [原生 FIG](exhibition-boards/panorama-v3/Daijin-Zhiying.fig) · [分层导入包](exhibition-boards/panorama-v3/Figma-Import.zip) |
 | 黑底彩线版 | [高清展板](exhibition-boards/panorama-v2/) · [PDF](exhibition-boards/panorama-v2/Daijin-Panorama.pdf) | [原生 FIG](exhibition-boards/panorama-v2/Daijin-Caixian.fig) · [分层导入包](exhibition-boards/panorama-v2/Figma-Import.zip) |
 | 早期长幅与 A3 稿 | [横向三联展板](exhibition-boards/panorama/) · [双联稿](exhibition-boards/) | [A3 关键视觉草图](key-visuals/) |

@@ -1,6 +1,6 @@
 # 傣锦纹录
 
-**项目交付索引**　[织影版展板与打印稿](coursework/exhibition-boards/panorama-v3/) · [下载 Figma 原生工程](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/panorama-v3/Daijin-Zhiying.fig) · [课程汇报与调研](coursework/) · [网页逐页策划与阶段资料](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步)
+**项目交付索引**　[锦心版展板与打印稿](coursework/exhibition-boards/panorama-v5/) · [Figma 分层导入包](coursework/exhibition-boards/panorama-v5/Figma-Import.zip) · [四款矢量纹样](coursework/exhibition-boards/panorama-v5/motifpack/) · [课程汇报与调研](coursework/) · [网页逐页策划与阶段资料](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步)
 
 [观看《傣锦织谱》织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入展陈总览](https://2568383756.github.io/daijinwenlu/#home) · [全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [织锦用途与文献](https://2568383756.github.io/daijinwenlu/#uses) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
 
@@ -22,7 +22,7 @@
 
 ## 课程汇报与关键视觉
 
-**《傣锦织谱》织影版三联展板**　[成锦、识纹、用锦 · 三页 PDF](coursework/exhibition-boards/panorama-v3/Daijin-Panorama.pdf)　[高清图、Figma 分层稿与取色表](coursework/exhibition-boards/panorama-v3/)　[黑底彩线版](coursework/exhibition-boards/panorama-v2/)　[历版展板](coursework/exhibition-boards/)
+**《傣锦织谱》锦心版三联展板**　[成锦、识纹、用锦 · 三页 PDF](coursework/exhibition-boards/panorama-v5/Daijin-Panorama.pdf)　[高清图、Figma 分层稿与色彩说明](coursework/exhibition-boards/panorama-v5/)　[纹序版](coursework/exhibition-boards/panorama-v4/)　[织影版](coursework/exhibition-boards/panorama-v3/)　[历版展板](coursework/exhibition-boards/)
 
 王晶晶、张斯琪以“傣锦怎样织成”和“锦面怎样读”为题，分别设计了《成锦》《识纹》两张 A3 横版草图。第一张用细密织线插画串起材料与纹样准备、上机及织作循环，第二张将纹样档案、取样色卡和分类数量并排展示。
 
