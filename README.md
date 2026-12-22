@@ -1,6 +1,6 @@
 # 傣锦纹录
 
-**项目交付索引**　[锦心版展板与打印稿](coursework/exhibition-boards/panorama-v5/) · [Figma 分层导入包](coursework/exhibition-boards/panorama-v5/Figma-Import.zip) · [四款矢量纹样](coursework/exhibition-boards/panorama-v5/motifpack/) · [课程汇报与调研](coursework/) · [网页逐页策划与阶段资料](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步)
+**项目交付索引**　[深浅版展板与打印稿](coursework/exhibition-boards/panorama-v6/) · [Figma 原生工程](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/panorama-v6/Daijin-Dark-Light.fig) · [四款矢量纹样](coursework/exhibition-boards/panorama-v5/motifpack/) · [课程汇报与调研](coursework/) · [网页逐页策划与阶段资料](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步)
 
 [观看《傣锦织谱》织锦开场](https://2568383756.github.io/daijinwenlu/) · [进入展陈总览](https://2568383756.github.io/daijinwenlu/#home) · [全屏地域图](https://2568383756.github.io/daijinwenlu/#place) · [织锦用途与文献](https://2568383756.github.io/daijinwenlu/#uses) · [五步织造工艺](https://2568383756.github.io/daijinwenlu/#craft) · [展陈源码与资料](exhibit/)
 
@@ -21,6 +21,8 @@
 [项目说明与源码](minitool/)　[上传 ZIP](downloads/daijinwenlu-minitool-wooden-loom.zip)　[75秒录屏](minitool/docs/core-flow-75s.mp4)　[历史开发说明 PPT](minitool/docs/archive/development-and-debugging.pptx)　[升级与复测记录](minitool/docs/iteration.md)
 
 ## 课程汇报与关键视觉
+
+**《傣锦织谱》锦心版与素锦版**　[深浅对照](coursework/exhibition-boards/panorama-v6/)　[浅色 PDF](coursework/exhibition-boards/panorama-v6/Daijin-Panorama.pdf)　[深色 PDF](coursework/exhibition-boards/panorama-v5/Daijin-Panorama.pdf)　[六幅分层稿](coursework/exhibition-boards/panorama-v6/Figma-Import.zip)
 
 **《傣锦织谱》锦心版三联展板**　[成锦、识纹、用锦 · 三页 PDF](coursework/exhibition-boards/panorama-v5/Daijin-Panorama.pdf)　[高清图、Figma 分层稿与色彩说明](coursework/exhibition-boards/panorama-v5/)　[纹序版](coursework/exhibition-boards/panorama-v4/)　[织影版](coursework/exhibition-boards/panorama-v3/)　[历版展板](coursework/exhibition-boards/)
 

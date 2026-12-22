@@ -6,6 +6,7 @@
 
 | 版本 | 预览与打印 | 编辑文件 |
 | --- | --- | --- |
+| 素锦版与深浅对照 | [六幅对照](exhibition-boards/panorama-v6/) · [浅色 PDF](exhibition-boards/panorama-v6/Daijin-Panorama.pdf) | [FIG 源文件](exhibition-boards/panorama-v6/Daijin-Dark-Light.fig) · [双版导入包](exhibition-boards/panorama-v6/Figma-Import.zip) |
 | 锦心版 | [三张高清展板与图表数据](exhibition-boards/panorama-v5/) · [PDF](exhibition-boards/panorama-v5/Daijin-Panorama.pdf) | [分层导入包](exhibition-boards/panorama-v5/Figma-Import.zip) · [矢量纹样](exhibition-boards/panorama-v5/motifpack/) |
 | 纹序版 | [三张高清展板与图表数据](exhibition-boards/panorama-v4/) · [PDF](exhibition-boards/panorama-v4/Daijin-Panorama.pdf) | [分层导入包](exhibition-boards/panorama-v4/Figma-Import.zip) |
 | 织影版 | [三张高清展板与图表数据](exhibition-boards/panorama-v3/) · [PDF](exhibition-boards/panorama-v3/Daijin-Panorama.pdf) | [原生 FIG](exhibition-boards/panorama-v3/Daijin-Zhiying.fig) · [分层导入包](exhibition-boards/panorama-v3/Figma-Import.zip) |
