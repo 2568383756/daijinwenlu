@@ -1,5 +1,7 @@
 # 傣锦织谱 · 成锦、识纹与用锦
 
+[花本版三联展板、寓意与出处](panorama-v7/)　[三页打印稿](panorama-v7/Daijin-Panorama.pdf)　[分层画板](panorama-v7/Figma-Import.zip)　[纹样提炼图](panorama-v7/motif-study.png)
+
 [素锦版三联展板与深浅对照](panorama-v6/)　[浅色打印稿](panorama-v6/Daijin-Panorama.pdf)　[原生工程](panorama-v6/Daijin-Dark-Light.fig)　[双版分层导入包](panorama-v6/Figma-Import.zip)
 
 [锦心版三联展板与图表数据](panorama-v5/)　[三页打印稿](panorama-v5/Daijin-Panorama.pdf)　[Figma 分层导入包](panorama-v5/Figma-Import.zip)　[四款矢量纹样](panorama-v5/motifpack/)
