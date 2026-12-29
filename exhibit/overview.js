@@ -3,7 +3,6 @@ import { patterns, palette } from './assets/archive/records.js';
 const categories=['几何','植物','动物','建筑','文字'];
 const groups=categories.map(name=>patterns.filter(p=>p.category===name));
 const all=groups.flat();
-const colors={red:'红',orange_gold:'橙金',yellow_green:'黄绿',teal:'青',blue:'蓝',purple:'紫',magenta:'品红',no_stable_color:'未归类'};
 const featured=['GEO-055','BOT-004','ANI-016','ARC-003','TXT-002'];
 const n=all.length;
 const turn=Math.PI*2;
@@ -45,22 +44,31 @@ function ring(){
 export function renderHome(root){
   root.innerHTML=`<article class="atlas-home">
     <section class="atlas-intro">
-      <div class="atlas-heading"><h1>傣锦织谱</h1><p class="en-title">Dai Brocade Atlas</p><p class="subtitle">从织造结构到社会生活</p></div>
-      <div class="atlas-index"><div class="atlas-count"><strong>130</strong><span>幅纹样<br>五类题材</span></div>
-      ${groups.map((group,i)=>`<button class="atlas-topic" data-topic="${i}" aria-pressed="false"><span>${categories[i]}</span><i><b style="width:${group.length/groups[0].length*100}%"></b></i><strong>${group.length}</strong><small>${format(group.length/n)}</small></button>`).join('')}</div>
+      <div class="atlas-heading">
+        <h1>傣锦织谱</h1>
+        <p class="en-title" lang="en">Dai Brocade Atlas</p>
+        <p class="subtitle">从织造结构到社会生活</p>
+      </div>
+      <div class="atlas-index">
+        <p>130 幅纹样，分属五类题材</p>
+        <div class="atlas-categories" role="group" aria-label="切换代表纹样">
+          ${categories.map((name,i)=>`<button data-topic="${i}" aria-pressed="false">${name}</button>`).join('')}
+        </div>
+      </div>
+      <a class="atlas-start" href="#place">从寻锦开始 <span aria-hidden="true">↓</span></a>
     </section>
     <figure class="atlas-wheel-wrap"><div class="wheel-square">
       ${ring()}
       <a class="wheel-picture" href="#pattern" aria-label="打开当前纹样原图"><img alt=""><span>查看原图 ↗</span></a>
-    </div><figcaption><span class="key-fiber"></span>线长 · 彩色像素占比　<span class="key-tip"></span>线端 · 主色</figcaption></figure>
-    <section class="atlas-focus" aria-label="当前纹样">
-      <div class="focus-meta"><small class="focus-id"></small><div class="focus-pager"><button data-move="-1" aria-label="上一幅纹样">←</button><button data-move="1" aria-label="下一幅纹样">→</button></div></div>
-      <h2 class="focus-title"></h2>
-      <div class="focus-shares"><p>彩色像素中的色系构成</p><div class="focus-strip"></div><div class="focus-palette"></div></div>
-      <dl class="focus-stats"><div><dt>彩色像素占比</dt><dd></dd></div><div><dt>主色系</dt><dd></dd></div></dl>
-      <a class="category-link"></a>
-    </section>
-    <nav class="atlas-links" aria-label="专题"><a href="#place">地域图谱 ↗</a><a href="#craft">织造实测 ↗</a><a href="#pattern">配色关系 ↗</a></nav>
+    </div>
+    <figcaption>
+      <div class="focus-meta">
+        <button data-move="-1" aria-label="上一幅纹样">←</button>
+        <a class="focus-id"></a>
+        <button data-move="1" aria-label="下一幅纹样">→</button>
+      </div>
+      <p><span class="key-fiber"></span>线长 · 彩色像素占比　<span class="key-tip"></span>线端 · 主色</p>
+    </figcaption></figure>
     <p class="lettering-label" aria-live="polite" data-live></p></article>`;
   const box=root.querySelector('.atlas-home');
   const find=s=>box.querySelector(s);
@@ -79,18 +87,12 @@ export function renderHome(root){
     box.querySelector('[data-thread="'+index+'"]').classList.add('is-active');
     box.querySelectorAll('[data-sector]').forEach((el,i)=>el.classList.toggle('is-active',i===groupIndex));
     box.querySelectorAll('[data-topic]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===groupIndex)));
-    find('.focus-id').textContent=p.id;
-    find('.focus-title').textContent=p.category+'纹样';
-    img.src=motifPath+p.id+'.webp'; img.alt=p.category+'纹样 '+p.id;
-    find('.wheel-picture').href='#pattern?id='+p.id;
-    const shares=Object.entries(p.colorShares).filter(([,v])=>v>.0005).sort((a,b)=>b[1]-a[1]);
-    find('.focus-strip').innerHTML=shares.map(([key,value])=>`<i style="flex:${value};background:${palette[key]}" title="${colors[key]} ${format(value)}"></i>`).join('');
-    find('.focus-palette').textContent=shares.length?shares.slice(0,2).map(([k,v])=>colors[k]+' '+format(v)).join('　'):'以中性色为主';
-    const [pct,dominant]=box.querySelectorAll('dd');
-    pct.textContent=format(p.chromaticPixelRatio);
-    dominant.textContent=colors[p.dominant];
-    find('.category-link').textContent='查看'+groups[groupIndex].length+'幅'+p.category+'纹样 ↗';
-    find('.category-link').href='#pattern?category='+encodeURIComponent(p.category);
+    const detail='#pattern?id='+p.id;
+    img.src=motifPath+p.id+'.webp';
+    img.alt=p.category+'纹样 '+p.id;
+    find('.wheel-picture').href=detail;
+    find('.focus-id').href=detail;
+    find('.focus-id').textContent=p.category+'纹样　'+p.id+' ↗';
     preview=index;
   }
   box.querySelectorAll('[data-topic]').forEach((el,i)=>el.onclick=()=>show(all.findIndex(p=>p.id==='DJ-'+featured[i]),true));

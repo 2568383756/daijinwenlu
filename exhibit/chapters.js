@@ -1,21 +1,26 @@
-// Key, navigation label, woven monogram, chapter title, English, main view.
+// Only the main sequence participates in vertical navigation.
 export const chapters=[
-  ['home','总览','录','展陈总览','Atlas','纹样总览'],
-  ['place','地域','域','地域案例','Distribution','分布地图'],
-  ['history','沿革','史','织造沿革','History','历史双轨'],
-  ['craft','工艺','艺','织造工艺','Craft','工艺流程'],
-  ['tool-5','织机','机','织机与经纬','Loom','织机演示'],
-  ['pattern','纹样','纹','纹样与配色','Patterns','配色弦图'],
-  ['uses','用途','用','织锦用途','Uses','制品与用途'],
-  ['collection','馆藏','藏','馆藏织物','Collections','馆藏对照'],
-  ['origin','传习','源','保护与传习','Transmission','传习纪事'],
-  ['people','人物','承','人物与传习','People','传习关系'],
-  ['about','关于','序','关于织谱','About','资料与制作']
+  ['home','首页','录','展陈总览','Atlas'],
+  ['place','寻锦','域','寻锦 · 地域与沿革','Origins'],
+  ['craft','成锦','艺','成锦 · 织造工艺','Weaving'],
+  ['pattern','识纹','纹','识纹 · 纹样与色彩','Patterns'],
+  ['uses','用锦','用','用锦 · 器物与生活','Uses'],
+  ['people','传锦','承','传锦 · 人物与传习','Transmission'],
+  ['about','关于','序','关于织谱','About']
 ];
-export const chapterAt=key=>chapters.find(c=>c[0]===key);
+const sections={
+  home:[['home','纹样总览']],
+  place:[['place','地域地图'],['history','历史沿革']],
+  craft:[['craft','织造流程'],['03','工具与材料'],['tool-5','织机演示']],
+  pattern:[['pattern','配色弦图'],['index','纹样档案'],['11','题材与主色']],
+  uses:[['uses','制品用途'],['collection','馆藏对照']],
+  people:[['people','人物关系'],['origin','传习纪事']],
+  about:[['about','资料与制作']]
+};
+export const chapterAt=key=>chapters.find(([id])=>sections[id].some(([view])=>view===key));
 
 // Retain the original plate ids for citations, but each now belongs to its chapter.
-const charts=[
+export const charts=[
   ['home','题材构成','纹样题材构成'],['tool-5','经纬结构','经纬组织结构'],
   ['craft','工具与材料','织造工具与材料'],['craft','工序简图','傣锦织造工序'],
   ['origin','时间轴','保护与传习时间轴'],['pattern','色系共现','色系共现关系'],
@@ -29,25 +34,36 @@ const charts=[
 });
 export const chartFor=id=>charts.find(c=>c.id===id);
 
-function views(page){
-  const list=[{label:chapterAt(page)[5],href:'#'+page}];
-  if(page==='pattern')list.push({label:'图像索引',href:'#pattern?index=1'});
-  return [...list,...charts.filter(c=>c.page===page)];
+// Keep full-size source plates reachable without making them extra navigation stops.
+export function views(page,options={}){
+  const [parent]=chapterAt(page);
+  return sections[parent].map(([id,label])=>{
+    const chart=chartFor(id);
+    if(chart&&parent!=='pattern')return chart;
+    const params=new URLSearchParams();
+    if(id==='index')params.set('index','1');
+    if(chart)params.set('chart',id);
+    if(id==='pattern'&&options.category)params.set('chord','1');
+    if(parent==='pattern'){
+      if(options.pair)params.set('pair',options.pair);
+      if(options.category)params.set('category',options.category);
+    }
+    const key=parent==='pattern'?'pattern':id;
+    return {id,label,href:'#'+key+(params.size?'?'+params:'')};
+  });
 }
 const locationFor=idx=>idx<0?'#/':'#'+chapters[idx][0];
 export function mountRail(rail,page,chart,options){
-  const index=chapters.indexOf(chapterAt(page));
-  const links=views(page);
-  const selected=chart?links.indexOf(chart):page==='pattern'&&(options.index||options.category||options.id)?1:0;
-  const next=index+1===chapters.length?0:index+1;
-  const last=index===0?'封面':chapters[index-1][1];
+  const links=views(page,options);
+  const browsing=page==='pattern'&&(options.index||options.id||(options.category&&!options.chord));
+  const activeId=chart?.id||(browsing?'index':page);
+  if(chart&&!links.some(link=>link.id===chart.id))links.push(chart);
+  const selected=links.findIndex(link=>link.id===activeId);
   rail.innerHTML=`
-    <a href="${locationFor(index-1)}" class="chapter-prev" aria-label="上一章，${last}"><i>↑</i><span>${last}</span></a>
     <nav class="chapter-views" aria-label="${chapterAt(page)[3]} · 章内视图">
-    ${links.length===1?`<span class="position-label">${String(index+1).padStart(2,'0')}　/　${chapters.length}</span>`:links.map(({label,href},j)=>
+    ${links.length===1?`<span class="position-label">${chapterAt(page)[3]}</span>`:links.map(({label,href},j)=>
       `<a href="${href}" ${j===selected?'aria-current="page"':''} ${j===(selected+1)%links.length?'data-next-view':''} ${j===(selected-1+links.length)%links.length?'data-previous-view':''}>${label}</a>`).join('')}
-    </nav>
-    <a href="${locationFor(next)}" class="chapter-next" aria-label="下一章，${chapters[next][1]}"><span>${chapters[next][1]}</span><i>↓</i></a>`;
+    </nav>`;
   const nav=rail.querySelector('nav');
   const active=nav.querySelector('[aria-current]');
   if(active)nav.scrollLeft=active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2;

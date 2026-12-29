@@ -255,6 +255,10 @@ export function renderOrigin(root, target={}) {
     const i=visible.indexOf(events[current]);
     choose(events.indexOf(visible[(i+step+visible.length)%visible.length]));
   });
+  if(target.node){
+    const back=document.querySelector('.chapter-views a[href="#people"]');
+    if(back)back.href='#people?node='+encodeURIComponent(target.node);
+  }
   const match=events.findIndex(e=>e.date===target.date);
   choose(match===-1 ? events.findIndex(e=>e.date==='2013-03-11') : match);
 }

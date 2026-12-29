@@ -42,7 +42,7 @@ function host(organizer,event,source,label,summary){
 const stateCenter='org-xishuangbanna-cultural-center';
 export const links = [
   ...baseLinks,
-  ...['person-yejuan','person-yuwan','person-yudun'].map(id=>instruction(id,'event-menghan','T01','2012 年景洪前两期织锦培训。')),
+  ...['person-yula','person-yejuan','person-yuwan','person-yudun'].map(id=>instruction(id,'event-menghan','T01','2012 年景洪前两期织锦培训。')),
   host(stateCenter,'event-menghan','T01','主办','在勐罕、勐养两镇组织教学。'),
   ...['person-yuanjian','person-esui','person-yuwen'].map(id=>instruction(id,'event-dadugang','T02','第三期培训的七道工序示范。')),
   host(stateCenter,'event-dadugang','T02','主办','举办第三期织锦培训。'),

@@ -1,3 +1,4 @@
+import { toolsArt } from './assets/archive/boards/tools.js';
 // Rows and stage references follow the course archive's tool and material plate.
 const implementsList=[
   ['纺线工具',[1],'转动纺轮，把松散的棉纤维捻成纱线。'],
@@ -38,6 +39,12 @@ function point(i,content,rect,tools,interactive){
   return `<g class="paper-object">${content}<rect ${attrs} x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`;
 }
 
+function toolIcon(i,x,y,size){
+  return `<g class="printed" transform="translate(${x} ${y}) scale(${size/110})">
+    <circle r="48" fill="#f7eddd" stroke="#100e0b" stroke-width="2"/>
+    <circle r="50" fill="none" stroke="#c4a17d" stroke-width="1"/>
+    <g transform="translate(-44 -44) scale(.88)">${toolsArt[i]}</g></g>`;
+}
 function gallery(portrait,interactive){
   // On wide displays the two arcs keep the tags adjacent to their own
   // drawings. On narrow ones they straighten into two independent warp lines.
@@ -52,14 +59,14 @@ function gallery(portrait,interactive){
     const accent=i<5?red:white;
     if(portrait){
       const x=i<5?8:205, y=i<5?84+100*i:91+(i-5)*128;
-      return point(i,knot(x,y,accent,4.6)+swatch(i,x+52,y,86)+
+      return point(i,knot(x,y,accent,4.6)+toolIcon(i,x+52,y,86)+
         label(x+99,y-2,name,15.2,white,600,'start')+label(x+99,y+20,nums,12.8,grey,500,'start'),
         [x-7,y-44,186,88],true,interactive);
     }
     const x=xs[i], k=(x-5)/1190;
     const y=Math.round(i<5?252-472*k*(1-k):446-400*k*(1-k));
     const size=i<5?130:117;
-    return point(i,swatch(i,x,y-size/2-10,size)+knot(x,y,accent)+label(x,y+36,name,22)+label(x,y+62,nums,18,grey,500),
+    return point(i,toolIcon(i,x,y-size/2-10,size)+knot(x,y,accent)+label(x,y+36,name,22)+label(x,y+62,nums,18,grey,500),
       [x-83,y-size-11,166,size+80],true,interactive);
   }).join('');
 }

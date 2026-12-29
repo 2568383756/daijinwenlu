@@ -193,7 +193,7 @@ export function renderCraft(root, options={}) {
     `<div class="craft-route" role="group" aria-label="傣锦织造顺序">
       <svg aria-hidden="true" class="craft-thread"></svg>
       ${story}
-      <a class="craft-step craft-end" href="#uses" style="--i:5">${sprite(5)}<i class="craft-knot"></i><span class="step-label">织锦用途　↗</span></a>
+      <a class="craft-step craft-end" href="#tool-5" style="--i:5">${sprite(5)}<i class="craft-knot"></i><span class="step-label">织机演示　↗</span></a>
     </div>
     <div class="craft-guide">
       <div class="craft-focus" aria-live="polite"><h2 class="pixel"></h2><p></p></div>

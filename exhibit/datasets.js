@@ -2,7 +2,7 @@ import { patterns } from './assets/archive/records.js';
 import { nodes, links, sources } from './assets/archive/transmission.js';
 import { places, events } from './assets/region/records.js';
 import { readings, reference } from './assets/craft/readings.js';
-import { objects } from './collection.js';
+import { objects } from './collection.js?v=cutout';
 
 const names={red:'红',orange_gold:'橙金',yellow_green:'黄绿',teal:'青',blue:'蓝',purple:'紫',magenta:'品红',no_stable_color:'未归类'};
 const colors=Object.keys(patterns[0].colorShares);
@@ -23,7 +23,7 @@ export function downloads(root){
     ['织物实测',['地点','纹样','用途','幅宽(cm)','总经(根)','经密(根/10 cm)','纬密(根/10 cm)','文献','出处'],
      readings.map(r=>[r.place,r.design,r.purpose,r.width,r.ends,r.warp,r.weft,'龙博等《云南傣族织锦技艺的调查》表1，《丝绸》2011年第12期',reference])],
     ['馆藏织物',['名称','地区','材质','长(cm)','宽(cm)','收藏单位','馆藏档案'],
-     objects.map(o=>[o.name,o.location,o.material,o.length,o.width,'云南民族博物馆','https://www.ynnmuseum.cn/collection-6/show-'+o.code+'.html'])]
+     objects.map(o=>[o.name,o.location,o.material,o.length,o.width,o.museum,o.museumUrl])]
   ];
   const csvCell=value=>'"'+String(value).replaceAll('"','""')+'"';
   datasets.forEach(([title,columns,rows])=>{
@@ -35,4 +35,11 @@ export function downloads(root){
     a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csv);
     root.append(a);
   });
+  for (const [file,title] of [['archive-order','A1 展板图序'],['color-counts','七色共现']]) {
+    const a=document.createElement('a');
+    a.textContent=title+'  ↓';
+    a.href=new URL('./assets/archive/boards/'+file+'.csv',import.meta.url).href;
+    a.download='傣锦织谱_'+title+'.csv';
+    root.append(a);
+  }
 }

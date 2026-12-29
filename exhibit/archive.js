@@ -1,5 +1,9 @@
+import { views } from './chapters.js';
+import { events } from './assets/region/records.js';
 import { nodes, links, sources } from './assets/archive/transmission.js';
 import { patterns, palette } from './assets/archive/records.js';
+import { board } from './assets/archive/boards/index.js';
+const boardPatterns = [...patterns].sort((a,b)=>board[a.id].order-board[b.id].order);
 
 const archiveRoot = new URL('./assets/archive/', import.meta.url);
 const imagePath = (id, thumb = false) =>
@@ -28,12 +32,18 @@ const stageTitle=(en,title)=>`<header class="ar-stage-title">
 
 function colorChord() {
   const colors=Object.keys(palette);
-  const gap=.06;
-  const units=(2*Math.PI-gap*colors.length)/pairs.reduce((sum,p)=>sum+2*p.count,0);
+  const gap=.054, seam=.014;
+  const dye={red:'#e35c51',orange_gold:'#dfa052',yellow_green:'#afb353',teal:'#39ae9d',blue:'#579bd2',purple:'#a080ce',magenta:'#d25e91'};
+  const shade=(color,mix)=>'#'+dye[color].slice(1).match(/../g).map(h=>{
+    const v=parseInt(h,16);
+    return Math.round(v+(mix>0?255-v:v)*mix).toString(16).padStart(2,'0');
+  }).join('');
+  const units=(2*Math.PI-gap*colors.length-seam*(pairs.length*2-colors.length))/pairs.reduce((sum,p)=>sum+2*p.count,0);
   const slots=new Map(),rings=[],defs=[];
   const point=(r,angle)=>[284+r*Math.cos(angle),284+r*Math.sin(angle)].map(n=>n.toFixed(2));
   const pos=(r,angle)=>point(r,angle).join(' ');
-  const thread=(a,b)=>`M${pos(198,a)} Q284 284 ${pos(198,b)}`;
+  const bend=(a,b)=>`C${pos(91,a)} ${pos(91,b)} ${pos(198,b)}`;
+  const thread=(a,b)=>`M${pos(198,a)} ${bend(a,b)}`;
   let cursor=-Math.PI*.52;
   for (const [index,color] of colors.entries()){
     const start=cursor;
@@ -41,6 +51,7 @@ function colorChord() {
     const distance=p=>(colors.indexOf(p.a===color?p.b:p.a)-index+colors.length)%colors.length;
     connected.sort((p,q)=>distance(q)-distance(p));
     for(const pair of connected){
+      if(pair!==connected[0])cursor+=seam;
       const end=cursor+units*pair.count;
       slots.set(pair.key+color,[cursor,end]);cursor=end;
     }
@@ -49,8 +60,8 @@ function colorChord() {
     const [x,y]=point(250,mid);
     rings.push(`<g class="ar-band" data-band="${color}" tabindex="0" role="button" aria-label="${colorNames[color]}色系，${amount} 幅" aria-pressed="false">
       <path d="M${pos(218,start)}A218 218 0 0 1 ${pos(218,cursor)}" stroke="transparent" stroke-width="35" fill="none"/>
-      <path class="ar-band-arc" d="M${pos(212,start)}A212 212 0 0 1 ${pos(212,cursor)}" stroke="${palette[color]}" stroke-width="10" fill="none"/>
-      <path d="M${pos(222,start)}A222 222 0 0 1 ${pos(222,cursor)}" stroke="${palette[color]}" stroke-width="2" stroke-dasharray="1 4" fill="none"/>
+      <path class="ar-band-arc" d="M${pos(212,start)}A212 212 0 0 1 ${pos(212,cursor)}" stroke="${dye[color]}" stroke-width="9" fill="none"/>
+      <path d="M${pos(222,start)}A222 222 0 0 1 ${pos(222,cursor)}" stroke="${dye[color]}" stroke-width="4" stroke-dasharray="0.7 2.7" fill="none"/>
       <text x="${x}" y="${y}" text-anchor="middle">${colorNames[color]}<tspan x="${x}" dy="15" class="ar-amount">${amount}</tspan></text></g>`);
     cursor+=gap;
   }
@@ -58,8 +69,13 @@ function colorChord() {
     const [a,b]=slots.get(pair.key+pair.a),[c,d]=slots.get(pair.key+pair.b);
     const [x1,y1]=point(198,(a+b)/2),[x2,y2]=point(198,(c+d)/2);
     defs.push(`<linearGradient id="arc-pair-${i}" gradientUnits="userSpaceOnUse" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}">
-     <stop stop-color="${palette[pair.a]}"/><stop offset="1" stop-color="${palette[pair.b]}"/></linearGradient>`);
-    const path=`M${pos(198,a)}A198 198 0 0 1 ${pos(198,b)}Q284 284 ${pos(198,c)}A198 198 0 0 1 ${pos(198,d)}Q284 284 ${pos(198,a)}Z`;
+     <stop stop-color="${shade(pair.a,-.1)}"/>
+     <stop offset=".17" stop-color="${shade(pair.a,.23)}"/>
+     <stop offset=".36" stop-color="${dye[pair.a]}"/>
+     <stop offset=".64" stop-color="${dye[pair.b]}"/>
+     <stop offset=".83" stop-color="${shade(pair.b,.23)}"/>
+     <stop offset="1" stop-color="${shade(pair.b,-.1)}"/></linearGradient>`);
+    const path=`M${pos(198,a)}A198 198 0 0 1 ${pos(198,b)}${bend(b,c)}A198 198 0 0 1 ${pos(198,d)}${bend(d,a)}Z`;
     const threads=Array.from({length:pair.count},(_,j)=>{
       const t=(j+.5)/pair.count;
       return thread(a+(b-a)*t,d+(c-d)*t);
@@ -67,6 +83,7 @@ function colorChord() {
     return `<g class="ar-ribbon" tabindex="0" role="button" data-ribbon="${pair.key}" aria-label="${pairLabel(pair)}，${pair.count} 幅" aria-pressed="false">
       <title>${pairLabel(pair)} · ${pair.count} 幅</title>
       <path class="ar-silk" d="${path}" fill="url(#arc-pair-${i})"/>
+      <path class="ar-selvedge" d="M${pos(198,b)}${bend(b,c)}M${pos(198,d)}${bend(d,a)}" stroke="url(#arc-pair-${i})" fill="none"/>
       <path class="ar-picks" d="${threads}" stroke="url(#arc-pair-${i})" fill="none"/>
     </g>`;
   });
@@ -78,8 +95,8 @@ function colorChord() {
 const pairLabel=p=>colorNames[p.a]+(p.b?' × '+colorNames[p.b]:'色系');
 const matching=(p,record)=>record.present.includes(p.a)&&(!p.b||record.present.includes(p.b));
 
-function paintPair(stage,pair){
-  const candidates=patterns.filter(p=>matching(pair,p)).sort((a,b)=>{
+function paintPair(stage,pair,category){
+  const candidates=patterns.filter(p=>(!category||category===p.category)&&matching(pair,p)).sort((a,b)=>{
     const coverage=p=>Math.min(p.colorShares[pair.a],p.colorShares[pair.b]??1)*p.chromaticPixelRatio;
     return coverage(b)-coverage(a);
   });
@@ -87,7 +104,7 @@ function paintPair(stage,pair){
   stage.querySelector('[data-chord-read]').innerHTML=`
     <p class="ar-en">${pair.b?'配色共现':'色系分布'}</p>
     <h2>${swatch(pair.a)}${colorNames[pair.a]}${pair.b?` <small>×</small> ${swatch(pair.b)}${colorNames[pair.b]}`:'色系'}</h2>
-    <div class="ar-pair-metric"><strong>${pair.count}</strong><span>幅<small>占全部档案 ${round(100*pair.count/patterns.length)}%</small></span></div>`;
+    <div class="ar-pair-metric"><strong>${candidates.length}</strong><span>幅<small>${category ? category+"类 · " : ""}占全部档案 ${round(100*candidates.length/patterns.length)}%</small></span></div>`;
   stage.querySelector('.ar-stage-images').innerHTML=selected.map((p,i)=>`
     <button class="ar-matched" type="button" data-pattern="${p.id}" aria-label="打开${p.id}，${p.category}纹样">
       <img src="${imagePath(p.id,i>0)}" alt="${p.category}纹样 ${p.id}">
@@ -95,13 +112,16 @@ function paintPair(stage,pair){
 }
 
 function openPattern(section, record, opener) {
+  const item = board[record.id];
+  const vector = new URL('boards/'+record.id+'.svg', archiveRoot).href;
   const dialog = section.querySelector('dialog');
   const measurements = Object.entries(record.colorShares).filter(([, share]) => share > 0.0005)
     .sort((a, b) => b[1] - a[1]);
   dialog.innerHTML = `<div class="ar-dialog-box"><header><span class="ar-en">${record.id}</span>
     <button type="button" data-close aria-label="关闭纹样档案">关闭 ×</button></header>
     <div class="ar-detail"><figure><img src="${imagePath(record.id)}" alt="${record.category}类纹样 ${record.id} 原始档案图"></figure>
-    <div class="ar-detail-text"><p class="ar-en">PATTERN RECORD</p><h2 class="pixel">${record.category}纹样</h2>
+    <div class="ar-detail-text"><p class="ar-note">A1 展板 · 第 ${item.order} 幅 · 第 ${item.row} 行，第 ${item.col} 列</p><h2 class="pixel">${item.name || record.category+'纹样'}</h2>
+    ${item.name ? `<div class="ar-vector"><img src="${vector}" alt="${item.name}提炼图"><div>${item.shape}<br><a class="ar-inline-link" href="${vector}" download>下载提炼图 SVG ↓</a></div></div>` : ''}
     <dl class="ar-metrics"><div><dt>主色系</dt><dd>${swatch(record.dominant)}${colorNames[record.dominant]}</dd></div>
     <div><dt>彩色像素占比</dt><dd>${round(record.chromaticPixelRatio * 100)}%</dd></div>
     <div><dt>平均明度 L*</dt><dd>${round(record.meanLightness)}</dd></div></dl>
@@ -121,19 +141,20 @@ export function renderPattern(root, filter = {}) {
   const target=patterns.find(p=>p.id===filter.id);
   let category=target?.category || (categories.includes(filter.category)?filter.category:'');
   let selectedPair=[...pairs,...bands].find(p=>p.key===filter.pair)?.key || '', page=0;
-  if(target)page=Math.floor(patterns.filter(p=>p.category===category).indexOf(target)/batchSize);
+  if(target)selectedPair='';
+  if(target)page=Math.floor(boardPatterns.filter(p=>p.category===category).indexOf(target)/batchSize);
   root.innerHTML = `<article class="ar-page ar-pattern">
     <section class="ar-stage ar-pattern-stage" aria-label="配色共现展台">
     ${stageTitle('PATTERN ARCHIVE', '纹样档案与配色')}
     <div class="ar-chord-wrap">${colorChord()}</div>
     <div class="ar-stage-stat">
       <div class="ar-stat-totals"><span>纹样 <b>${patterns.length}</b></span><span>色系 <b>${bands.length}</b></span></div>
-      <p class="ar-short-note">同一幅纹样中，两色各占彩色像素的 5% 及以上，计一次共现。弦带越宽，共现的纹样越多。</p>
+      <p class="ar-short-note">两色各占一幅纹样彩色像素的 5% 及以上，记为一次共现。弦带越宽，共现的纹样越多。</p>
       <div class="ar-pair-rank"><div class="ar-ranking-heading"><span>常见色对</span><span>幅</span></div>
         ${pairs.slice(0,5).map(p=>`<button type="button" data-fast-pair="${p.key}">${swatch(p.a)}${swatch(p.b)}<span>${pairLabel(p)}</span><b>${p.count}</b></button>`).join('')}
       </div>
     </div>
-    <p class="ar-ring-guide">环外数字为各色系的纹样数　点选色环或弦带查看纹样</p>
+    <p class="ar-ring-guide">环外数字为纹样数　·　点选色环或弦带查看样本</p>
     <div class="ar-chord-read">
       <div aria-live="polite" data-chord-read></div>
       <div class="ar-stage-images"></div>
@@ -144,35 +165,38 @@ export function renderPattern(root, filter = {}) {
     </div>
     </section>
     <div class="ar-catalogue">
-    <section class="ar-samples" aria-label="代表纹样">
-    ${['DJ-GEO-024', 'DJ-BOT-007', 'DJ-ANI-025'].map(id => {
-      const item = patterns.find(p => p.id === id);
-      return `<button class="ar-specimen" type="button" data-pattern="${id}">
-        <div class="ar-specimen-image"><img src="${imagePath(id)}" alt="${item.category}类纹样"></div>
-        <span class="ar-caption"><b>${item.category}</b><span>${id} ↗</span></span></button>`;
-    }).join('')}</section>
-    <div class="ar-explore"><section class="ar-color-panel"><h2 class="pixel">配色共现</h2>
-    <p class="ar-note">在同一幅织锦里，两种色系各占有效彩色像素的 5% 及以上。</p>
-    <div class="ar-pairs">${pairs.slice(0, 3).map(p => `<button type="button" data-pair="${p.key}" aria-pressed="false">${swatch(p.a)}${swatch(p.b)}
-      <span>${colorNames[p.a]} × ${colorNames[p.b]}</span><strong>${p.count}<small> 幅</small></strong></button>`).join('')}</div>
-    <label class="ar-all-pairs">配色筛选 <select data-pair-select><option value="">所有配色</option>${[...bands,...pairs].map(p => `<option value="${p.key}">${pairLabel(p)} · ${p.count} 幅</option>`).join('')}</select></label>
-    <p class="ar-note ar-main-color">按主色统计，红色 57 幅，蓝色 32 幅。<br>测量方法　HSV-v1</p>
+    <div class="ar-explore">
+    <section class="ar-color-panel">
+      <h2>题材分布</h2>
+      <div class="ar-filters" role="group" aria-label="选择题材">
+        ${['', ...categories].map(c => `<button type="button" data-category="${c}"><span>${c || '全部'}</span><i></i><small></small></button>`).join('')}
+      </div>
+      <label class="ar-all-pairs">配色筛选 <select data-pair-select><option value="">所有配色</option>${[...bands,...pairs].map(p => `<option value="${p.key}">${pairLabel(p)} · ${p.count} 幅</option>`).join('')}</select></label>
+      <p class="ar-note ar-main-color">色系占有效彩色像素至少 5% 时计入。</p>
     </section>
-    <section class="ar-index" aria-label="按题材和配色浏览"><div class="ar-title-row"><h2 class="pixel">图像索引</h2><span class="ar-en">INDEX</span></div>
-    <div class="ar-filters" role="group" aria-label="选择题材">
-    ${['', ...categories].map(c => `<button type="button" data-category="${c}" aria-pressed="${c === ''}">${c || '全部'} <small>${c ? countWhere(patterns, p => p.category === c) : patterns.length}</small></button>`).join('')}</div>
+    <section class="ar-index" aria-label="按题材和配色浏览">
+    <div class="ar-title-row"><h2>纹样档案</h2><small>按 A1 展板顺序排列</small></div>
     <div class="ar-result-meta"><span aria-live="polite" data-results></span><button type="button" data-reset>清空筛选</button></div>
     <div class="ar-grid" data-grid></div><nav class="ar-pages" aria-label="纹样翻页" data-pages></nav></section></div>
     </div><dialog class="ar-dialog" aria-label="纹样档案详情"></dialog></article>`;
   const section = root.querySelector('.ar-pattern');
-  const browsing=!!(filter.index||category||target);
+  const browsing=!!(filter.index||(category&&!filter.chord)||target);
   section.querySelector('.ar-pattern-stage').hidden=browsing;
   section.querySelector('.ar-catalogue').hidden=!browsing;
   function refresh() {
     const pair = [...pairs,...bands].find(p => p.key === selectedPair);
-    const subset = patterns.filter(p => (!category || p.category === category) && (!pair || matching(pair,p)));
+    const matches = pair ? boardPatterns.filter(p=>matching(pair,p)) : boardPatterns;
+    const subset = category ? matches.filter(p=>p.category===category) : matches;
     const leader = pair || pairs[0];
-    paintPair(section,leader);
+    paintPair(section,leader,category);
+    const links=views('pattern',{category,pair:selectedPair});
+    document.querySelectorAll('.chapter-views a').forEach((link,i)=>{
+      if(links[i])link.href=links[i].href;
+    });
+    const activeLink=links[browsing?1:0];
+    if(!target||section.querySelector('[data-results]').textContent){
+      history.replaceState(history.state,'',activeLink.href);
+    }
     section.querySelector('[data-chord-clear]').hidden = !pair&&!category;
     section.querySelector('[data-visit-index]').textContent = pair||category ? `匹配档案 · ${subset.length} ↗` : '浏览全部纹样 ↗';
     section.querySelectorAll('[data-band]').forEach(el=>{
@@ -199,8 +223,13 @@ export function renderPattern(root, filter = {}) {
     });
     const totalPages = Math.ceil(subset.length / batchSize);
     const first = page * batchSize;
-    section.querySelectorAll('[data-category]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === category)));
-    section.querySelectorAll('[data-pair]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pair === selectedPair)));
+    section.querySelectorAll('[data-category]').forEach(button=>{
+      const name=button.dataset.category;
+      const count=name ? countWhere(matches,p=>p.category===name) : matches.length;
+      button.setAttribute('aria-pressed', String(name===category));
+      button.querySelector('small').textContent=count;
+      button.style.setProperty('--share', (100*count/(matches.length||1))+'%');
+    });
     section.querySelector('[data-pair-select]').value = selectedPair;
     section.querySelector('[data-reset]').hidden = !category && !pair;
     section.querySelector('[data-results]').textContent = [category || '全部题材', pair && pairLabel(pair), `${subset.length} 幅`].filter(Boolean).join(' / ');
@@ -213,7 +242,7 @@ export function renderPattern(root, filter = {}) {
   section.querySelector('[data-pair-select]').onchange = e => { selectedPair = e.target.value; page = 0; refresh(); };
   function selectRibbon(el) {
     const key=el.dataset.ribbon||el.dataset.fastPair||el.dataset.band;
-    category='';selectedPair=selectedPair===key?'':key;
+    selectedPair=selectedPair===key?'':key;
     page = 0; refresh();
   }
   section.addEventListener('keydown', e => {
@@ -248,7 +277,7 @@ export function renderPattern(root, filter = {}) {
     page = 0; refresh();
   });
   refresh();
-  if(category)requestAnimationFrame(()=>{
+  if(target)requestAnimationFrame(()=>{
     if(!section.isConnected)return;
     section.querySelector('.ar-index').scrollIntoView({block:'start'});
     if(target){
@@ -258,68 +287,57 @@ export function renderPattern(root, filter = {}) {
   });
 }
 
-const relationStyles = {
-  kinship:['亲属',''], learning:['家庭学艺','6 3'], apprenticeship:['师徒','1 3'],
-  co_organizing:['组织教学','8 3 2 3'], workshop_teaching:['授课','']
+const eventDates={
+  'event-menghan':'2012-02-15',
+  'event-dadugang':'2012-03-06',
+  'event-manhong-training-2013':'2013-03-11',
+  'event-palian':'2019-11',
+  'person-yuershuai':'2018-05-08',
+  'person-yejuan':'2009-05-26'
 };
 const typeNames = {person:'传习人物', organization:'组织方', training_event:'培训记录'};
-const orbit = [
-  'person-yuwan','person-yudun','person-yula','person-yejuan','person-baixingxiu',
-  'person-mime-mother','person-mime','person-mixiangzai','person-yuzhuang',
-  'person-yuershuai','person-yuanjian','person-esui','person-yuwen'
-];
 const workshops = ['event-menghan','event-dadugang','event-manhong-training-2013','event-palian'];
-const interior = {
-  'event-menghan':[412,197,'勐罕 · 勐养'],
-  'event-dadugang':[207,197,'大渡岗'],
-  'event-manhong-training-2013':[159,362,'曼洪村'],
-  'event-palian':[461,362,'帕连'],
-  'org-xishuangbanna-cultural-center':[310,299,'州文化馆'],
-  'org-mengzhe-government':[231,452,'勐遮镇政府'],
-  'org-dadugang':[310,134,'大渡岗乡文广中心'],
-  'org-wuhe':[399,452,'五合乡']
-};
-function polar(r,theta){return [310+r*Math.cos(theta),310+r*Math.sin(theta)];}
-const graphNodes=nodes.map(n=>{
-  if(n.type!=='person'){
-    const [x,y,label]=interior[n.id];
-    return {...n,x,y,short:label,tx:x,ty:y+26,align:'middle'};
-  }
-  const theta=-Math.PI/2+2*Math.PI*orbit.indexOf(n.id)/orbit.length;
-  const [x,y]=polar(231,theta),[tx,ty]=polar(252,theta);
-  return {...n,x,y,tx,ty,short:n.label.split('（')[0],align:Math.abs(Math.cos(theta))<.25?'middle':Math.cos(theta)>0?'start':'end'};
-});
+const shortNames=['勐罕、勐养','大渡岗','曼洪村','帕连村'];
+const graphNodes=nodes.map(n=>({...n,short:shortNames[workshops.indexOf(n.id)]||n.label.split('（')[0]}));
 const graphById=new Map(graphNodes.map(n=>[n.id,n]));
-function curve(link) {
-  const s=graphById.get(link.s),t=graphById.get(link.t);
-  const scale={kinship:1.08,learning:.82,apprenticeship:.89,co_organizing:.84,workshop_teaching:.79}[link.type];
-  const mid=[(s.x+t.x)/2,(s.y+t.y)/2].map(v=>310+(v-310)*scale);
-  return `M${s.x} ${s.y} Q${mid.join(' ')} ${t.x} ${t.y}`;
-}
-function nodeMark(node) {
-  if(node.type==='training_event')return '<path d="M0 -12L12 0 0 12 -12 0Z" fill="none" stroke="currentColor"/><path d="M0 -7L7 0 0 7 -7 0Z"/>';
-  if(node.type==='organization')return '<rect x="-5" y="-5" width="10" height="10"/>';
-  return '<circle r="4.7"/><circle r="9.5" fill="none" stroke="currentColor" opacity=".4"/>';
-}
-function svgNode(n) {
-  const subtitle=n.date?`<tspan class="ar-network-date" x="${n.tx}" dy="16">${n.date.slice(0,7)}</tspan>`:'';
-  return `<g class="ar-network-node" tabindex="0" role="button" data-node="${n.id}" aria-label="${typeNames[n.type]}，${n.label}" aria-pressed="false">
-    <title>${n.label}</title>
-    <g transform="translate(${n.x},${n.y})"><circle class="ar-hit" r="19"/><g class="ar-node-ink">${nodeMark(n)}</g></g>
-    <text x="${n.tx}" y="${n.ty}" text-anchor="${n.align}" dominant-baseline="middle">${n.short}${subtitle}</text></g>`;
-}
-function renderGraph() {
-  const ticks=Array.from({length:orbit.length*12},(_,i)=>{
-    const angle=i*2*Math.PI/(orbit.length*12)-Math.PI/2;
-    return `M${polar(218,angle).join(' ')} L${polar(i%12?222:228,angle).join(' ')}`;
-  }).join('');
-  return `<svg class="ar-network" viewBox="8 20 604 578" role="group" aria-label="织锦传习关系，外圈是人物，菱形为培训记录，方形为组织方。">
-    <circle class="ar-orbit" cx="310" cy="310" r="231"/><path d="${ticks}" stroke="#797771" stroke-width="1.1"/>
-    ${links.map(l=>`<g class="ar-edge ar-${l.type}" data-from="${l.s}" data-to="${l.t}">
-      <path d="${curve(l)}" stroke-dasharray="${relationStyles[l.type][1]||'none'}"/>
-      <path class="ar-course-thread" d="${curve(l)}" pathLength="100"/>
-      <title>${graphById.get(l.s).label} → ${graphById.get(l.t).label} · ${l.label}</title>
-    </g>`).join('')}${graphNodes.map(svgNode).join('')}</svg>`;
+const tones=['#ef7561','#ef7561','#bb9cde','#e7a554'];
+function renderGraph(){
+  const person=(key,caption,portrait=false)=>{
+    const n=graphById.get('person-'+key);
+    return nodeButton(n,`${portrait?`<img src="./assets/archive/boards/${key}.svg" alt="">`:''}<span>${n.short}<small>${caption}</small></span>`);
+  };
+  const arrow='<svg viewBox="0 0 54 16" aria-hidden="true"><path d="M0 6h48M0 10h48M43 2l9 6-9 6M14 8l6-6 6 6-6 6Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const families=[
+    person('yula','母亲',true)+arrow+person('yejuan','11 岁学艺',true),
+    person('yuzhuang','祖母',true)+arrow+person('yuershuai','15 岁学艺',true),
+    person('mime-mother','母亲')+arrow+person('mime','13 岁学艺')+arrow+person('mixiangzai','徒弟')
+  ];
+  const sessions=workshops.map((id,i)=>{
+    const n=graphById.get(id);
+    const teach=links.filter(l=>l.t===id&&l.type==='workshop_teaching');
+    const count=Math.floor(parseInt(n.attendance)/5);
+    const cols=count>10?count/2:count;
+    const strands=teach.map((l,j)=>{
+      const x=120+(j-(teach.length-1)/2)*58;
+      return `<path d="M${x} 2C${x} 32 120 12 120 48" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M${x} 0l4 4-4 4-4-4Z" fill="currentColor"/>`;
+    }).join('');
+    return `<div class="lineage-session" style="--dye:${tones[i]}">
+      <div class="lineage-tutors">${teach.map(l=>nodeButton(graphById.get(l.s))).join('')}</div>
+      <svg class="lineage-strands" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">${strands}</svg>
+      ${nodeButton(n,`<span class="lineage-axis"><i></i></span>
+        <strong>${shortNames[i]}</strong><small>${['景洪市','景洪市','勐海县','腾冲市'][i]}　${i===0?'2012.02–03':n.date.slice(0,7)}</small>
+        <span class="lineage-count">${n.attendance}<small>人</small></span>
+        <span class="lineage-crowd" style="--cols:${cols}" aria-hidden="true">${'<i></i>'.repeat(count)}</span>`)}
+      <div class="lineage-hosts" title="组织方" aria-label="组织方">${links.filter(l=>l.type==='co_organizing'&&l.t===id).map(l=>nodeButton(graphById.get(l.s),({'org-dadugang':'大渡岗乡文广中心','org-xishuangbanna-cultural-center':'州文化馆'})[l.s])).join('')}</div>
+    </div>`;
+  });
+  return `<div class="lineage">
+    <h2>家中学艺与师徒传习<span></span></h2>
+    <div class="lineage-family">${families.map((f,i)=>`<div style="--dye:${tones[[0,2,3][i]]}">${f}</div>`).join('')}</div>
+    <h2>村寨授课<span></span><small><i></i> 约 5 名学员</small></h2>
+    <div class="lineage-sessions">${sessions.join('')}</div>
+    <div class="lineage-note">勐罕、勐养为两期合计</div>
+  </div>`;
 }
 function nodeButton(n,content=n.label) {
   return `<button type="button" data-node="${n.id}" aria-pressed="false">${content}</button>`;
@@ -343,25 +361,15 @@ function dossier(current,incident) {
       return `<li>${nodeButton(other,`<small>${l.label}</small><span>${other.label} ↗</span>`)}<p>${l.summary}</p></li>`;
     }).join('')}</ul>`;
 }
-export function renderPeople(root) {
+export function renderPeople(root,options={}) {
   root.innerHTML=`<article class="ar-page ar-people"><section class="ar-stage ar-people-stage" aria-label="传习关系图">
     ${stageTitle('TRANSMISSION','人物与传习')}
-    <div class="ar-network-wrap">${renderGraph()}</div>
-    <aside class="ar-stage-stat">
-      <p class="ar-stat-heading"><strong>${orbit.length}</strong> 位传习人物</p>
-      <p>外圈是传习人物，内圈记录培训与组织方。点选节点可追溯学艺与授课经过。</p>
-      <div class="ar-legend" aria-label="关系图例"><span>●　人物</span><span>◆　培训</span><span>■　组织方</span></div>
-      <div class="ar-event-index">
-        <div class="ar-ranking-heading"><span>培训记录</span><span>学员人数</span></div>
-        ${workshops.map(id=>{const n=graphById.get(id);return nodeButton(n,`<small>${n.date.slice(0,7)}</small><span>${n.short}</span><strong>${n.attendance}</strong>`)}).join('')}
-        <p class="ar-note">勐罕、勐养按两期合计。</p>
-      </div>
-    </aside>
+    ${renderGraph()}
     <div class="ar-node-controls"><button type="button" data-all>全部关系</button>
-    <details class="ar-node-pick"><summary>节点索引 <span>${nodes.length}</span></summary><div class="ar-node-list" role="group" aria-label="选择人物、机构或培训记录">${graphNodes.map(n=>nodeButton(n)).join('')}</div></details></div>
+    <details class="ar-node-pick"><summary>档案索引 <span>${nodes.length}</span></summary><div class="ar-node-list" role="group" aria-label="选择人物、机构或培训记录">${graphNodes.map(n=>nodeButton(n)).join('')}</div></details></div>
     <details class="ar-dossier"><summary><span class="ar-en">FIELD RECORD</span><strong data-dossier-label>传习档案</strong><span class="ar-toggle">＋</span></summary>
     <div data-dossier aria-live="polite"></div></details>
-    <div class="ar-graph-guide">${Object.entries(relationStyles).map(([key,[label,dash]])=>`<span><svg viewBox="0 0 24 6" aria-hidden="true"><path d="M0 3H24" stroke="${key==='workshop_teaching'?'#dc6258':'#aaa'}" stroke-width="1.5" stroke-dasharray="${dash||'none'}"/></svg>${label}</span>`).join('')}</div></section></article>`;
+</section></article>`;
   const section=root.querySelector('.ar-people');
   const sheet=section.querySelector('.ar-dossier');
   const pick=section.querySelector('.ar-node-pick');
@@ -373,18 +381,29 @@ export function renderPeople(root) {
     const panel=section.querySelector('[data-dossier]');
     section.querySelector('[data-dossier-label]').textContent=current?typeNames[current.type]:'传习档案';
     panel.innerHTML=current?dossier(current,incident):overviewRecord();
+    const relatedIds=[...connected].filter(key=>key===id||workshops.includes(key));
+    const dates=new Set(relatedIds.map(key=>eventDates[key]).filter(Boolean));
+    const related=events.filter(event=>dates.has(event.date));
+    if(related.length){
+      const timeline=document.createElement('div');
+      timeline.className='ar-related-events';
+      for(const event of related){
+        const anchor=document.createElement('a');
+        anchor.href='#origin?date='+event.date+'&node='+id;
+        anchor.textContent=event.date.slice(0,4)+' · '+event.short+' ↗';
+        timeline.append(anchor);
+      }
+      panel.querySelector('h2').after(timeline);
+    }
+    const next=document.querySelector('.chapter-views a[href^="#origin"]');
+    if(next)next.href=related.length?'#origin?date='+related[0].date+'&node='+id:'#origin';
     panel.scrollTop=0;
     section.querySelectorAll('[data-node]').forEach(el=>{
       el.setAttribute('aria-pressed',String(el.dataset.node===id));
-      if(el.classList.contains('ar-network-node'))el.classList.toggle('ar-dimmed',!!current&&!connected.has(el.dataset.node));
-    });
-    section.querySelectorAll('.ar-edge').forEach(el=>{
-      const active=!!current&&(id===el.dataset.from||id===el.dataset.to);
-      el.classList.toggle('ar-highlight',active);
-      el.classList.toggle('ar-dimmed',!!current&&!active);
+      if(el.closest('.lineage'))el.classList.toggle('ar-dimmed',!!current&&!connected.has(el.dataset.node));
     });
     section.querySelector('[data-all]').setAttribute('aria-pressed',String(!current));
-    sheet.open=!!current||desktop();
+    sheet.open=!!current;
   }
   function activate(b) {
     const fromPanel=!!b.closest('[data-dossier]');
@@ -410,5 +429,6 @@ export function renderPeople(root) {
       target.querySelector('summary').focus({preventScroll:true});
     }
   });
-  choose('');
+  sheet.ontoggle=()=>{if(!sheet.open&&section.querySelector('[data-node][aria-pressed=true]'))choose('');};
+  choose(graphById.has(options.node)?options.node:'');
 }
