@@ -1,5 +1,9 @@
 # 傣锦织谱 · 成锦、识纹与用锦
 
+[锦带版 A3 展板](a3-v2/)　[打印稿](a3-v2/Daijin-A3.pdf)　[并排预览](a3-v2/overview.png)　[分层包](a3-v2/Figma-Import.zip)　[互动导览](a3-v2/Daijin-A3-Interactive.zip)　[六张图离线看稿页](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/a3-v2/Daijin-Viewer.html)
+
+[锦带版横向海报](panorama-v9/)　[横向打印稿](panorama-v9/Daijin-Panorama.pdf)　[三幅预览](panorama-v9/overview.png)　[分层包](panorama-v9/Figma-Import.zip)
+
 [A3 系列展板](a3/)　[三页打印稿](a3/Daijin-A3.pdf)　[三张并排](a3/overview.png)　[分层导入包](a3/Figma-Import.zip)　[第三页离线导览](a3/Daijin-A3-Interactive.zip)
 
 [成锦、识纹、用锦独立横图](panorama-v8/)　[横向打印稿](panorama-v8/Daijin-Panorama.pdf)　[三幅预览](panorama-v8/overview.png)　[分层导入包](panorama-v8/Figma-Import.zip)

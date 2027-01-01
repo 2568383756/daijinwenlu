@@ -1,5 +1,7 @@
 # 傣锦纹录
 
+**傣锦织谱 · 锦带版**　[A3 三张并排与打印稿](coursework/exhibition-boards/a3-v2/) · [三幅横版海报](coursework/exhibition-boards/panorama-v9/) · [六张图离线看稿页](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/a3-v2/Daijin-Viewer.html) · [互动导览包](coursework/exhibition-boards/a3-v2/Daijin-A3-Interactive.zip)
+
 **傣锦织谱 · 系列展板**　[A3 三页与打印稿](coursework/exhibition-boards/a3/) · [成锦、识纹、用锦横图](coursework/exhibition-boards/panorama-v8/) · [第三页离线互动导览](coursework/exhibition-boards/a3/Daijin-A3-Interactive.zip)
 
 **项目交付索引**　[花本版三联展板](coursework/exhibition-boards/panorama-v7/) · [纹样提炼图](coursework/exhibition-boards/panorama-v7/motif-study.png) · [深浅版展板与打印稿](coursework/exhibition-boards/panorama-v6/) · [Figma 原生工程](https://github.com/2568383756/daijinwenlu/raw/refs/heads/main/coursework/exhibition-boards/panorama-v6/Daijin-Dark-Light.fig) · [四款矢量纹样](coursework/exhibition-boards/panorama-v5/motifpack/) · [课程汇报与调研](coursework/) · [网页逐页策划与阶段资料](https://github.com/2568383756/daijinwenlu/tree/daijin-project-handoff/阶段同步)
