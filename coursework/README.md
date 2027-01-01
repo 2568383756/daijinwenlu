@@ -6,6 +6,8 @@
 
 | 版本 | 预览与打印 | 编辑文件 |
 | --- | --- | --- |
+| A3 系列展板 | [并排预览与互动导览](exhibition-boards/a3/) · [三页打印稿](exhibition-boards/a3/Daijin-A3.pdf) | [分层包](exhibition-boards/a3/Figma-Import.zip) · [纹样索引](exhibition-boards/a3/archive-order.csv) |
+| 独立横图 | [成锦、识纹、用锦](exhibition-boards/panorama-v8/) · [三页打印稿](exhibition-boards/panorama-v8/Daijin-Panorama.pdf) | [分层包](exhibition-boards/panorama-v8/Figma-Import.zip) |
 | A1 竖版三页 | [项目研究、视觉系统与交互设计](exhibition-boards/a1/) · [打印稿](exhibition-boards/a1/Daijin-A1.pdf) | [分层包](exhibition-boards/a1/Figma-Import.zip) · [纹样索引](exhibition-boards/a1/archive-order.csv) |
 | 花本版 | [展板与寓意出处](exhibition-boards/panorama-v7/) · [PDF](exhibition-boards/panorama-v7/Daijin-Panorama.pdf) | [分层包](exhibition-boards/panorama-v7/Figma-Import.zip) · [纹样提炼](exhibition-boards/panorama-v7/motif-study.png) |
 | 素锦版与深浅对照 | [六幅对照](exhibition-boards/panorama-v6/) · [浅色 PDF](exhibition-boards/panorama-v6/Daijin-Panorama.pdf) | [FIG 源文件](exhibition-boards/panorama-v6/Daijin-Dark-Light.fig) · [双版导入包](exhibition-boards/panorama-v6/Figma-Import.zip) |

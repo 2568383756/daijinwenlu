@@ -1,5 +1,9 @@
 # 傣锦织谱 · 成锦、识纹与用锦
 
+[A3 系列展板](a3/)　[三页打印稿](a3/Daijin-A3.pdf)　[三张并排](a3/overview.png)　[分层导入包](a3/Figma-Import.zip)　[第三页离线导览](a3/Daijin-A3-Interactive.zip)
+
+[成锦、识纹、用锦独立横图](panorama-v8/)　[横向打印稿](panorama-v8/Daijin-Panorama.pdf)　[三幅预览](panorama-v8/overview.png)　[分层导入包](panorama-v8/Figma-Import.zip)
+
 [A1 项目研究、视觉系统与交互设计](a1/)　[三页打印稿](a1/Daijin-A1.pdf)　[三页预览](a1/overview.png)　[纹样索引](a1/archive-order.csv)　[分层导入包](a1/Figma-Import.zip)　[第三页单独打印](a1/03-interaction.pdf)
 
 [花本版三联展板、寓意与出处](panorama-v7/)　[三页打印稿](panorama-v7/Daijin-Panorama.pdf)　[分层画板](panorama-v7/Figma-Import.zip)　[纹样提炼图](panorama-v7/motif-study.png)
