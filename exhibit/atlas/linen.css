@@ -1,0 +1,77 @@
+/* Cotton, natural dyes and stained wood. Dark controls use the original CSS fallbacks. */
+:root[data-theme="light"] {
+  --linen-cotton: #FBF7EE;
+  --linen-silk: #F7F0E4;
+  --linen-ground: #F1E5D5;
+  --linen-weft: #EADAC4;
+  --linen-wash: #E5D8C8;
+  --linen-ghost: #D6C5B3;
+  --linen-rule: #C9B6A5;
+  --linen-detail: #AC9383;
+  --linen-soft: #947B70;
+  --linen-line: #83695D;
+  --linen-note: #735B51;
+  --linen-muted: #624D46;
+  --linen-coffee: #513A34;
+  --linen-bark: #423031;
+  --linen-ink: #302529;
+  --linen-clay: #A24438;
+  --linen-red: #AD473B;
+  --linen-mark: #8B322A;
+  --linen-leaf: #286D68;
+  --linen-jade: #34897B;
+  --linen-gold: #985829;
+  --linen-amber: #C57D38;
+  --linen-blue: #406D8C;
+  --linen-iris: #79526B;
+  --linen-purple: #7F65A7;
+  --linen-rose: #9B466A;
+  --linen-bright: #B54C3F;
+  --linen-cream: #FFF5DD;
+  --linen-sand: #EDD5B0;
+  --linen-alpha-ffffff08: #48242208;
+  --linen-alpha-ffffff38: #48242238;
+  --linen-alpha-080808e6: #FBF7EEe6;
+  --linen-wood-a3a3a1: #764735;
+  --linen-wood-1b1b1b: #B97B50;
+  --linen-wood-7a7a78: #704535;
+  --linen-wood-353535: #CFA173;
+  --linen-wood-91918d: #76523D;
+  --linen-wood-575754: #F0D1A0;
+  --linen-wood-b1b1aa: #804B33;
+  --linen-wood-ec6558: #B1392E;
+  --linen-wood-d1d1cd: #266B65;
+  --linen-wood-81817f: #976049;
+  --linen-wood-787875: #8F765A;
+  --linen-wood-222222: #F0E0CA;
+  --linen-wood-c6c5bf: #825835;
+  --linen-wood-c6c6c0: #705243;
+  --linen-wood-252220: #FDE6BE;
+}
+
+:root[data-theme="light"] {
+  --dyed-red: #C95650;
+  --dyed-orange_gold: #D48A36;
+  --dyed-yellow_green: #929F39;
+  --dyed-teal: #31968C;
+  --dyed-blue: #538BBE;
+  --dyed-purple: #9071BE;
+  --dyed-magenta: #C35B8A;
+}
+
+:root[data-theme="light"] {
+  --dyed-red-light: #d57d78;
+  --dyed-red-deep: #b54d48;
+  --dyed-orange_gold-light: #dea564;
+  --dyed-orange_gold-deep: #bf7c31;
+  --dyed-yellow_green-light: #abb567;
+  --dyed-yellow_green-deep: #838f33;
+  --dyed-teal-light: #60aea6;
+  --dyed-teal-deep: #2c877e;
+  --dyed-blue-light: #7ba6cd;
+  --dyed-blue-deep: #4b7dab;
+  --dyed-purple-light: #aa92cd;
+  --dyed-purple-deep: #8266ab;
+  --dyed-magenta-light: #d181a5;
+  --dyed-magenta-deep: #b0527c;
+}

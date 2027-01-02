@@ -1,0 +1,28 @@
+.plate-stage{height:var(--stage-height);background:var(--linen-cotton, #080808);padding:clamp(8px,2vh,24px) var(--stage-edge) clamp(8px,2vh,28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;min-width:0}
+.plate-stage :is(h1,p){margin:0}
+.plate-stage button,.plate-stage a{background:none;color:inherit;border:0;text-decoration:none}
+.plate-head,.plate-actions{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.plate-head .plate-section,.plate-caption{color:var(--linen-coffee, #bbb);font-size:13px}
+.plate-head h1{margin:8px 0 3px;font-size:clamp(29px,2.75vw,56px);line-height:1.2}
+.plate-canvas{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;position:relative}
+.plate-drawing,.plate-drawing>svg{display:block;width:100%;height:100%}
+.plate-portrait,.plate-mobile-sheet{display:none}
+.plate-caption{padding:7px 0;line-height:1.55;text-align:center}
+.plate-actions :is(a,button){font-size:13px;padding:6px 1px}
+.plate-stage :is(a,button):hover{color:var(--bright);text-decoration:underline;text-underline-offset:4px}
+.plate-canvas.magnified .plate-drawing{width:max(160%,920px);height:max(140%,410px)}
+.plate-canvas:not(.magnified){touch-action:pan-y pinch-zoom}
+.plate-canvas:not(.magnified)>*{animation:unfold-chart .4s cubic-bezier(.18,.62,.37,1)}
+@keyframes unfold-chart{from{opacity:.1;translate:0 7px}}
+@media(max-width:700px) and (orientation:portrait){
+  .plate-stage{padding:10px 16px 12px}
+  .plate-head h1{font-size:clamp(20px,6.6vw,30px)}
+  .plate-canvas:not(.magnified) .plate-drawing{display:none}
+  .plate-canvas:not(.magnified) .plate-portrait{display:grid;height:100%;grid-template-rows:minmax(0,1.2fr) minmax(0,.85fr);gap:9px;padding:10px 0}
+  .plate-portrait>svg{height:100%;width:100%;min-height:0}
+  .plate-caption,.plate-head .plate-section{font-size:12px}
+  .plate-actions{flex-direction:column;gap:1px;white-space:nowrap}
+  .plate-actions :is(a,button){font-size:12px;padding:4px}
+  .plate-canvas:not(.magnified) .plate-mobile-sheet,.plate-mobile-sheet img{display:block;width:100%;height:100%;object-fit:contain}
+}
+@media(max-height:480px) and (orientation:landscape){.plate-stage{padding:0 4vw 3px}.plate-head h1{font-size:21px;margin:3px 0}.plate-head .plate-section{font-size:10px}.plate-caption{padding:1px 0;font-size:11px}}
